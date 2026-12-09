@@ -96,3 +96,10 @@ body {
 
 .no-scrollbar::-webkit-scrollbar { display: none; }
 .no-scrollbar { scrollbar-width: none; }
+
+/* Vapeur des tasses du café des aidants (coupée si l'utilisateur réduit les animations) */
+@keyframes vapeur {
+  0%, 100% { opacity: 0.15; transform: translateY(0); }
+  50% { opacity: 0.85; transform: translateY(-6px); }
+}
+.vapeur { animation: vapeur 3.2s ease-in-out infinite both; }

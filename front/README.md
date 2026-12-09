@@ -35,7 +35,7 @@ Si l’API ne répond pas, le front repasse sur les réponses simulées.
 
 ## Choix de design
 
-- DA inspirée de var.fr : magenta de la rubrique Social en couleur principale, couleurs des autres rubriques en accents, titres en majuscules, vague blanche sur un paysage varois (illustration SVG, à remplacer par une photo libre de droits si besoin). Pas de logo officiel.
+- DA inspirée de var.fr : magenta de la rubrique Social en couleur principale, couleurs des autres rubriques en accents, titres en majuscules, vague blanche sur une scène de café des aidants (illustration SVG aux tons chauds, avec un brin d’olivier pour la Provence). Pas de logo officiel.
 - Accessibilité : contrastes AA, taille du texte réglable (A− / A+), boutons de 44 px minimum, focus visible, lien d’évitement, police Atkinson Hyperlegible, animations coupées si l’utilisateur le demande.
 
 Les textes du questionnaire viennent du brouillon de `Orga.md` et restent à faire relire par la psychologue de la MDA.

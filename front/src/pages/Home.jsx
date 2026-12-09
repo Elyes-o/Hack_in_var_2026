@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import Landscape from '../components/Landscape.jsx'
+import CafeScene from '../components/CafeScene.jsx'
 import Wave from '../components/Wave.jsx'
 import { Underline, Circle, Arrow } from '../components/Doodle.jsx'
 import Footer from '../components/Footer.jsx'
@@ -76,7 +76,7 @@ export default function Home() {
       <main id="contenu" className="flex-1">
         {/* HERO */}
         <section aria-labelledby="hero-titre" className="relative isolate overflow-hidden">
-          <Landscape className="absolute inset-0 -z-10 h-full w-full" />
+          <CafeScene className="absolute inset-0 -z-10 h-full w-full" />
           <div className="absolute inset-0 -z-10 bg-gradient-to-b from-white/0 via-white/0 to-white/10" />
           <div className="mx-auto max-w-6xl px-4 pb-28 pt-10 sm:pb-40 sm:pt-20">
             <div className="max-w-xl rounded-2xl bg-white p-6 sm:p-10">

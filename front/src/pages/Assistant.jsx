@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import Wave from '../components/Wave.jsx'
-import Landscape from '../components/Landscape.jsx'
+import CafeScene from '../components/CafeScene.jsx'
 import Blocks from '../components/chat/Blocks.jsx'
 import Icon from '../components/Icon.jsx'
 import avatarChat from '../assets/avatar-chat.png'
@@ -115,7 +115,7 @@ export default function Assistant() {
     <main id="contenu" className="flex flex-1 flex-col">
       {/* Bandeau */}
       <section className="relative isolate overflow-hidden" aria-labelledby="assistant-titre">
-        <Landscape className="absolute inset-0 -z-10 h-full w-full" />
+        <CafeScene className="absolute inset-0 -z-10 h-full w-full" />
         <div className="absolute inset-0 -z-10 bg-gradient-to-r from-magenta-700/90 via-magenta-700/60 to-magenta-700/10" />
         <div className="mx-auto max-w-3xl px-4 pb-12 pt-6 sm:pb-16 sm:pt-10">
           <h1 id="assistant-titre" className="title-caps text-2xl text-white sm:text-4xl">
