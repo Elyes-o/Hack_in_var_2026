@@ -1,0 +1,41 @@
+# Cap Aidant · front
+
+Prototype du portail des proches aidants du Var (Hack’in Var 2026) : une page d’accueil et un assistant.
+
+## Lancer
+
+```bash
+cd front
+npm install
+npm run dev        # http://localhost:5173
+npm run build      # site statique dans front/dist
+```
+
+## Pages
+
+- **Accueil** (`#/`) : hero avec le bouton « Go ! », l’assistant en 3 points, « Comment ça marche ? », FAQ, les 5 sources, et le bouton « Me lancer ».
+- **Assistant** (`#/assistant`) : message de bienvenue, questions suggérées au-dessus de la barre de saisie, réponses visuelles (cartes, comparatif, étapes, encadrés, sources), mini-questionnaire « Suis-je proche aidant ? ».
+
+## Brancher le vrai chatbot
+
+Par défaut, les réponses sont simulées (`src/lib/chat.js`) et ne renvoient qu’aux 5 sources de `Ressources.md`.
+Pour utiliser le back (par ex. un webhook n8n), créer `front/.env.local` :
+
+```
+VITE_CHAT_API_URL=https://…/webhook/cap-aidant
+```
+
+Le front envoie `POST { message, history }`. Il accepte en retour :
+
+- `{ "text": "…" }` (ou `answer` / `output`) : une réponse en texte simple ;
+- `{ "blocks": [...], "followups": ["…"] }` : une réponse visuelle, avec les mêmes blocs que le mock
+  (`text`, `cards`, `compare`, `steps`, `callout`, `urgent`, `sources`, `quiz`).
+
+Si l’API ne répond pas, le front repasse sur les réponses simulées.
+
+## Choix de design
+
+- DA inspirée de var.fr : magenta de la rubrique Social en couleur principale, couleurs des autres rubriques en accents, titres en majuscules, vague blanche sur un paysage varois (illustration SVG, à remplacer par une photo libre de droits si besoin). Pas de logo officiel.
+- Accessibilité : contrastes AA, taille du texte réglable (A− / A+), boutons de 44 px minimum, focus visible, lien d’évitement, police Atkinson Hyperlegible, animations coupées si l’utilisateur le demande.
+
+Les textes du questionnaire viennent du brouillon de `Orga.md` et restent à faire relire par la psychologue de la MDA.

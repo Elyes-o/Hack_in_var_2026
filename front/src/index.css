@@ -1,0 +1,83 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Atkinson Hyperlegible", system-ui, sans-serif;
+  --font-display: "Barlow Semi Condensed", "Atkinson Hyperlegible", system-ui, sans-serif;
+  --font-hand: "Kalam", "Comic Sans MS", cursive;
+
+  /* Couleur principale : magenta (rubrique Social) */
+  --color-magenta-50: #fdf0f7;
+  --color-magenta-100: #fadcec;
+  --color-magenta-200: #f5b6d8;
+  --color-magenta-500: #d4148a;
+  --color-magenta-600: #b0076c;
+  --color-magenta-700: #8e0457;
+  --color-magenta-900: #4d0230;
+
+  /* Accents : couleurs des autres rubriques */
+  --color-orange: #e2620b;
+  --color-orange-soft: #fff1e6;
+  --color-orange-ink: #9a3d00;
+  --color-violet: #6c35a8;
+  --color-violet-soft: #f3ecfb;
+  --color-jaune: #f4b400;
+  --color-jaune-soft: #fff7d9;
+  --color-jaune-ink: #7a5600;
+  --color-bleu: #0a6fb8;
+  --color-bleu-soft: #e8f3fc;
+  --color-rouge: #d22a3a;
+  --color-rouge-soft: #fdecee;
+  --color-vert: #23703a;
+  --color-vert-soft: #e9f6ec;
+
+  --color-ink: #1f1a24;
+  --color-muted: #574f5e;
+  --color-sable: #faf6f1;
+}
+
+html {
+  font-size: calc(100% * var(--text-scale, 1));
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-white font-sans text-ink antialiased;
+  line-height: 1.6;
+}
+
+/* Focus bien visible au clavier (RGAA) */
+:focus-visible {
+  outline: 3px solid var(--color-bleu);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.title-caps {
+  @apply font-display font-extrabold uppercase;
+  letter-spacing: 0.01em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+.animate-rise { animation: rise 0.35s ease-out both; }
+
+@keyframes blink {
+  0%, 80%, 100% { opacity: 0.25; }
+  40% { opacity: 1; }
+}
+.dot { animation: blink 1.2s infinite both; }
+.dot:nth-child(2) { animation-delay: 0.2s; }
+.dot:nth-child(3) { animation-delay: 0.4s; }
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none; }
