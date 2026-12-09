@@ -64,7 +64,7 @@ export default function Quiz({ onDone }) {
             className="flex min-h-12 items-center justify-between gap-3 rounded-xl bg-violet-soft px-4 py-3 font-bold text-violet"
           >
             {link.label}
-            <span className="text-sm font-normal">({new URL(link.url).hostname.replace('www.', '')})</span>
+            <span className="text-sm font-normal">({new URL(link.url).hostname.replace(/^www\./, '')})</span>
             <span className="sr-only">(nouvelle fenêtre)</span>
           </a>
           <button
