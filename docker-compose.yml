@@ -1,4 +1,20 @@
 services:
+  back:
+    build:
+      context: .
+      dockerfile: back/Dockerfile
+    container_name: cap-aidant-back
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    env_file:
+      - path: back/.env
+        required: false
+    environment:
+      - TZ=Europe/Paris
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
   n8n:
     # Version fixée : « latest » changerait de version à chaque téléchargement, sans contrôle.
     image: docker.n8n.io/n8nio/n8n:2.45.5

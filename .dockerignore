@@ -1,0 +1,6 @@
+# Contexte de construction du back : seulement ce dont l'image a besoin (ni clés, ni node_modules).
+*
+!back/package.json
+!back/package-lock.json
+!back/src
+!data/base-connaissances/fiches.json

@@ -14,20 +14,6 @@ import re
 ICI = pathlib.Path(__file__).resolve().parent
 FICHES_JSON = ICI.parent / "data" / "base-connaissances" / "fiches.json"
 
-# Clé de source affichée par le front (front/src/data/sources.js), par URL de page.
-CLES = {
-    "https://var.fr/la-maison-des-aidants": "mda",
-    "https://var.fr/fr/web/departement-du-var/social/autonomie-personnes-agees/les-clic-du-var": "clic",
-    "https://maboussoleaidants.fr/": "boussole",
-    "https://jaidejemevalue.fr/": "evaluation",
-    "https://www.soutenirlesaidants.fr/": "soutenir",
-    "https://www.capgeris.com/ccas-cias/provence-alpes-cote-d-azur/var/": "ccas",
-    "https://www.caf.fr/": "caf",
-    "https://www.service-public.gouv.fr/particuliers/vosdroits/F16920": "conge",
-    "https://www.aid83.org/": "aid83",
-    "https://www.aidants.fr/action/cafe-aidants-du-coeur-du-var/": "cafe",
-}
-
 BESOINS = ["repit", "parler", "epuisement", "droits", "travail", "argent", "formation",
            "domicile", "handicap", "maladie", "demarches", "interlocuteur"]
 OUTIL_DESCRIPTION = (
@@ -54,7 +40,7 @@ def compacte(f):
         "pieces": f["pieces_a_prevoir"], "zone": f["zone_geographique"], "organisme": f["organisme_responsable"],
         "contacts": f["orientation"]["vers_qui"], "message": f["orientation"]["message_suggere"],
         "limites": f["limites_et_vigilances"],
-        "source": {"cle": CLES[f["source"]["url"]], "nom": f["source"]["nom"], "titre": f["source"]["titre_page"],
+        "source": {"cle": f["source"]["cle"], "nom": f["source"]["nom"], "titre": f["source"]["titre_page"],
                    "url": f["source"]["url"], "date": f["source"]["date_page"]},
         "confiance": f["niveau_confiance"], "validation": f["statut_validation"],
     }

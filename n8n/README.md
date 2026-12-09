@@ -1,5 +1,7 @@
 # Workflow n8n du chat Cap Aidant
 
+> Remplacé par le back TypeScript de [back/](../back/) (même prompt, même outil, même mise en forme). À retirer une fois le front basculé sur le nouveau back.
+
 Le workflow « Cap Aidant – chat du front » tourne sur le n8n de Nova (`p3Tkbzam9oDaghzg`).
 Le chat du front (page Assistant) l'appelle via `VITE_CHAT_API_URL` :
 
@@ -38,4 +40,4 @@ Pour changer les fiches :
 3. coller `preparer.js` dans le nœud « Préparer la question » de n8n ;
 4. lancer une exécution de test et vérifier que `fichesEmpreinte` (sortie de « Préparer la question ») est égale à l'empreinte affichée.
 
-Une nouvelle source doit aussi avoir sa clé dans `CLES` (`maj-fiches.py`) et dans `front/src/data/sources.js`.
+Une nouvelle source doit avoir sa `cle` dans `SRC` (`generer_fiches.py`) et dans `front/src/data/sources.js`.
