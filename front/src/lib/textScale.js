@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 
-const STEPS = [1, 1.125, 1.25, 1.4]
+const STEPS = [1, 1.125, 1.25, 1.4, 1.6]
 const KEY = 'cap-aidant-text-scale'
 
 export function useTextScale() {

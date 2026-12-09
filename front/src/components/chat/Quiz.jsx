@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { SOURCES } from '../../data/sources.js'
 
 // Questions reprises du brouillon de Orga.md (à faire relire par la psychologue de la MDA).
@@ -14,8 +14,20 @@ export default function Quiz({ onDone }) {
   const step = answers.length
   const done = step === QUESTIONS.length
   const yes = answers.filter(Boolean).length
+  const resultRef = useRef(null)
+  const questionRef = useRef(null)
+  const started = useRef(false)
+
+  // Les boutons Oui/Non disparaissent à la fin : on place le focus sur le résultat,
+  // puis sur la première question si la personne recommence.
+  useEffect(() => {
+    if (!started.current) return
+    if (done) resultRef.current?.focus()
+    else if (step === 0) questionRef.current?.focus()
+  }, [done, step])
 
   const answer = (value) => {
+    started.current = true
     const next = [...answers, value]
     setAnswers(next)
     if (next.length === QUESTIONS.length) onDone?.(next.filter(Boolean).length >= 2)
@@ -26,7 +38,7 @@ export default function Quiz({ onDone }) {
     return (
       <div className="animate-rise overflow-hidden rounded-xl bg-white">
         <div className={`px-5 py-4 text-white ${aidant ? 'bg-magenta-600' : 'bg-bleu'}`}>
-          <p className="font-display text-2xl font-bold">{aidant ? 'Vous êtes un proche aidant.' : 'Votre résultat'}</p>
+          <p ref={resultRef} tabIndex={-1} className="font-display text-2xl font-bold focus:outline-none">{aidant ? 'Vous êtes un proche aidant.' : 'Votre résultat'}</p>
         </div>
         <div className="space-y-3 p-5">
           {aidant ? (
@@ -73,11 +85,14 @@ export default function Quiz({ onDone }) {
           />
         ))}
       </div>
-      <p className="mt-3 text-sm font-bold text-muted">
+      <p className="mt-3 text-sm font-bold text-muted" aria-hidden="true">
         Question {step + 1} sur {QUESTIONS.length}
       </p>
-      <p key={step} className="animate-rise mt-1 text-lg font-bold" aria-live="polite">
-        {QUESTIONS[step]}
+      <p aria-live="polite" ref={questionRef} tabIndex={-1} className="mt-1 text-lg font-bold focus:outline-none">
+        <span key={step} className="animate-rise block">
+          <span className="sr-only">Question {step + 1} sur {QUESTIONS.length} : </span>
+          {QUESTIONS[step]}
+        </span>
       </p>
       <div className="mt-4 grid grid-cols-2 gap-3">
         <button

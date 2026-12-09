@@ -101,11 +101,33 @@ function Callout({ tone = 'magenta', title, text, link }) {
   )
 }
 
+// Rend les numéros d'urgence cliquables (15, 112, 3114, 114).
+const URGENCE = /\b(15|112|3114|114)\b/g
+
+function withTelLinks(text) {
+  return text.split(URGENCE).map((part, i) =>
+    i % 2 === 1 ? (
+      <a key={i} href={`tel:${part}`} className="whitespace-nowrap text-rouge underline decoration-2 underline-offset-4">
+        {part}
+      </a>
+    ) : (
+      part
+    ),
+  )
+}
+
 function Urgent({ text }) {
   return (
-    <p role="note" className="rounded-xl border-2 border-rouge bg-white p-4 font-bold text-ink">
-      {text}
-    </p>
+    <div role="note" className="rounded-xl border-2 border-rouge bg-white p-4 text-ink">
+      <p className="font-bold">{withTelLinks(text)}</p>
+      <p className="mt-2">
+        Vous êtes sourd, malentendant ou ne pouvez pas parler ? Envoyez un SMS au{' '}
+        <a href="sms:114" className="font-bold text-rouge underline decoration-2 underline-offset-4">
+          114
+        </a>{' '}
+        (urgences, gratuit, 24 h/24).
+      </p>
+    </div>
   )
 }
 

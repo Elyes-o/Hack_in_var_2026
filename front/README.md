@@ -35,7 +35,21 @@ Si l’API ne répond pas, le front repasse sur les réponses simulées.
 
 ## Choix de design
 
-- DA inspirée de var.fr : magenta de la rubrique Social en couleur principale, couleurs des autres rubriques en accents, titres en majuscules, vague blanche sur un paysage varois (illustration SVG, à remplacer par une photo libre de droits si besoin). Pas de logo officiel.
+- DA inspirée de var.fr : magenta de la rubrique Social en couleur principale, couleurs des autres rubriques en accents, titres en majuscules, vague blanche sur une scène de café des aidants (illustration SVG aux tons chauds, avec un brin d’olivier pour la Provence). Pas de logo officiel.
 - Accessibilité : contrastes AA, taille du texte réglable (A− / A+), boutons de 44 px minimum, focus visible, lien d’évitement, police Atkinson Hyperlegible, animations coupées si l’utilisateur le demande.
 
 Les textes du questionnaire viennent du brouillon de `Orga.md` et restent à faire relire par la psychologue de la MDA.
+
+## Voix des réponses de démo
+
+Le bouton haut-parleur sur chaque réponse lit un enregistrement quand il existe (`public/audio/<id>.mp3`, pour les réponses de démo et l'accueil), sinon la voix du navigateur.
+
+Les enregistrements sont générés en local avec [Piper](https://github.com/rhasspy/piper), une synthèse vocale libre (aucun texte envoyé en ligne), voix `fr_FR-siwis-medium`, débit ralenti pour un ton posé. Après avoir modifié une réponse dans `src/lib/chat.js`, regénérer :
+
+```bash
+pip install piper-tts
+# voix : https://huggingface.co/rhasspy/piper-voices/tree/main/fr/fr_FR
+VOIX=chemin/fr_FR-siwis-medium.onnx PIPER="python -m piper" ./scripts/generer-audio.sh
+```
+
+Des extraits d'autres voix sont dans `docs/voix-essais/` pour comparer.
