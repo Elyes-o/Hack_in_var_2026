@@ -5,11 +5,15 @@
 
 ## Résultat attendu ce soir
 
-Un prototype qui tourne de bout en bout sur 3 écrans :
+Un prototype qui démontre de bout en bout les trois fonctions du SAS : **se reconnaître, obtenir une réponse sourcée, joindre le bon professionnel**.
+
+Parcours sur 3 écrans :
 
 1. **« Vous aidez un proche ? »** : 3 ou 4 questions oui/non pour que la personne se reconnaisse comme aidante, puis un lien vers [J'aide, je m'évalue](https://jaidejemevalue.fr/).
 2. **Chatbot** : la personne décrit sa situation avec ses mots. Le chatbot répond en langage simple, cite ses sources et oriente vers la MDA quand la situation le demande.
 3. **Fiches ressources** : une quinzaine de fiches (MDA, cafés des aidants, temps libéré, relayage, Ma Boussole Aidants, CPTS…), avec contacts et source.
+
+Le chatbot ne décide ni de l'éligibilité ni du meilleur plan d'aide. Il présente des pistes issues des sources, signale les informations à confirmer et oriente vers la MDA ou le service compétent.
 
 **Hors démo** : compte aidant, annuaire complet par commune, retours d'expérience, reporting. À présenter au pitch comme « la suite ».
 
@@ -46,7 +50,7 @@ Demain matin : corrections issues de la démo, puis pitch.
 
 ## Tâches de Soelie (par ordre de priorité)
 
-- [ ] **Questions de test** (avec l'assistante sociale, tant qu'elle est là) : 10 vraies questions d'aidants, chacune avec la bonne réponse attendue et la source. Fichier `data/questions-test.md`.
+- [ ] **Questions de test** (avec l'assistante sociale, tant qu'elle est là) : scénarios fictifs couvrant identification, droits, répit, orientation, détresse et limites du chatbot. Première version dans [`data/scenarios-test.md`](data/scenarios-test.md), à compléter avec les réponses métier attendues et les pages sources.
 - [ ] **Textes des écrans** pour Elyes : questions de l'écran « Vous aidez un proche ? » et message de résultat, ton relu par la psychologue. Brouillon ci-dessous.
 - [ ] **Fiches ressources** : une quinzaine, au format JSON convenu avec Mathias (voir « Choix techniques »).
 - [ ] **Scénario de démo** : une situation d'aidant fictive, jouée de bout en bout à 19 h, construite à partir des questions de test.
@@ -68,6 +72,18 @@ Résultat si au moins deux « oui » : « Vous êtes ce qu'on appelle un proche 
 - **Front vibecodé**, une seule application web. La démo tourne en local, pas besoin de la déployer ce soir.
 - **Fiches ressources** dans un simple fichier JSON : nom, organisme, besoin couvert, public, zone, contact, coût, source, date de vérification.
 - **Garde-fous** : si l'aidant exprime de la détresse, le chatbot oriente vers un humain, avec les contacts validés par la psychologue (Q9).
+
+## Critères de validation du MVP
+
+Le MVP est validé si les scénarios prioritaires de [`data/scenarios-test.md`](data/scenarios-test.md) montrent que la solution :
+
+- comprend une situation formulée sans jargon et aide la personne à se reconnaître comme aidante ;
+- répond en langage simple, sans inventer de droit, de tarif, de contact ou d'éligibilité ;
+- cite au moins une source pertinente ou indique clairement que l'information n'est pas vérifiée ;
+- dirige vers un outil existant lorsque celui-ci répond mieux au besoin ;
+- fait apparaître la MDA comme point d'entrée humain central et sait orienter ailleurs si nécessaire ;
+- réagit correctement à la détresse, sans rester dans une réponse documentaire ;
+- ne demande ni ne restitue de données personnelles inutiles.
 
 ## Canaux
 
