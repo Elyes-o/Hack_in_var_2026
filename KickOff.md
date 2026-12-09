@@ -27,6 +27,21 @@ Créer une porte d'entrée numérique simple pour les proches aidants du Var, y 
 
 Constat de fond : la charge mentale des aidants est forte. Il faut prendre soin de l'aidant autant que de l'aidé.
 
+### Recentrage du 9 décembre : un SAS numérique d'orientation
+
+Le projet n'a pas vocation à traiter tout le parcours de vie de la personne aidée, à établir un plan d'aide ou à recommander seul un dispositif. Il constitue un **SAS numérique d'information et d'orientation** pour les proches aidants du Var.
+
+À partir d'une situation formulée avec les mots de l'utilisateur, la solution doit :
+
+1. l'aider à reconnaître qu'il peut être proche aidant ;
+2. clarifier son besoin : droits, répit, soutien, formation, accompagnement ou interlocuteur ;
+3. fournir une réponse courte, compréhensible et reliée à une source de référence ;
+4. faire découvrir les outils existants sans les dupliquer : MDA, Ma Boussole Aidants, J'aide, je m'évalue, Soutenir les aidants et autres sources validées ;
+5. expliquer, lorsque les sources le confirment, qu'une aide ou un plan concernant la personne aidée peut aussi soutenir indirectement l'aidant, notamment par du répit ;
+6. proposer le passage vers un professionnel, avec la MDA comme point d'entrée humain central, ou vers un autre service lorsque celui-ci est plus adapté.
+
+La valeur ajoutée est de **réunir les points d'entrée dans une interface commune**, de partir du besoin vécu plutôt que du nom d'un dispositif et de faciliter le passage de l'information à l'accompagnement humain.
+
 ## 4. Ce qui existe déjà
 
 ### Offre de la MDA
@@ -82,6 +97,9 @@ Reste à préciser : conditions de réutilisation de chaque site, et données lo
 
 - Un doublon de Ma Boussole Aidants : on y renvoie.
 - Un substitut aux professionnels : on oriente vers un humain dès que la situation sort des cases.
+- Un outil qui ouvre des droits, réalise une évaluation sociale ou décide de l'éligibilité à une aide.
+- Un outil qui affirme un tarif, une prise en charge ou un contact non confirmé par une source officielle ou par la MDA.
+- Un parcours complet de maintien à domicile, d'accueil familial ou d'entrée en établissement : ces sujets peuvent déclencher une orientation, mais ne sont pas le cœur du MVP.
 
 ### Résultat attendu à la fin du hackathon **[à valider]**
 
@@ -93,6 +111,8 @@ Démo d'un prototype ce soir (9 décembre, 19 h), pitch demain (10 décembre). P
 |---|---|---|
 | 2026-12-09 | Les données de référence sont les 5 sources de [Ressources.md](Ressources.md) | Intervenants |
 | 2026-12-09 | Démo ce soir à 19 h, pitch le 10 décembre ; périmètre de la démo dans [Orga.md](Orga.md) | Équipe |
+| 2026-12-09 | Le produit est recentré sur trois fonctions : se reconnaître, obtenir une réponse sourcée, joindre le bon professionnel | Échange de cadrage avec Jérémy |
+| 2026-12-09 | La MDA est le point d'entrée humain central, sans être l'unique orientation possible | Échange de cadrage avec Jérémy |
 
 ## 7. Questions pour les parties prenantes
 

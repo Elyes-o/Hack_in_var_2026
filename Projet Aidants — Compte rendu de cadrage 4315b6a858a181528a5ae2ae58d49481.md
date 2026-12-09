@@ -12,7 +12,9 @@ Créer une porte d'entrée numérique intuitive pour les proches aidants du Var,
 
 ## 1. Contexte et définition
 
-Un proche aidant accompagne régulièrement une personne âgée en perte d'autonomie, un adulte en situation de handicap ou une personne malade. Il peut ne pas avoir conscience de son statut. La charge mentale est forte ; l'enjeu est de prendre soin de l'aidant autant que de l'aidé, de prévenir l'épuisement et de favoriser le maintien à domicile lorsque possible. Accompagner aussi les transitions vers l'accueil familial ou l'EHPAD lorsque nécessaire.
+Un proche aidant accompagne régulièrement une personne âgée en perte d'autonomie, un adulte en situation de handicap ou une personne malade. Il peut ne pas avoir conscience de son statut. La charge mentale est forte ; l'enjeu est de prendre soin de l'aidant autant que de l'aidé et de prévenir l'épuisement.
+
+**Recentrage décidé lors des échanges du 9 décembre :** le produit ne traite pas directement l'ensemble du maintien à domicile ni les transitions vers l'accueil familial ou l'EHPAD. Ces situations peuvent être évoquées par l'utilisateur, mais le rôle du prototype est de l'informer et de le diriger vers le professionnel ou l'outil compétent.
 
 ## 2. Maison départementale des aidants (MDA)
 
@@ -70,6 +72,14 @@ Ces conditions financières sont des exemples rapportés pendant la réunion, no
 
 Le portail doit être accessible à une personne qui ne sait pas encore qu'elle est aidante. Éviter les longs formulaires, la multiplication des acronymes et l'obligation de renseigner d'emblée ses revenus. Les limites de Ma Boussole Aidants évoquées sont des perceptions exprimées en réunion, à confronter à l'outil réel.
 
+### Positionnement : un SAS numérique d'information et d'orientation
+
+La solution réunit plusieurs sources et portes d'entrée dans une interface commune. Elle part de la situation vécue et non du nom administratif d'une aide. Elle aide l'utilisateur à se reconnaître, répond à ses premières questions avec des sources identifiées, puis facilite le passage vers un humain.
+
+La MDA constitue le point d'entrée humain central du parcours dans le Var. Elle n'est toutefois pas l'unique destination : certaines demandes doivent remonter vers un service spécialisé, un organisme instructeur ou un outil existant.
+
+Le portail complète notamment Ma Boussole Aidants, J'aide, je m'évalue et Soutenir les aidants ; il ne cherche pas à les reproduire.
+
 ### Parcours utilisateur envisagé
 
 1. Décrire librement sa situation et identifier son rôle d'aidant.
@@ -86,6 +96,17 @@ Le portail doit être accessible à une personne qui ne sait pas encore qu'elle 
 - Agent conversationnel envisagé pour traiter les situations qui ne rentrent pas dans des cases prédéfinies.
 - Retours d'expérience et éventuellement notes de suivi ou reporting partageables : piste exploratoire, finalité et destinataires à définir.
 - Orientation vers les professionnels ; le portail ne se substitue pas à eux.
+
+### Limites fonctionnelles
+
+- Ne pas ouvrir un droit ni confirmer une éligibilité.
+- Ne pas réaliser d'évaluation sociale ou médicale.
+- Ne pas choisir un dispositif à la place du professionnel.
+- Ne pas affirmer un tarif, une prise en charge, une adresse ou un numéro non vérifié.
+- Signaler explicitement les informations issues de l'oral ou encore « à valider ».
+- Ne collecter aucune donnée personnelle qui n'est pas nécessaire à l'orientation.
+
+Les aides destinées à la personne aidée peuvent parfois soutenir indirectement l'aidant, par exemple lorsqu'un plan prévoit une solution de répit. Cette articulation relève de l'accès aux droits et doit toujours être expliquée à partir d'une source validée, puis confirmée par le professionnel compétent.
 
 ## 7. Données et sources de connaissance
 
