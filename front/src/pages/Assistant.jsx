@@ -2,8 +2,11 @@ import { useEffect, useRef, useState } from 'react'
 import Wave from '../components/Wave.jsx'
 import Landscape from '../components/Landscape.jsx'
 import Blocks from '../components/chat/Blocks.jsx'
+import Icon from '../components/Icon.jsx'
 import avatarChat from '../assets/avatar-chat.png'
 import { ask, LIVE, SUGGESTIONS, WELCOME } from '../lib/chat.js'
+import { canSpeak, useSpeech } from '../lib/voice.js'
+import { blocksToSpeech } from '../lib/speechText.js'
 
 let nextId = 1
 
@@ -18,12 +21,30 @@ function Avatar() {
   )
 }
 
-function AgentMessage({ blocks, onQuizDone }) {
+function AgentMessage({ id, blocks, audio, onQuizDone, speech }) {
+  const speaking = speech?.speakingId === id
   return (
     <li className="animate-rise flex gap-3">
       <Avatar />
       <div className="min-w-0 flex-1 rounded-3xl rounded-tl-md bg-sable p-4 sm:p-5">
-        <p className="mb-2 text-sm font-bold text-magenta-700 sm:sr-only">Cap Aidant</p>
+        <div className="mb-2 flex items-center justify-between gap-2">
+          <p className="text-sm font-bold text-magenta-700 sm:sr-only">Cap Aidant</p>
+          {canSpeak && (
+            <button
+              type="button"
+              onClick={() => speech.speak(id, { audio, texte: blocksToSpeech(blocks) })}
+              aria-label={speaking ? 'Arrêter la lecture' : 'Écouter la réponse'}
+              title={speaking ? 'Arrêter la lecture' : 'Écouter la réponse'}
+              className={`ml-auto flex h-11 w-11 shrink-0 items-center justify-center rounded-full border-2 transition ${
+                speaking
+                  ? 'border-magenta-600 bg-magenta-600 text-white'
+                  : 'border-magenta-200 bg-white text-magenta-700 hover:bg-magenta-50'
+              }`}
+            >
+              <Icon name={speaking ? 'stop' : 'speaker'} className="h-5 w-5" />
+            </button>
+          )}
+        </div>
         <Blocks blocks={blocks} onQuizDone={onQuizDone} />
       </div>
     </li>
@@ -43,8 +64,9 @@ function UserMessage({ text }) {
 
 function Typing() {
   return (
-    <li className="flex gap-3" aria-label="L’assistant écrit">
+    <li className="flex gap-3">
       <Avatar />
+      <span className="sr-only">L’assistant prépare sa réponse…</span>
       <div className="flex items-center gap-1.5 rounded-3xl rounded-tl-md bg-sable px-5 py-4" aria-hidden="true">
         <span className="dot h-2.5 w-2.5 rounded-full bg-magenta-600" />
         <span className="dot h-2.5 w-2.5 rounded-full bg-magenta-600" />
@@ -55,15 +77,18 @@ function Typing() {
 }
 
 export default function Assistant() {
-  const [messages, setMessages] = useState([{ id: 0, from: 'agent', blocks: WELCOME }])
+  const [messages, setMessages] = useState([{ id: 0, from: 'agent', blocks: WELCOME, audio: 'bienvenue' }])
   const [suggestions, setSuggestions] = useState(SUGGESTIONS)
   const [input, setInput] = useState('')
   const [busy, setBusy] = useState(false)
   const endRef = useRef(null)
   const inputRef = useRef(null)
+  const speech = useSpeech()
 
   useEffect(() => {
-    if (messages.length > 1) endRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' })
+    if (messages.length < 2) return
+    const calme = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    endRef.current?.scrollIntoView({ behavior: calme ? 'auto' : 'smooth', block: 'end' })
   }, [messages, busy])
 
   const send = async (text) => {
@@ -72,8 +97,8 @@ export default function Assistant() {
     setInput('')
     setMessages((m) => [...m, { id: nextId++, from: 'user', text: question }])
     setBusy(true)
-    const { blocks, followups } = await ask(question)
-    setMessages((m) => [...m, { id: nextId++, from: 'agent', blocks }])
+    const { blocks, followups, audio } = await ask(question)
+    setMessages((m) => [...m, { id: nextId++, from: 'agent', blocks, audio }])
     if (followups?.length) setSuggestions(followups)
     setBusy(false)
   }
@@ -111,7 +136,7 @@ export default function Assistant() {
         <ol className="space-y-5 pb-6" aria-live="polite" aria-relevant="additions" aria-label="Conversation">
           {messages.map((m) =>
             m.from === 'agent' ? (
-              <AgentMessage key={m.id} blocks={m.blocks} onQuizDone={onQuizDone} />
+              <AgentMessage key={m.id} id={m.id} blocks={m.blocks} audio={m.audio} onQuizDone={onQuizDone} speech={speech} />
             ) : (
               <UserMessage key={m.id} text={m.text} />
             ),
@@ -129,15 +154,18 @@ export default function Assistant() {
           </p>
           <ul
             aria-labelledby="suggestions-label"
-            className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 pb-3"
+            className="flex max-h-[24vh] flex-wrap gap-2 overflow-y-auto pb-3"
           >
             {suggestions.map((s) => (
-              <li key={s} className="shrink-0">
+              <li key={s}>
                 <button
                   type="button"
-                  disabled={busy}
-                  onClick={() => send(s)}
-                  className="min-h-11 rounded-full border-2 border-magenta-600 bg-white px-4 font-bold text-magenta-700 transition hover:bg-magenta-50 disabled:opacity-50"
+                  aria-disabled={busy}
+                  onClick={() => {
+                    send(s)
+                    inputRef.current?.focus()
+                  }}
+                  className="min-h-11 rounded-full border-2 border-magenta-600 bg-white px-4 text-left font-bold text-magenta-700 transition hover:bg-magenta-50 aria-disabled:cursor-not-allowed aria-disabled:opacity-50"
                 >
                   {s}
                 </button>
@@ -155,10 +183,14 @@ export default function Assistant() {
             <label htmlFor="question" className="sr-only">
               Votre question
             </label>
+            <p id="question-aide" className="sr-only">
+              Touche Entrée pour envoyer, Majuscule + Entrée pour aller à la ligne.
+            </p>
             <textarea
               id="question"
               ref={inputRef}
               rows={1}
+              aria-describedby="question-aide"
               value={input}
               onChange={(e) => setInput(e.target.value)}
               onKeyDown={(e) => {
@@ -168,14 +200,15 @@ export default function Assistant() {
                 }
               }}
               placeholder="Écrivez votre question…"
-              className="max-h-40 min-h-14 flex-1 resize-none rounded-2xl border-2 border-black/15 bg-white px-4 py-3.5 text-lg placeholder:text-muted focus:border-magenta-600 focus:outline-none"
+              className="max-h-40 min-h-14 min-w-0 flex-1 resize-none rounded-2xl border-2 border-black/15 bg-white px-4 py-3.5 text-lg placeholder:text-muted focus:border-magenta-600"
             />
             <button
               type="submit"
               disabled={busy || !input.trim()}
-              className="h-14 shrink-0 rounded-2xl bg-magenta-600 px-5 text-lg font-bold text-white transition hover:bg-magenta-700 disabled:bg-magenta-200"
+              className="flex h-14 min-w-14 shrink-0 items-center justify-center rounded-2xl bg-magenta-600 px-3 text-lg font-bold text-white transition hover:bg-magenta-700 disabled:bg-magenta-200 sm:px-5"
             >
-              Envoyer
+              <span aria-hidden="true" className="text-2xl sm:hidden">➤</span>
+              <span className="sr-only sm:not-sr-only">Envoyer</span>
             </button>
           </form>
         </div>
