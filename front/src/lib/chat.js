@@ -40,21 +40,21 @@ export function masquerDonneesPerso(texte) {
 }
 
 export const SUGGESTIONS = [
-  'Suis-je considéré comme proche aidant ?',
-  'J’ai besoin de souffler, que faire ?',
-  'Quelles aides existent pour moi ?',
+  'Suis-je considéré comme proche aidant ?',
+  'J’ai besoin de souffler, que faire ?',
+  'Quelles aides existent pour moi ?',
   'Je me sens épuisé(e)',
-  'Comment contacter la Maison des aidants ?',
+  'Comment contacter la Maison des aidants ?',
 ]
 
 export const WELCOME = [
   {
     type: 'text',
-    text: 'Bonjour, je suis l’assistant Cap Aidant. Vous aidez un parent, un conjoint, un enfant ou un ami ? Je vous explique vos droits et je vous dis vers qui vous tourner, près de chez vous, dans le Var.',
+    text: 'Bonjour, je suis l’assistant Cap Aidant. Vous aidez un parent, un conjoint, un enfant ou un ami ? Je vous explique vos droits et je vous dis vers qui vous tourner, près de chez vous, dans le Var.',
   },
   {
     type: 'text',
-    text: 'Posez votre question avec vos mots, ou touchez une des questions en bas de l’écran.',
+    text: 'Posez votre question avec vos mots, ou touchez une des questions ci-dessous.',
   },
 ]
 
@@ -65,11 +65,11 @@ const INTENTS = [
     reply: () => [
       {
         type: 'text',
-        text: 'Bonne question. Beaucoup de personnes aident un proche sans savoir qu’elles sont « aidantes ». Répondez à 4 questions, je vous dis ce qu’il en est.',
+        text: 'Bonne question. Beaucoup de personnes aident un proche sans savoir qu’elles sont « aidantes ». Répondez à 4 questions, je vous dis ce qu’il en est.',
       },
       { type: 'quiz' },
     ],
-    followups: ['J’ai besoin de souffler, que faire ?', 'Quelles aides existent pour moi ?'],
+    followups: ['J’ai besoin de souffler, que faire ?', 'Quelles aides existent pour moi ?'],
   },
   {
     id: 'epuisement',
@@ -113,7 +113,7 @@ const INTENTS = [
       },
       { type: 'sources', keys: ['mda', 'evaluation', 'epuisement'] },
     ],
-    followups: ['J’ai besoin de souffler, que faire ?', 'Comment contacter la Maison des aidants ?'],
+    followups: ['J’ai besoin de souffler, que faire ?', 'Comment contacter la Maison des aidants ?'],
   },
   {
     id: 'repit',
@@ -121,7 +121,7 @@ const INTENTS = [
     reply: () => [
       {
         type: 'text',
-        text: 'Souffler, c’est important, pour vous comme pour votre proche. La Maison départementale des aidants présente deux solutions à ne pas confondre :',
+        text: 'Souffler, c’est important, pour vous comme pour votre proche. La Maison départementale des aidants présente deux solutions à ne pas confondre :',
       },
       {
         type: 'compare',
@@ -157,7 +157,7 @@ const INTENTS = [
       },
       { type: 'sources', keys: ['mda'] },
     ],
-    followups: ['Quelles aides existent pour moi ?', 'Je me sens épuisé(e)'],
+    followups: ['Quelles aides existent pour moi ?', 'Je me sens épuisé(e)'],
   },
   {
     id: 'mda',
@@ -165,7 +165,7 @@ const INTENTS = [
     reply: () => [
       {
         type: 'text',
-        text: 'La Maison départementale des aidants est le lieu du Département du Var pour les proches aidants. Voici ce qu’elle propose :',
+        text: 'La Maison départementale des aidants est le lieu du Département du Var pour les proches aidants. Voici ce qu’elle propose :',
       },
       {
         type: 'cards',
@@ -185,7 +185,7 @@ const INTENTS = [
       },
       { type: 'sources', keys: ['mda'] },
     ],
-    followups: ['J’ai besoin de souffler, que faire ?', 'Quelles aides existent pour moi ?'],
+    followups: ['J’ai besoin de souffler, que faire ?', 'Quelles aides existent pour moi ?'],
   },
   {
     id: 'aides',
@@ -193,7 +193,7 @@ const INTENTS = [
     reply: () => [
       {
         type: 'text',
-        text: 'Les aides dépendent de votre situation et de celle de votre proche. Voici par où commencer, du plus simple au plus complet :',
+        text: 'Les aides dépendent de votre situation et de celle de votre proche. Voici par où commencer, du plus simple au plus complet :',
       },
       {
         type: 'steps',
@@ -217,7 +217,7 @@ const INTENTS = [
       },
       { type: 'sources', keys: ['boussole', 'soutenir', 'mda'] },
     ],
-    followups: ['J’ai besoin de souffler, que faire ?', 'Comment contacter la Maison des aidants ?'],
+    followups: ['J’ai besoin de souffler, que faire ?', 'Comment contacter la Maison des aidants ?'],
   },
 ]
 

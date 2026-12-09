@@ -28,7 +28,7 @@ function Text({ text }) {
 
 function Cards({ items }) {
   return (
-    <ul className="grid gap-3 sm:grid-cols-2">
+    <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2">
       {items.map((c) => {
         const t = TONES[c.color] ?? TONES.magenta
         return (
@@ -48,7 +48,7 @@ function Cards({ items }) {
 
 function Compare({ items }) {
   return (
-    <div className="grid gap-3 sm:grid-cols-2">
+    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
       {items.map((c) => {
         const t = TONES[c.color] ?? TONES.magenta
         return (
@@ -122,7 +122,7 @@ function Urgent({ text }) {
     <div role="note" className="rounded-xl border-2 border-rouge bg-white p-4 text-ink">
       <p className="font-bold">{withTelLinks(text)}</p>
       <p className="mt-2">
-        Vous êtes sourd, malentendant ou ne pouvez pas parler ? Envoyez un SMS au{' '}
+        Vous êtes sourd, malentendant ou ne pouvez pas parler ? Envoyez un SMS au{' '}
         <a href="sms:114" className="font-bold text-rouge underline decoration-2 underline-offset-4">
           114
         </a>{' '}
@@ -137,7 +137,7 @@ function Sources({ keys }) {
   if (!list.length) return null
   return (
     <div className="border-t border-black/10 pt-3">
-      <p className="text-sm font-bold text-muted">D’où vient cette réponse :</p>
+      <p className="text-sm font-bold text-muted">D’où vient cette réponse :</p>
       <ul className="mt-1 flex flex-wrap gap-x-4">
         {list.map((s) => (
           <li key={s.url}>

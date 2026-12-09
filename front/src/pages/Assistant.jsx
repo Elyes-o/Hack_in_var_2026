@@ -25,7 +25,7 @@ function Avatar() {
 function AgentMessage({ id, blocks, audio, onQuizDone, speech }) {
   const speaking = speech?.speakingId === id
   return (
-    <li className="animate-rise flex gap-3">
+    <li className="animate-rise flex scroll-mt-24 gap-3">
       <Avatar />
       <div className="min-w-0 flex-1 rounded-3xl rounded-tl-md bg-sable p-4 sm:p-5">
         <div className="mb-2 flex items-center justify-between gap-2">
@@ -90,13 +90,20 @@ export default function Assistant() {
   const [input, setInput] = useState('')
   const [busy, setBusy] = useState(false)
   const endRef = useRef(null)
+  const listRef = useRef(null)
   const inputRef = useRef(null)
   const speech = useSpeech()
 
   useEffect(() => {
     if (messages.length < 2) return
-    const calme = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    endRef.current?.scrollIntoView({ behavior: calme ? 'auto' : 'smooth', block: 'end' })
+    const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
+    const dernier = messages[messages.length - 1]
+    if (dernier.from === 'agent' && !busy) {
+      // Nouvelle réponse : on montre son début, pour ne pas avoir à remonter pour la lire.
+      listRef.current?.lastElementChild?.scrollIntoView({ behavior, block: 'start' })
+    } else {
+      endRef.current?.scrollIntoView({ behavior, block: 'end' })
+    }
   }, [messages, busy])
 
   const send = async (text) => {
@@ -115,8 +122,8 @@ export default function Assistant() {
   const onQuizDone = (isAidant) => {
     setSuggestions(
       isAidant
-        ? ['Quelles aides existent pour moi ?', 'J’ai besoin de souffler, que faire ?', 'Je me sens épuisé(e)']
-        : ['Comment contacter la Maison des aidants ?', 'Quelles aides existent pour moi ?'],
+        ? ['Quelles aides existent pour moi ?', 'J’ai besoin de souffler, que faire ?', 'Je me sens épuisé(e)']
+        : ['Comment contacter la Maison des aidants ?', 'Quelles aides existent pour moi ?'],
     )
   }
 
@@ -125,7 +132,7 @@ export default function Assistant() {
       {/* Bandeau */}
       <section className="relative isolate overflow-hidden" aria-labelledby="assistant-titre">
         <CafeScene className="absolute inset-0 -z-10 h-full w-full" />
-        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-magenta-700/90 via-magenta-700/60 to-magenta-700/10" />
+        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-magenta-700/90 via-magenta-700/80 to-magenta-700/60 sm:via-magenta-700/60 sm:to-magenta-700/10" />
         <div className="mx-auto max-w-3xl px-4 pb-12 pt-6 sm:pb-16 sm:pt-10">
           <h1 id="assistant-titre" className="title-caps text-2xl text-white sm:text-4xl">
             L’assistant Cap Aidant
@@ -142,7 +149,7 @@ export default function Assistant() {
             ? 'Les réponses sont rédigées par une IA à partir de sources officielles. Vérifiez-les auprès de la Maison des aidants avant toute démarche.'
             : 'Version de démonstration : les réponses sont préparées à l’avance.'}
         </p>
-        <ol className="space-y-5 pb-6" aria-live="polite" aria-relevant="additions" aria-label="Conversation">
+        <ol ref={listRef} className="space-y-5 pb-6" aria-live="polite" aria-relevant="additions" aria-label="Conversation">
           {messages.map((m) =>
             m.from === 'agent' ? (
               <AgentMessage key={m.id} id={m.id} blocks={m.blocks} audio={m.audio} onQuizDone={onQuizDone} speech={speech} />
@@ -152,35 +159,39 @@ export default function Assistant() {
           )}
           {busy && <Typing />}
         </ol>
-        <div ref={endRef} className="h-px scroll-mb-52" />
+
+        {/* Questions suggérées : sous la dernière réponse, elles défilent avec la conversation
+            au lieu d'occuper le bas de l'écran (important sur téléphone). */}
+        {!busy && suggestions.length > 0 && (
+          <div className="pb-6 sm:pl-14">
+            <p id="suggestions-label" className="mb-2 text-sm font-bold text-muted">
+              Vous pouvez aussi demander :
+            </p>
+            <ul aria-labelledby="suggestions-label" className="flex flex-wrap gap-2">
+              {suggestions.map((s) => (
+                <li key={s} className="max-w-full">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      send(s)
+                      // Pas de focus sur le champ avec un écran tactile : ça ouvrirait le clavier.
+                      if (window.matchMedia('(pointer: fine)').matches) inputRef.current?.focus()
+                    }}
+                    className="min-h-11 max-w-full rounded-full border-2 border-magenta-600 bg-white px-4 py-2 text-left font-bold leading-snug text-magenta-700 transition hover:bg-magenta-50"
+                  >
+                    {s}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+        <div ref={endRef} className="h-px scroll-mb-28" />
       </div>
 
-      {/* Suggestions + barre de saisie */}
+      {/* Barre de saisie */}
       <div className="sticky bottom-0 z-20 border-t border-magenta-100 bg-white/95 backdrop-blur">
         <div className="mx-auto max-w-3xl px-4 pb-[max(env(safe-area-inset-bottom),0.75rem)] pt-3">
-          <p id="suggestions-label" className="sr-only">
-            Questions suggérées
-          </p>
-          <ul
-            aria-labelledby="suggestions-label"
-            className="flex max-h-[24vh] flex-wrap gap-2 overflow-y-auto pb-3"
-          >
-            {suggestions.map((s) => (
-              <li key={s}>
-                <button
-                  type="button"
-                  aria-disabled={busy}
-                  onClick={() => {
-                    send(s)
-                    inputRef.current?.focus()
-                  }}
-                  className="min-h-11 rounded-full border-2 border-magenta-600 bg-white px-4 text-left font-bold text-magenta-700 transition hover:bg-magenta-50 aria-disabled:cursor-not-allowed aria-disabled:opacity-50"
-                >
-                  {s}
-                </button>
-              </li>
-            ))}
-          </ul>
           <form
             onSubmit={(e) => {
               e.preventDefault()

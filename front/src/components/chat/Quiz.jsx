@@ -3,10 +3,10 @@ import { SOURCES } from '../../data/sources.js'
 
 // Questions reprises du brouillon de Orga.md (à faire relire par la psychologue de la MDA).
 const QUESTIONS = [
-  'Aidez-vous régulièrement un proche (parent, conjoint, enfant, ami) dans sa vie de tous les jours ?',
-  'Vous occupez-vous pour lui des courses, des repas, de la toilette, des papiers ou des rendez-vous médicaux ?',
-  'Ce proche est-il âgé, malade ou en situation de handicap ?',
-  'Vous arrive-t-il de manquer de temps pour vous, ou d’être fatigué(e) par cette aide ?',
+  'Aidez-vous régulièrement un proche (parent, conjoint, enfant, ami) dans sa vie de tous les jours ?',
+  'Vous occupez-vous pour lui des courses, des repas, de la toilette, des papiers ou des rendez-vous médicaux ?',
+  'Ce proche est-il âgé, malade ou en situation de handicap ?',
+  'Vous arrive-t-il de manquer de temps pour vous, ou d’être fatigué(e) par cette aide ?',
 ]
 
 export default function Quiz({ onDone }) {
@@ -38,7 +38,7 @@ export default function Quiz({ onDone }) {
     // Le lien suit le texte du résultat : l'auto-évaluation pour un aidant,
     // la Maison départementale des aidants quand le texte renvoie vers elle.
     const link = aidant
-      ? { label: 'Faire le point en détail avec « J’aide, je m’évalue »', url: SOURCES.evaluation.url }
+      ? { label: 'Faire le point en détail avec « J’aide, je m’évalue »', url: SOURCES.evaluation.url }
       : { label: 'Voir la Maison des aidants', url: SOURCES.mda.url }
     return (
       <div className="animate-rise overflow-hidden rounded-xl bg-white">
@@ -81,7 +81,7 @@ export default function Quiz({ onDone }) {
 
   return (
     <fieldset className="rounded-xl bg-white p-5">
-      <legend className="sr-only">Suis-je un proche aidant ? Question {step + 1} sur {QUESTIONS.length}</legend>
+      <legend className="sr-only">Suis-je un proche aidant ? Question {step + 1} sur {QUESTIONS.length}</legend>
       <div className="flex items-center gap-2" aria-hidden="true">
         {QUESTIONS.map((_, i) => (
           <span

@@ -8,10 +8,10 @@ import { LIVE } from '../lib/chat.js'
 
 // Exemples de questions, écrites comme un aidant les poserait.
 const NOTES = [
-  { text: 'Ma mère ne peut plus faire ses courses seule. Est-ce que je suis « aidant » ?', bg: 'bg-jaune-soft', rot: '-rotate-2' },
-  { text: 'Qui peut rester avec mon mari un après-midi, le temps de mon rendez-vous ?', bg: 'bg-bleu-soft', rot: 'rotate-1' },
-  { text: 'Je suis fatiguée tout le temps. À qui je peux en parler ?', bg: 'bg-magenta-50', rot: '-rotate-1' },
-  { text: 'Est-ce qu’il existe des aides pour moi, pas seulement pour mon père ?', bg: 'bg-vert-soft', rot: 'rotate-2' },
+  { text: 'Ma mère ne peut plus faire ses courses seule. Est-ce que je suis « aidant » ?', bg: 'bg-jaune-soft', rot: '-rotate-2' },
+  { text: 'Qui peut rester avec mon mari un après-midi, le temps de mon rendez-vous ?', bg: 'bg-bleu-soft', rot: 'rotate-1' },
+  { text: 'Je suis fatiguée tout le temps. À qui je peux en parler ?', bg: 'bg-magenta-50', rot: '-rotate-1' },
+  { text: 'Est-ce qu’il existe des aides pour moi, pas seulement pour mon père ?', bg: 'bg-vert-soft', rot: 'rotate-2' },
 ]
 
 const STEPS = [
@@ -34,7 +34,7 @@ const STEPS = [
 
 const FAQ = [
   {
-    q: 'Qu’est-ce qu’un proche aidant ?',
+    q: 'Qu’est-ce qu’un proche aidant ?',
     a: (
       <>
         C’est une personne qui aide régulièrement, sans être payée pour cela, un proche âgé, malade ou en
@@ -44,7 +44,7 @@ const FAQ = [
     ),
   },
   {
-    q: 'Qu’est-ce que la Maison départementale des aidants ?',
+    q: 'Qu’est-ce que la Maison départementale des aidants ?',
     a: (
       <>
         C’est le lieu du Département du Var dédié aux proches aidants. Elle propose un accompagnement
@@ -58,15 +58,15 @@ const FAQ = [
     ),
   },
   {
-    q: 'L’assistant remplace-t-il un professionnel ?',
+    q: 'L’assistant remplace-t-il un professionnel ?',
     a: 'Non. Il vous informe et vous oriente. Pour votre situation personnelle, il vous met en lien avec les professionnels de la Maison départementale des aidants et de ses partenaires.',
   },
   {
-    q: 'Est-ce gratuit ? Dois-je créer un compte ?',
+    q: 'Est-ce gratuit ? Dois-je créer un compte ?',
     a: 'Cap Aidant est gratuit et sans inscription. Vous pouvez poser vos questions tout de suite.',
   },
   {
-    q: 'Que deviennent mes messages ?',
+    q: 'Que deviennent mes messages ?',
     // Le texte dépend du mode : en démo rien ne part de l'appareil ; avec le vrai chatbot,
     // la question est envoyée au serveur pour obtenir une réponse.
     a: LIVE
@@ -81,10 +81,13 @@ export default function Home() {
       <main id="contenu" className="flex-1">
         {/* HERO */}
         <section aria-labelledby="hero-titre" className="relative isolate overflow-hidden">
-          <CafeScene className="absolute inset-0 -z-10 h-full w-full" />
+          {/* Grand écran (1400 px et plus) : la scène entière en fond, à droite de la carte. */}
+          <CafeScene className="absolute inset-0 -z-10 hidden h-full w-full min-[1400px]:block" />
+          {/* En dessous : le décor seul en fond, et le groupe à part (sous la carte, ou à côté dès 1024 px). */}
+          <CafeScene personnages={false} className="absolute inset-0 -z-10 h-full w-full min-[1400px]:hidden" />
           <div className="absolute inset-0 -z-10 bg-gradient-to-b from-white/0 via-white/0 to-white/10" />
-          <div className="mx-auto max-w-6xl px-4 pb-28 pt-10 sm:pb-40 sm:pt-20">
-            <div className="max-w-xl rounded-2xl bg-white p-6 sm:p-10">
+          <div className="mx-auto max-w-6xl px-4 pb-28 pt-10 sm:pb-40 sm:pt-20 lg:flex lg:items-center lg:gap-6 min-[1400px]:block">
+            <div className="mx-auto max-w-xl rounded-2xl bg-white p-6 sm:p-10 lg:mx-0 lg:w-[55%] lg:max-w-[36rem] lg:shrink-0">
               <h1 id="hero-titre" className="title-caps text-4xl leading-[1.05] text-magenta-600 sm:text-6xl">
                 Vous aidez un proche&nbsp;?{' '}
                 <span className="relative inline-block text-ink">
@@ -108,10 +111,15 @@ export default function Home() {
                   <Circle className="pointer-events-none absolute -inset-x-4 -inset-y-3 h-[calc(100%+1.5rem)] w-[calc(100%+2rem)] text-magenta-600" />
                 </span>
               </div>
-              <a href="#comment" className="mt-6 inline-block font-bold text-magenta-700 underline underline-offset-4">
+              <a href="#comment" className="mt-4 inline-flex min-h-11 items-center font-bold text-magenta-700 underline underline-offset-4">
                 Comment ça marche&nbsp;?
               </a>
             </div>
+            {/* Le groupe en entier, pour qu'il ne soit pas caché derrière la carte. */}
+            <CafeScene
+              cadrage="groupe"
+              className="mx-auto -mb-6 mt-4 block h-56 w-full max-w-xl sm:-mb-10 sm:h-80 lg:my-0 lg:h-[26rem] lg:max-w-none lg:flex-1 min-[1400px]:hidden"
+            />
           </div>
           <Wave className="absolute inset-x-0 bottom-0 h-16 w-full sm:h-24" />
         </section>
@@ -123,16 +131,16 @@ export default function Home() {
           </h2>
           <p className="mt-3 max-w-2xl text-lg text-muted">
             Aider un proche prend du temps et de l’énergie. Trouver la bonne information ne devrait pas en
-            prendre en plus. Voici le genre de questions que vous pouvez poser :
+            prendre en plus. Voici le genre de questions que vous pouvez poser :
           </p>
-          <ul className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4" aria-label="Exemples de questions">
+          <ul className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4" aria-label="Exemples de questions">
             {NOTES.map((n) => (
               <li key={n.text} className={`${n.bg} ${n.rot} rounded-sm p-5 shadow-[2px_3px_0_rgba(31,26,36,0.08)]`}>
                 <p className="font-hand text-xl leading-snug text-ink">{n.text}</p>
               </li>
             ))}
           </ul>
-          <div className="mt-12 grid gap-8 sm:grid-cols-3">
+          <div className="mt-12 grid grid-cols-1 gap-8 sm:grid-cols-3">
             <div>
               <h3 className="font-display text-2xl font-bold text-magenta-700">Il parle simplement</h3>
               <p className="mt-1 text-muted">Pas de jargon, pas de sigles. Écrivez comme vous parlez.</p>
@@ -158,7 +166,7 @@ export default function Home() {
             <h2 id="comment-titre" className="title-caps text-2xl text-magenta-600 sm:text-3xl">
               Comment ça marche&nbsp;?
             </h2>
-            <ol className="mt-10 grid gap-6 sm:grid-cols-3">
+            <ol className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-3">
               {STEPS.map((s, i) => (
                 <li key={s.title} className="flex gap-4 sm:flex-col">
                   <span
@@ -168,7 +176,7 @@ export default function Home() {
                     {i + 1}
                     <Circle className="absolute inset-0 h-full w-full" />
                   </span>
-                  <div>
+                  <div className="min-w-0">
                     <h3 className="font-display text-xl font-bold">
                       <span className="sr-only">Étape {i + 1} : </span>
                       {s.title}
@@ -210,7 +218,7 @@ export default function Home() {
             Nos sources
           </h2>
           <p className="mt-2 text-muted">L’assistant s’appuie sur ces sites et les cite dans ses réponses.</p>
-          <ul className="mt-5 grid gap-x-8 gap-y-5 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="mt-5 grid grid-cols-1 gap-x-8 gap-y-5 sm:grid-cols-2 lg:grid-cols-3">
             {SOURCE_LIST.map((s) => (
               <li key={s.url}>
                 <a
@@ -221,7 +229,7 @@ export default function Home() {
                 >
                   <span className="block font-bold text-magenta-700 underline underline-offset-4">{s.name}</span>
                   <span className="block text-sm text-muted">
-                    {s.what} <span className="whitespace-nowrap">({new URL(s.url).hostname.replace('www.', '')})</span>
+                    {s.what} <span className="break-all">({new URL(s.url).hostname.replace('www.', '')})</span>
                   </span>
                   <span className="sr-only">(nouvelle fenêtre)</span>
                 </a>

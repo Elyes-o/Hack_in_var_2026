@@ -3,6 +3,8 @@
 // Par la fenêtre, un bout de Var (mer, soleil, pin parasol) ; un brin d'olivier sur la table.
 // La scène est à droite : à gauche, la carte du titre la recouvre.
 
+import { useId } from 'react'
+
 const C = {
   table: '#e59b6c',
   tableBord: '#d98a5c',
@@ -77,41 +79,57 @@ const PERSONNES = [
   { x: 1281, peau: '#f1bf98' },
 ]
 
-export default function CafeScene({ className = '' }) {
+// cadrage « fond » : toute la scène, en arrière-plan (ordinateur).
+// cadrage « groupe » : recadrée sur les quatre personnes et la table, en entier (téléphone, tablette).
+// personnages={false} : seulement le décor (mur, fenêtre, plantes).
+export default function CafeScene({ className = '', cadrage = 'fond', personnages = true }) {
   const [p1, p2, p3, p4] = PERSONNES
+  // Identifiants uniques : la scène peut apparaître deux fois sur la même page.
+  const uid = useId().replace(/:/g, '')
+  const id = (nom) => `cafe-${nom}-${uid}`
+  const groupe = cadrage === 'groupe'
   return (
-    <svg viewBox="0 0 1440 640" preserveAspectRatio="xMaxYMid slice" className={className} aria-hidden="true">
+    <svg
+      viewBox={groupe ? '810 150 600 450' : '0 0 1440 640'}
+      preserveAspectRatio={groupe ? 'xMidYMax meet' : 'xMaxYMid slice'}
+      className={className}
+      aria-hidden="true"
+    >
       <defs>
-        <linearGradient id="cafe-mur" x1="0" y1="0" x2="0" y2="1">
+        <linearGradient id={id('mur')} x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stopColor="#ffe3cf" />
           <stop offset="0.6" stopColor="#fbcdcf" />
           <stop offset="1" stopColor="#f3b3c6" />
         </linearGradient>
-        <linearGradient id="cafe-ciel" x1="0" y1="0" x2="0" y2="1">
+        <linearGradient id={id('ciel')} x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stopColor="#ffd9a0" />
           <stop offset="1" stopColor="#ffb3a7" />
         </linearGradient>
-        <radialGradient id="cafe-lumiere" cx="0.72" cy="0.35" r="0.55">
+        <radialGradient id={id('lumiere')} cx="0.72" cy="0.35" r="0.55">
           <stop offset="0" stopColor="#fff4dc" stopOpacity="0.9" />
           <stop offset="1" stopColor="#fff4dc" stopOpacity="0" />
         </radialGradient>
-        <clipPath id="cafe-fenetre">
+        <clipPath id={id('fenetre')}>
           <rect x="930" y="60" width="340" height="230" rx="14" />
         </clipPath>
       </defs>
 
+      {!groupe && (
+        <>
       {/* Mur et lumière */}
-      <rect width="1440" height="640" fill="url(#cafe-mur)" />
-      <rect width="1440" height="640" fill="url(#cafe-lumiere)" />
+      <rect width="1440" height="640" fill={`url(#${id('mur')})`} />
+      <rect width="1440" height="640" fill={`url(#${id('lumiere')})`} />
       {Array.from({ length: 14 }).map((_, i) => (
         <circle key={i} cx={60 + ((i * 197) % 1380)} cy={60 + ((i * 113) % 360)} r={i % 3 ? 3 : 5} fill="#fff" opacity="0.5" />
       ))}
 
+      {personnages && (
+        <>
       {/* Fenêtre sur le Var */}
       {/* Agrandie d’un quart autour de son centre */}
       <g transform="translate(0 30) translate(1100 175) scale(1.25) translate(-1100 -175)">
-      <g clipPath="url(#cafe-fenetre)">
-        <rect x="930" y="60" width="340" height="230" fill="url(#cafe-ciel)" />
+      <g clipPath={`url(#${id('fenetre')})`}>
+        <rect x="930" y="60" width="340" height="230" fill={`url(#${id('ciel')})`} />
         <circle cx="1000" cy="115" r="30" fill="#fff1b0" />
         <path d="M930 210 L1000 180 L1070 195 L1150 165 L1270 190 L1270 290 L930 290Z" fill="#c792c9" opacity="0.8" />
         <rect x="930" y="222" width="340" height="70" fill="#3d8fd1" />
@@ -129,6 +147,13 @@ export default function CafeScene({ className = '' }) {
       <rect x="1380" y="380" width="70" height="90" rx="12" fill="#c7663d" />
       <path d="M1415 380 C1390 320 1360 300 1350 270 M1415 380 C1420 320 1430 280 1450 250" stroke="#3a7339" strokeWidth="14" fill="none" strokeLinecap="round" />
 
+        </>
+      )}
+        </>
+      )}
+
+      {personnages && (
+        <>
       {/* Grand-mère : chignon, lunettes, gilet corail */}
       <Personne
         {...p1}
@@ -212,6 +237,8 @@ export default function CafeScene({ className = '' }) {
           <circle cx={x + 30} cy="508" r="13" fill={peau} />
         </g>
       ))}
+        </>
+      )}
     </svg>
   )
 }

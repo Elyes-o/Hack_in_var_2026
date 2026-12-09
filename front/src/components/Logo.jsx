@@ -14,10 +14,10 @@ function Pin({ className = '' }) {
 export default function Logo({ light = false }) {
   return (
     <span className="relative inline-flex items-end gap-0.5 leading-none">
-      <span className={`title-caps whitespace-nowrap text-xl tracking-normal sm:text-2xl ${light ? 'text-white' : 'text-magenta-600'}`}>
+      <span className={`title-caps whitespace-nowrap text-lg tracking-normal min-[380px]:text-xl sm:text-2xl ${light ? 'text-white' : 'text-magenta-600'}`}>
         Cap Aidant
       </span>
-      <Pin className={`-mb-1 h-6 w-6 shrink-0 sm:h-7 sm:w-7 ${light ? 'text-[#9fd39a]' : 'text-[#2f6b2c]'}`} />
+      <Pin className={`-mb-1 hidden h-6 w-6 shrink-0 min-[380px]:block sm:h-7 sm:w-7 ${light ? 'text-[#9fd39a]' : 'text-[#2f6b2c]'}`} />
       <Underline className="absolute -bottom-2 left-0 h-2.5 w-full text-jaune" />
     </span>
   )
