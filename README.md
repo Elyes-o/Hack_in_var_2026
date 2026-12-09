@@ -72,6 +72,10 @@ Le site est alors sur http://localhost:5173.
 
 Il faut la clé de ninfer ; le détail est dans [docs/installation.md](docs/installation.md#2-le-back-en-local).
 
+### Tout en conteneurs
+
+`docker compose build && docker compose up -d`, après avoir rempli `.env` : voir [docs/deploiement.md](docs/deploiement.md).
+
 ```bash
 cd back
 npm install

@@ -1,18 +1,59 @@
+# Cap Aidant : le site (web), le chatbot (back) et, avec le profil « tunnel », sa publication par un
+# tunnel Cloudflare. Réglages dans .env, à la racine (voir .env.example) :
+#   docker compose build && docker compose up -d
+# Le projet s'appelle cap-aidant : sur la machine qui publie le site, il reprend les conteneurs en place.
+name: cap-aidant
+
 services:
+  web:
+    build: ./front
+    restart: unless-stopped
+    ports:
+      # Pour tester en local : http://localhost:8090 (et /secours/). Le public passe par le tunnel.
+      - "127.0.0.1:${PORT_WEB:-8090}:80"
+    depends_on:
+      - back
+
   back:
     build:
       context: .
       dockerfile: back/Dockerfile
-    container_name: cap-aidant-back
     restart: unless-stopped
-    ports:
-      # Accessible seulement depuis cette machine. Pour l'exposer, passer par un reverse proxy en HTTPS
-      # et régler CONFIANCE_PROXY=true, pour que la limite de requêtes voie l'adresse réelle du client.
-      - "127.0.0.1:8080:8080"
-    env_file:
-      - path: back/.env
-        required: false
+    # Pas de port publié : seul nginx (web) appelle le back, et lui transmet l'adresse du client.
     environment:
       - TZ=Europe/Paris
+      - NINFER_URL=${NINFER_URL:-http://host.docker.internal:18080/v1}
+      - NINFER_API_KEY=${NINFER_API_KEY:-}
+      - ORIGINES=${SITE_URL:-http://localhost:8090}
+      - CONFIANCE_PROXY=true
     extra_hosts:
       - "host.docker.internal:host-gateway"
+
+  tunnel:
+    image: cloudflare/cloudflared:latest
+    profiles: [tunnel]
+    restart: unless-stopped
+    user: "1000:1000"
+    command: >-
+      tunnel --no-autoupdate --config /etc/cloudflared/config.yml
+      run --credentials-file /etc/cloudflared/creds.json ${CLOUDFLARE_TUNNEL_ID:-}
+    configs:
+      - source: cloudflared
+        target: /etc/cloudflared/config.yml
+    volumes:
+      # Identifiants du tunnel, hors du dépôt. Absents : le tunnel ne démarre pas (rien n'est créé à leur place).
+      - type: bind
+        source: ${CLOUDFLARE_CREDENTIALS:-./identifiants-du-tunnel-absents.json}
+        target: /etc/cloudflared/creds.json
+        read_only: true
+        bind:
+          create_host_path: false
+    depends_on:
+      - web
+
+configs:
+  cloudflared:
+    content: |
+      # Tout ce qui arrive par le tunnel va au site.
+      ingress:
+        - service: http://web:80

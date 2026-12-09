@@ -40,7 +40,7 @@ La FAQ de l'accueil dit honnêtement ce qui se passe, selon que le chatbot est b
 
 - Aucun secret dans le dépôt ni dans son historique ; le dépôt est privé.
 - Les fichiers `.env` sont ignorés (`.gitignore`), sauf `front/.env.example`.
-- Back en conteneur ([`docker-compose.yml`](../docker-compose.yml)) : accessible seulement depuis la machine ; l'image ne contient que le code et `fiches.json` (`.dockerignore`), et tourne sans droits d'administrateur.
+- Conteneurs ([`docker-compose.yml`](../docker-compose.yml)) : le back n'a aucun port publié, seul nginx l'appelle ; son image ne contient que le code et `fiches.json` (`.dockerignore`) et tourne sans droits d'administrateur ; nginx pose les en-têtes de sécurité ([`front/nginx.conf`](../front/nginx.conf)).
 
 ## Ce qui reste à faire
 

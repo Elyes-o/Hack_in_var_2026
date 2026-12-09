@@ -42,7 +42,7 @@ npm run dev            # relance à chaque modification
 
 Le back répond sur `http://localhost:8080/api/chat`. Vérifier qu'il tourne : `curl http://localhost:8080/sante`.
 
-Avec Docker, depuis la racine du dépôt : `docker compose up -d back`. Il lit `back/.env` ; `NINFER_URL` doit alors être une adresse de ninfer joignable depuis le conteneur.
+Pour lancer tout le site (front, back et version de secours) dans des conteneurs, voir [Déploiement](deploiement.md) : il est alors sur http://localhost:8090.
 
 Le détail du code est dans [Chatbot](chatbot.md).
 

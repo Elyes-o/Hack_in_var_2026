@@ -67,4 +67,4 @@ Côté front :
 À faire côté serveur (le front ne peut pas le garantir) :
 
 - L'adresse du back (`VITE_CHAT_API_URL`) est visible dans le code publié : le back limite déjà la taille des messages et le nombre de requêtes par adresse ; régler `ORIGINES` sur l'adresse du site publié.
-- Servir le site en HTTPS, avec les en-têtes `X-Frame-Options: DENY` (ou `frame-ancestors 'none'`) et `X-Content-Type-Options: nosniff`, qui ne peuvent pas être posés depuis la page.
+- En-têtes que la page ne peut pas poser elle-même (`X-Frame-Options: DENY`, `frame-ancestors 'none'`, `X-Content-Type-Options: nosniff`) : posés par [`nginx.conf`](nginx.conf), dans l'image construite par [`Dockerfile`](Dockerfile) ; HTTPS assuré par Cloudflare.

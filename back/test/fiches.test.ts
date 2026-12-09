@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { BESOINS, chercherFiches, FICHES, outilChercherFiches } from '../src/fiches.ts'
+import { SOURCES } from '../../front/src/data/sources.js'
 
 const ids = (r: ReturnType<typeof chercherFiches>) => r.fiches.map((f) => f.id)
 
@@ -56,4 +57,11 @@ test('l’outil valide ses arguments et décrit chaque besoin', () => {
   )
   assert.throws(() => outilChercherFiches.executer('{"besoins":["inconnu"]}'))
   assert.equal((outilChercherFiches.executer('{"besoins":["repit"],"commune":null}') as any).commune, null)
+})
+
+test('chaque source citée par une fiche est connue du front, avec la même adresse', () => {
+  // Sinon le front n'affiche pas la source dans le bloc « D'où vient cette réponse ».
+  for (const { source } of FICHES) {
+    assert.equal((SOURCES as Record<string, { url: string }>)[source.cle]?.url, source.url, `source ${source.cle}`)
+  }
 })
