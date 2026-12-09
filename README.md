@@ -11,6 +11,18 @@
 
 ---
 
+## Documentation
+
+Toute la documentation est dans [`docs/`](docs/README.md) :
+[architecture](docs/architecture.md) ·
+[installation](docs/installation.md) ·
+[front](docs/front.md) ·
+[chatbot](docs/chatbot.md) ·
+[données](docs/donnees.md) ·
+[sécurité et RGPD](docs/securite-rgpd.md) ·
+[déploiement](docs/deploiement.md) ·
+[contribuer](docs/contribuer.md).
+
 ## Le projet
 
 Un proche aidant accompagne régulièrement une personne âgée, malade ou en situation de handicap. Beaucoup ne se reconnaissent pas comme tels, ne connaissent pas leurs droits et s'épuisent sans savoir vers qui se tourner.
@@ -95,16 +107,23 @@ La charte graphique est décrite dans [front/docs/CHARTE.md](front/docs/CHARTE.m
 
 ```
 .
+├── docs/                  Documentation du projet (commencer par docs/README.md)
 ├── front/                 Application web (React + Vite)
 │   ├── src/pages/         Accueil et Assistant
-│   ├── src/components/    En-tête, pied de page, blocs du chat, quiz…
-│   ├── src/lib/chat.js    Appel au chatbot et réponses simulées
-│   ├── public/            Favicon, icônes d'application, manifeste
+│   ├── src/components/    En-tête, scène du café, blocs du chat, quiz…
+│   ├── src/lib/           Appel au chatbot, filtre des réponses, voix, taille du texte
+│   ├── public/            Icônes d'application, manifeste, enregistrements audio
+│   ├── scripts/           Génération des enregistrements audio
 │   └── docs/              Charte graphique et captures d'écran
+├── n8n/                   Workflow du chatbot (copie de la version dans n8n)
+├── data/
+│   ├── base-connaissances/  Les 30 fiches vérifiées, leur générateur, le prompt système
+│   └── scenarios-test.md    Scénarios de test du chatbot
 ├── logos-propositions/    Pistes de logo générées pendant le hackathon
-├── docker-compose.yml     n8n (back du chatbot)
+├── docker-compose.yml     n8n en local
 ├── KickOff.md             Cadrage : objectifs, parties prenantes, questions ouvertes
 ├── Orga.md                Organisation de l'équipe et planning
+├── Pitch.md               Pitch et scénario de démonstration
 └── Ressources.md          Sources de référence des données
 ```
 
