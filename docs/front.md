@@ -27,7 +27,7 @@ front/
     │       ├── Quiz.jsx     Questionnaire « Suis-je proche aidant ? »
     │       └── colors.js    Couleurs des cartes
     ├── lib/
-    │   ├── chat.js          Appel au webhook, réponses de démo, masquage des coordonnées
+    │   ├── chat.js          Appel au back, réponses de démo, masquage des coordonnées
     │   ├── sanitize.js      Filtre des réponses du chatbot avant affichage
     │   ├── speechText.js    Transforme une réponse en texte à lire
     │   ├── voice.js         Lecture : enregistrement ou voix du navigateur
@@ -37,7 +37,7 @@ front/
 
 ## Format des réponses
 
-Le webhook reçoit `POST { message, sessionId }` et renvoie :
+Le back reçoit `POST { message, sessionId }` et renvoie :
 
 ```json
 {

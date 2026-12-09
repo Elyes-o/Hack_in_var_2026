@@ -8,14 +8,14 @@ Le front est un site statique.
 
 ```bash
 cd front
-echo "VITE_CHAT_API_URL=https://<instance-n8n>/webhook/cap-aidant" > .env.local
+echo "VITE_CHAT_API_URL=https://<adresse-du-back>/api/chat" > .env.local
 npm ci
 npm run build
 ```
 
 Le dossier `front/dist` se dépose sur n'importe quel hébergement statique (serveur web, hébergeur de sites statiques). Grâce au routage par `#`, aucune règle de réécriture n'est nécessaire.
 
-L'adresse du webhook est inscrite dans le code publié **et** dans la CSP au moment du build : il faut reconstruire le site si elle change.
+L'adresse du back est inscrite dans le code publié **et** dans la CSP au moment du build : il faut reconstruire le site si elle change.
 
 Vérifier la version publiée en local avant de la déposer :
 
@@ -44,17 +44,17 @@ add_header Content-Security-Policy "frame-ancestors 'none'" always;
 add_header X-Content-Type-Options "nosniff" always;
 ```
 
-## L'instance n8n
+## Le back
+
+Le back tourne dans un conteneur : `docker compose up -d back`, depuis la racine du dépôt, avec `back/.env` (voir [Installation](installation.md#variables-denvironnement)).
 
 Avant d'ouvrir le chat au public :
 
-- [ ] HTTPS devant n8n (reverse proxy), et `WEBHOOK_URL` réglé sur l'adresse publique.
-- [ ] Limite de requêtes par adresse IP sur `/webhook/cap-aidant` dans le reverse proxy.
-- [ ] Option « Allowed Origins » du nœud Webhook limitée à l'adresse du site.
-- [ ] `N8N_CORS_ORIGIN` limité à l'adresse du site.
-- [ ] `EXECUTIONS_DATA_SAVE_ON_SUCCESS=none`, `EXECUTIONS_DATA_PRUNE=true`, `EXECUTIONS_DATA_MAX_AGE` court.
-- [ ] Version de n8n fixée, et mise à jour suivie.
-- [ ] Workflow actif, empreinte des fiches vérifiée (voir [Chatbot](chatbot.md#mettre-à-jour-les-fiches)).
+- [ ] HTTPS devant le back (reverse proxy), et `CONFIANCE_PROXY=true` pour que la limite de requêtes voie l'adresse réelle des personnes.
+- [ ] `ORIGINES` réglé sur l'adresse du site publié.
+- [ ] Clé de ninfer lue dans Infisical, jamais écrite dans le dépôt.
+- [ ] `GET /sante` surveillé.
+- [ ] Tests passés (`npm test`) et scénarios prioritaires rejoués avec les fiches en place.
 - [ ] Message d'urgence validé par la psychologue de la MDA.
 
 La liste complète des points de sécurité restants est dans [Sécurité et RGPD](securite-rgpd.md#ce-qui-reste-à-faire).

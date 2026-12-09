@@ -51,7 +51,7 @@ Navigateur ──► Front React (Vite) ──POST { message, sessionId }──�
 ```
 
 - **Front** ([front/](front/)) : React 19, Vite, Tailwind CSS 4. Page d'accueil et assistant avec réponses visuelles (cartes, comparatifs, étapes, encadrés, sources, quiz).
-- **Back** ([back/](back/)) : serveur Node en TypeScript. Un agent qui interroge les fiches vérifiées avec un outil, puis met la réponse en forme pour le front. L'ancien workflow [n8n](n8n/) reste en place jusqu'à la bascule.
+- **Back** ([back/](back/)) : serveur Node en TypeScript. Un agent qui interroge les fiches vérifiées avec un outil, puis met la réponse en forme pour le front.
 - **Données** : uniquement des sources officielles listées dans [Ressources.md](Ressources.md) ; chaque réponse cite la sienne.
 
 Sans back branché, le front utilise des réponses simulées (`front/src/lib/chat.js`), ce qui suffit pour une démo.
@@ -70,7 +70,7 @@ Le site est alors sur http://localhost:5173.
 
 ### Back
 
-Voir [back/README.md](back/README.md). En bref :
+Il faut la clé de ninfer ; le détail est dans [docs/installation.md](docs/installation.md#2-le-back-en-local).
 
 ```bash
 cd back
@@ -114,12 +114,11 @@ La charte graphique est décrite dans [front/docs/CHARTE.md](front/docs/CHARTE.m
 │   ├── scripts/           Génération des enregistrements audio
 │   └── docs/              Charte graphique et captures d'écran
 ├── back/                  Back du chatbot (Node, TypeScript)
-├── n8n/                   Ancien back (workflow n8n), retiré après la bascule
 ├── data/
 │   ├── base-connaissances/  Les 30 fiches vérifiées, leur générateur, le prompt système
 │   └── scenarios-test.md    Scénarios de test du chatbot
 ├── logos-propositions/    Pistes de logo générées pendant le hackathon
-├── docker-compose.yml     Back (et n8n jusqu'à la bascule)
+├── docker-compose.yml     Back en conteneur
 ├── KickOff.md             Cadrage : objectifs, parties prenantes, questions ouvertes
 ├── Orga.md                Organisation de l'équipe et planning
 ├── Pitch.md               Pitch et scénario de démonstration

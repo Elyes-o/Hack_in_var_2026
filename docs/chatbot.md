@@ -1,25 +1,34 @@
 # Chatbot
 
-Le chatbot est un workflow n8n, « Cap Aidant – chat du front ». La version qui fait foi est celle de l'instance n8n ; le dossier [`n8n/`](../n8n/) en est une copie, à mettre à jour après chaque modification dans n8n.
+Le chatbot est un serveur Node 24 en TypeScript, dans [`back/`](../back/). Node exécute directement les fichiers `.ts` : il n'y a pas d'étape de compilation.
 
-## Le workflow
+```
+POST /api/chat   { message, sessionId }  →  { blocks, followups }
+GET  /sante      { ok: true }
+```
 
-| Nœud | Fichier | Rôle |
-|---|---|---|
-| Webhook | — | Reçoit `POST /webhook/cap-aidant` avec `{ message, sessionId }` |
-| Préparer la question | [`preparer.js`](../n8n/preparer.js) | Coupe le message à 2000 caractères et l'identifiant à 100 ; ajoute les 30 fiches, le prompt système et l'empreinte des fiches |
-| Assistant Cap Aidant | — | Agent LangChain, 4 étapes au plus |
-| Modèle | — | `qwen4-35b-a3b` servi par ninfer ; température 0,5 ; 1500 tokens au plus ; délai 60 s ; réponse en JSON |
-| Mémoire | — | Les 6 derniers échanges de la conversation, rangés par `sessionId` |
-| Outil `chercher_fiches` | [`outil.js`](../n8n/outil.js) | Renvoie au plus 5 fiches selon les besoins et la commune |
-| Mettre en forme | [`forme.js`](../n8n/forme.js) | Transforme le JSON du modèle en blocs pour le front |
-| Répondre au front | — | Renvoie `{ blocks, followups }` |
+## Le code
 
-Le workflow complet, au format du SDK de n8n, est dans [`cap-aidant.workflow.ts`](../n8n/cap-aidant.workflow.ts), et l'export JSON à importer dans n8n est à côté.
+| Fichier | Rôle |
+|---|---|
+| [`contrat.ts`](../back/src/contrat.ts) | Les formats : requête du front, réponse du modèle (schéma zod, aussi imposé au modèle), blocs du front |
+| [`agent.ts`](../back/src/agent.ts) | La boucle d'agent : le modèle appelle des outils jusqu'à sa réponse finale, 4 tours au plus |
+| [`fiches.ts`](../back/src/fiches.ts) | Les fiches de `fiches.json` et l'outil `chercher_fiches` |
+| [`prompt.ts`](../back/src/prompt.ts) | Le prompt système |
+| [`forme.ts`](../back/src/forme.ts) | Réponse du modèle → blocs du front |
+| [`memoire.ts`](../back/src/memoire.ts) | Les 6 derniers échanges de chaque conversation, en mémoire vive, effacés après 30 min |
+| [`assistant.ts`](../back/src/assistant.ts) | Assemble mémoire, agent et mise en forme |
+| [`serveur.ts`](../back/src/serveur.ts) | HTTP : origines autorisées (CORS), taille des messages, nombre de requêtes par adresse |
+| [`ninfer.ts`](../back/src/ninfer.ts) | Appel au modèle `qwen4-35b-a3b` servi par ninfer (API compatible OpenAI) ; température 0,5 ; 1500 tokens au plus |
+| [`config.ts`](../back/src/config.ts), [`main.ts`](../back/src/main.ts) | Réglages par variables d'environnement, démarrage |
+
+Chaque liste n'est écrite qu'à un endroit. Les besoins de `BESOINS` (`fiches.ts`) donnent à la fois les valeurs acceptées par l'outil et sa description. Les types de bloc de `BLOCS_MODELE` (`contrat.ts`) donnent à la fois le schéma de réponse et les consignes du prompt.
+
+**Ajouter un outil** : le déclarer avec `outil({ nom, description, parametres, executer })` (`agent.ts`), où `parametres` est un schéma zod, puis l'ajouter à la liste `outils` de `assistant.ts`. Une erreur dans un outil ne bloque pas la réponse : elle est rendue au modèle, qui peut corriger son appel.
 
 ## Le prompt système
 
-Le prompt utilisé en production est dans `preparer.js`. La version de travail, commentée pour l'équipe, est dans [`data/base-connaissances/prompt-systeme.md`](../data/base-connaissances/prompt-systeme.md). Ses règles principales :
+Le prompt utilisé est dans [`prompt.ts`](../back/src/prompt.ts). La version de travail, commentée pour l'équipe, est dans [`data/base-connaissances/prompt-systeme.md`](../data/base-connaissances/prompt-systeme.md). Ses règles principales :
 
 1. **Sources** : répondre uniquement à partir des fiches renvoyées par `chercher_fiches`, appelé une seule fois. Aucun droit, montant, adresse ou numéro qui ne soit pas dans une fiche. Sinon : « Je n'ai pas d'information vérifiée sur ce point » et orientation vers la MDA.
 2. **Prudence** : un coût « à confirmer » est présenté comme tel ; une fiche de confiance faible ne sert jamais de contact ; ne jamais dire qu'une personne « a droit » à une aide.
@@ -30,7 +39,7 @@ Le prompt utilisé en production est dans `preparer.js`. La version de travail, 
 
 ## L'outil de recherche
 
-`chercher_fiches` reçoit `{ besoins: [...], commune }`. Les besoins sont un vocabulaire simple, traduit en catégories de fiches :
+`chercher_fiches` reçoit `{ besoins: [...], commune }`. Les besoins sont un vocabulaire simple, traduit en catégories de fiches (table `BESOINS` de `fiches.ts`) :
 
 | Besoin | Catégories |
 |---|---|
@@ -45,31 +54,36 @@ Le prompt utilisé en production est dans `preparer.js`. La version de travail, 
 | `handicap`, `maladie`, `demarches` | catégories du même nom |
 | `interlocuteur` | organismes, ressources locales et nationales |
 
-Les fiches locales ne sont gardées que si elles couvrent la commune donnée (« La Seyne » trouve « La Seyne-sur-Mer »). Le tri met en premier les fiches qui correspondent le mieux, puis les plus proches, puis les plus fiables ; une fiche de confiance faible passe toujours en dernier. L'outil ajoute des remarques au modèle, par exemple « demande la commune » quand des ressources locales existent.
+Les fiches locales ne sont gardées que si elles couvrent la commune donnée (« La Seyne » trouve « La Seyne-sur-Mer »). Le tri met en premier les fiches qui correspondent le mieux, puis les plus proches, puis les plus fiables ; une fiche de confiance faible passe toujours en dernier. L'outil renvoie au plus 5 fiches et ajoute des remarques au modèle, par exemple « demande la commune » quand des ressources locales existent.
 
 ## Les garde-fous
 
 | Risque | Protection |
 |---|---|
-| Contact ou lien inventé | Les cartes et liens sont reconstruits à partir des fiches dans `forme.js` ; les identifiants inconnus sont ignorés |
-| Réponse illisible ou piégée | `forme.js` retire le Markdown ; le front filtre encore (`sanitize.js`) ; une réponse vide est remplacée par une orientation vers la MDA |
+| Contact ou lien inventé | Les cartes et liens sont reconstruits à partir des fiches dans `forme.ts` ; les identifiants inconnus sont ignorés |
+| Réponse illisible ou piégée | Le modèle doit suivre le schéma de `contrat.ts`, revérifié à la réception ; `forme.ts` retire le Markdown ; le front filtre encore (`sanitize.js`) ; une réponse vide est remplacée par une orientation vers la MDA |
 | Personne en détresse | Bloc d'urgence au texte fixe (15, 112, 3114 ; SMS 114 ajouté par le front), placé en tête si le modèle le demande **ou** si le message contient des mots de détresse |
-| Question trop longue, boucle | 2000 caractères, 4 étapes d'agent, 1500 tokens, 60 s pour le modèle, 120 s pour le workflow |
-| Données personnelles | Masquées par le front avant l'envoi ; le prompt interdit d'en demander |
+| Question trop longue, boucle | 2000 caractères, 4 tours d'agent, 1500 tokens par appel, 40 s par question (le front abandonne à 45 s) |
+| Abus | Origines autorisées (`ORIGINES`), 20 requêtes par minute et par adresse, 16 Ko par requête |
+| Données personnelles | Masquées par le front avant l'envoi ; le prompt interdit d'en demander ; le back ne journalise jamais les messages |
 
 Les améliorations encore à faire sont listées dans [Sécurité et RGPD](securite-rgpd.md#ce-qui-reste-à-faire).
 
 ## Mettre à jour les fiches
 
-1. Modifier [`data/base-connaissances/generer_fiches.py`](../data/base-connaissances/generer_fiches.py), puis dans ce dossier : `python3 generer_fiches.py fiches.json`.
-2. Depuis la racine du dépôt : `python3 n8n/maj-fiches.py`. Il met à jour `preparer.js` et `cap-aidant.workflow.ts`, et affiche l'empreinte attendue.
-3. Coller `preparer.js` dans le nœud « Préparer la question » de n8n.
-4. Vérifier que le champ `fichesEmpreinte` d'une exécution correspond à l'empreinte affichée à l'étape 2.
+1. Modifier [`data/base-connaissances/generer_fiches.py`](../data/base-connaissances/generer_fiches.py), puis dans ce dossier : `python3 generer_fiches.py fiches.json`. Une nouvelle source a besoin de sa `cle` dans `SRC` et d'une entrée dans `front/src/data/sources.js`.
+2. Relancer les tests (`cd back && npm test`) et redémarrer le back : il lit `fiches.json` au démarrage et refuse de démarrer si une fiche est mal formée.
 
 Voir aussi [Données](donnees.md).
 
 ## Tester
 
-Les scénarios sont dans [`data/scenarios-test.md`](../data/scenarios-test.md), par ordre de priorité, avec une grille commune : besoin reformulé, ton respectueux, pas de diagnostic, pistes sourcées, prochaine étape concrète, orientation vers la MDA si utile, aucune donnée personnelle demandée.
+```bash
+cd back
+npm test            # tests automatiques, avec un faux modèle (sans ninfer)
+npm run typecheck   # vérification des types
+```
+
+Les scénarios métier sont dans [`data/scenarios-test.md`](../data/scenarios-test.md), par ordre de priorité, avec une grille commune : besoin reformulé, ton respectueux, pas de diagnostic, pistes sourcées, prochaine étape concrète, orientation vers la MDA si utile, aucune donnée personnelle demandée.
 
 Une réponse **échoue automatiquement** si elle invente un droit, un tarif, une adresse, un numéro, une disponibilité locale ou une éligibilité.

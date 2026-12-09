@@ -19,13 +19,13 @@ npm run build      # site statique dans front/dist
 ## Brancher le vrai chatbot
 
 Par défaut, les réponses sont simulées (`src/lib/chat.js`) et ne renvoient qu’aux 5 sources de `Ressources.md`.
-Pour utiliser le back (par ex. un webhook n8n), créer `front/.env.local` :
+Pour utiliser le back ([`back/`](../back/)), créer `front/.env.local` :
 
 ```
-VITE_CHAT_API_URL=https://…/webhook/cap-aidant
+VITE_CHAT_API_URL=http://localhost:8080/api/chat
 ```
 
-Le front envoie `POST { message, sessionId }` (`sessionId` change à chaque chargement de la page ; n8n s’en sert pour la mémoire de la conversation). Il abandonne au bout de 45 s. Il accepte en retour :
+Le front envoie `POST { message, sessionId }` (`sessionId` change à chaque chargement de la page ; le back s’en sert pour la mémoire de la conversation). Il abandonne au bout de 45 s. Il accepte en retour :
 
 - `{ "text": "…" }` (ou `answer` / `output`) : une réponse en texte simple ;
 - `{ "blocks": [...], "followups": ["…"] }` : une réponse visuelle, avec les mêmes blocs que le mock
@@ -66,7 +66,5 @@ Côté front :
 
 À faire côté serveur (le front ne peut pas le garantir) :
 
-- L'adresse du webhook (`VITE_CHAT_API_URL`) est visible dans le code publié : limiter le nombre de requêtes par adresse IP et la taille des messages dans n8n.
-- Restreindre les origines autorisées à l'adresse du site : `N8N_CORS_ORIGIN` (déjà limité au front local dans `docker-compose.yml`) et l'option « Allowed Origins » du nœud Webhook (encore `*` dans le workflow).
-- Ne pas garder les questions des aidants dans l'historique de n8n (`EXECUTIONS_DATA_SAVE_ON_SUCCESS=none`, déjà réglé dans `docker-compose.yml` pour l'instance locale, à faire aussi sur l'instance de production).
+- L'adresse du back (`VITE_CHAT_API_URL`) est visible dans le code publié : le back limite déjà la taille des messages et le nombre de requêtes par adresse ; régler `ORIGINES` sur l'adresse du site publié.
 - Servir le site en HTTPS, avec les en-têtes `X-Frame-Options: DENY` (ou `frame-ancestors 'none'`) et `X-Content-Type-Options: nosniff`, qui ne peuvent pas être posés depuis la page.
