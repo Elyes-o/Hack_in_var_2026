@@ -8,7 +8,7 @@ export default function Footer() {
         <p className="text-sm">
           Prototype réalisé au Hack’in Var 2026 pour la Maison départementale des aidants.
           <br />
-          Site non officiel : les informations renvoient vers leurs sources.
+          Chaque information renvoie vers sa source.
         </p>
       </div>
     </footer>

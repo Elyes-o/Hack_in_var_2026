@@ -1,5 +1,6 @@
 import { Link, NavLink } from 'react-router-dom'
 import Logo from './Logo.jsx'
+import logoVar from '../assets/logo-departement-var.png'
 import { useTextScale } from '../lib/textScale.js'
 
 export default function Header() {
@@ -9,9 +10,15 @@ export default function Header() {
     <header className="sticky top-0 z-30 border-b border-magenta-100 bg-white/95 backdrop-blur">
       <div className="h-1.5 w-full bg-[linear-gradient(90deg,var(--color-magenta-600)_0_40%,var(--color-orange)_40%_52%,var(--color-violet)_52%_64%,var(--color-jaune)_64%_76%,var(--color-bleu)_76%_88%,var(--color-vert)_88%)]" />
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3">
-        <Link to="/" aria-label="Cap Aidant, retour à l'accueil" className="rounded-lg">
-          <Logo />
-        </Link>
+        <div className="flex items-center gap-2.5 sm:gap-5">
+          <a href="https://var.fr" target="_blank" rel="noreferrer" className="shrink-0 rounded">
+            <img src={logoVar} alt="Le Département du Var (nouvelle fenêtre)" className="h-8 w-auto sm:h-11" />
+          </a>
+          <span className="h-9 w-px bg-black/15" aria-hidden="true" />
+          <Link to="/" aria-label="Cap Aidant, retour à l'accueil" className="rounded-lg">
+            <Logo />
+          </Link>
+        </div>
 
         <div className="flex items-center gap-2 sm:gap-4">
           <nav aria-label="Navigation principale" className="hidden sm:block">

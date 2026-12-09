@@ -11,7 +11,7 @@ Cap Aidant reprend la DA du site du Département du Var (var.fr) et lui donne un
 - **Humain et chaleureux** : des traits au feutre dessinés à main levée (comme les maquettes de l'équipe), des notes manuscrites, des post-it. On évite les icônes génériques et les effets « IA » (étincelles, dégradés décoratifs, cartes identiques avec ombre).
 - **Simple pour tout le monde** : gros textes, gros boutons, langage courant. La cible inclut des personnes âgées et des personnes qui ne se savent pas aidantes.
 
-Le logo officiel du Département n'est **pas** utilisé : Cap Aidant est un prototype non officiel.
+Le logo du Département du Var figure en haut à gauche de l'en-tête (`src/assets/logo-departement-var.png`), suivi d'un séparateur puis du logo Cap Aidant : Cap Aidant est présenté comme un outil du Département. On ne modifie pas ce logo (ni couleurs, ni proportions) et on le laisse sur fond blanc.
 
 ## 2. Couleurs
 
@@ -85,7 +85,8 @@ Ne jamais écrire en jaune vif, en orange vif ou en `magenta-200` sur du blanc :
 | Paysage varois (collines, mer, pins parasols, lavande) | `components/Landscape.jsx` | Fond du hero et du bandeau de l'assistant. Peut être remplacé par une photo libre de droits. |
 | Vague blanche | `components/Wave.jsx` | Bas des visuels, haut du bandeau final |
 | Traits au feutre | `components/Doodle.jsx` | `Underline` (soulignement), `Circle` (entourer), `Arrow` (flèche), `Tick` (coche) |
-| Logo | `components/Logo.jsx` | « CAP AIDANT » en majuscules magenta, souligné au feutre jaune |
+| Logo Cap Aidant | `components/Logo.jsx` | « CAP AIDANT » en majuscules magenta, souligné au feutre jaune |
+| Logo du Département | `assets/logo-departement-var.png` | En-tête, à gauche du logo Cap Aidant, lien vers var.fr |
 
 Règles pour les traits au feutre :
 - Un ou deux par écran, pour attirer l'œil sur ce qui compte (le bouton « Go ! », la promesse du titre).
