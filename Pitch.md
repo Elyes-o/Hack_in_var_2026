@@ -1,150 +1,282 @@
 # Pitch — Cap Aidant
 
-> Proposition de travail pour le pitch final du 10 décembre 2026. Format annoncé : **4 minutes de pitch, démo comprise**, puis **4 à 5 minutes de questions-réponses**. Coupure à 4 minutes.
+> Version consolidée le 9 décembre 2026 après la revue des premières présentations et les retours de l'équipe et des mentors.
 >
-> Les personnages sont fictifs. Les tarifs, disponibilités et coordonnées ne doivent être cités que s'ils sont affichés dans une source officielle vérifiée. Le portail informe et oriente ; il ne remplace jamais un professionnel.
+> Format annoncé : **4 minutes, démonstration comprise**, puis **4 à 5 minutes de questions-réponses**. Coupure à 4 minutes.
+>
+> Claire est un personnage fictif. Le portail informe et oriente ; il ne remplace jamais un professionnel. Ne citer aucun tarif, contact, droit, financement ou disponibilité qui ne soit pas confirmé par une source officielle vérifiée.
 
-## 1. Idée directrice
+## 1. Intention
+
+### Pourquoi
+
+Une personne qui aide déjà un proche ne devrait pas devoir comprendre seule tout l'écosystème médico-social avant de demander de l'aide.
+
+### Comment
+
+Cap Aidant part de ses mots et de sa situation vécue, clarifie son besoin, présente quelques pistes sourcées et facilite le passage vers le bon outil ou le bon professionnel.
+
+### Quoi
 
 **Cap Aidant est la porte d'entrée numérique qui aide les proches aidants du Var à se reconnaître, à comprendre leur prochaine étape et à trouver le bon interlocuteur humain.**
 
-La démonstration doit prouver trois choses, dans cet ordre :
+La promesse tient en trois verbes :
 
 1. **se reconnaître** comme proche aidant, sans connaître ce terme ;
-2. **obtenir une première réponse simple et sourcée**, sans promesse d'éligibilité ;
-3. **passer à l'action**, notamment en contactant la Maison départementale des aidants (MDA).
+2. **comprendre** son besoin grâce à une réponse simple et sourcée ;
+3. **agir** en rejoignant l'outil ou le professionnel pertinent.
 
-## 2. Pitch oral proposé — 4 minutes maximum
+## 2. Ce que le jury doit comprendre
 
-La version ci-dessous vise environ **3 minutes 30** afin de garder une marge pour les manipulations et les imprévus. Ne pas ajouter de tour de table ni de détail technique.
+Le problème comporte deux dimensions liées :
 
-### 0:00–0:25 — Le problème
+1. la personne pense accomplir son devoir familial et ne se reconnaît pas comme proche aidante ;
+2. lorsqu'elle cherche de l'aide, elle rencontre des informations, des sigles et des interlocuteurs dispersés, alors que sa charge mentale est déjà forte.
 
-> « Tous les jours, des personnes préparent les repas d'un parent, gèrent ses papiers, l'accompagnent à ses rendez-vous ou renoncent à leurs propres activités pour ne pas le laisser seul. Beaucoup pensent simplement faire leur devoir familial. Elles ne se reconnaissent pas comme proches aidantes et ne savent donc pas toujours qu'elles peuvent, elles aussi, être informées, soutenues et orientées. »
+La valeur de Cap Aidant n'est pas de créer un annuaire supplémentaire. Le service **traduit une situation vécue en prochaine étape** et s'appuie sur les services qui existent déjà.
 
-### 0:25–0:45 — La personne que nous aidons
+## 3. Direction artistique du support
 
-> « Prenons Claire, un personnage fictif. Elle passe chaque jour chez sa mère, qui perd en autonomie. Elle gère les repas, les démarches et les rendez-vous. Claire est fatiguée, mais elle dit : “Je suis sa fille, je ne suis pas aidante.” Elle ne connaît ni les bons mots, ni les dispositifs, ni le premier interlocuteur à appeler. »
+La nouvelle présentation doit reprendre la direction artistique du site Cap Aidant :
 
-### 0:45–1:05 — La réponse
+- logo Cap Aidant très visible sur la couverture ;
+- logo « Le Var — Département » présent sans être modifié ;
+- magenta de la rubrique Social, jaune comme accent et fonds clairs ;
+- typographies proches du site : titres condensés, texte très lisible, manuscrit uniquement pour une courte annotation ;
+- téléphone ou captures de l'application pour montrer le produit en situation d'usage ;
+- slides concises et statiques ;
+- pas d'animation gadget ni d'élément qui suit la souris ;
+- peu d'images, mais chacune doit soutenir le récit.
 
-> « Nous avons créé Cap Aidant : un SAS numérique d'information et d'orientation pour les proches aidants du Var. L'utilisateur part de sa situation vécue, pas du nom administratif d'une aide. Cap Aidant l'aide à se reconnaître, lui apporte une première réponse compréhensible à partir de sources identifiées, puis l'oriente vers l'humain ou l'outil compétent. »
+Ne pas utiliser une capture de Légifrance ou un écran administratif volontairement anxiogène : ce serait trop juridique et éloigné du vécu de l'aidant.
 
-### 1:05–2:10 — Démonstration
+## 4. Structure recommandée — 7 slides principales
 
-**Écran 1 — Se reconnaître**
+### Slide 1 — Couverture
 
-Dire :
+**Titre :**
 
-> « Claire répond à quelques questions très simples sur ce qu'elle fait au quotidien. L'objectif n'est pas de poser un diagnostic ni d'ouvrir un droit : c'est de lui permettre de mettre un mot sur sa situation. »
+> **Vous aidez un proche ? On vous guide.**
 
-Action : terminer le mini-parcours d'identification et montrer le message indiquant que la situation peut correspondre à celle d'une proche aidante.
+**Sous-titre :**
 
-**Écran 2 — Poser la vraie question**
+> Cap Aidant — la porte d'entrée numérique des proches aidants du Var.
 
-Saisir :
+**Visuel :** logo Cap Aidant mis en avant, logo du Département du Var, continuité graphique avec le site.
+
+**À l'oral :** commencer directement par le problème, sans tour de table.
+
+---
+
+### Slide 2 — Claire : l'aidante que nous voulons aider
+
+**Titre recommandé :**
+
+> **Claire aide sa mère chaque jour. Peu à peu, sa propre vie se réduit.**
+
+**Claire fait chaque jour :**
+
+- préparer les repas ;
+- gérer les papiers ;
+- accompagner aux rendez-vous ;
+- organiser la vie quotidienne.
+
+**Cela change aussi sa propre vie :**
+
+- elle annule ses rendez-vous ;
+- elle renonce à des sorties ;
+- elle a moins de temps pour ses proches ;
+- elle porte seule la recherche de solutions.
+
+**Phrase de bascule :**
+
+> **Elle aide sa mère. Mais elle aussi a besoin d'être soutenue.**
+
+Rester factuel et bienveillant : montrer la perte de liberté sans devenir misérabiliste.
+
+---
+
+### Slide 3 — La vraie question
+
+**Titre recommandé :**
+
+> **Elle ne cherche pas le nom d'un dispositif. Elle cherche une solution à sa situation.**
+
+**Situation de Claire :**
+
+> « Je ne peux plus aller à mes rendez-vous parce que je ne peux pas laisser ma mère seule. Par où commencer ? »
+
+Elle ne connaît ni le nom des dispositifs, ni les aides qui correspondent à sa situation, ni le premier interlocuteur à appeler.
+
+**Question centrale :**
+
+> **Comment lui donner rapidement l'information utile, sans ajouter une nouvelle démarche à sa charge mentale ?**
+
+Cette slide doit exposer le point douloureux, pas refaire la démonstration de l'interface.
+
+---
+
+### Slide 4 — Cap Aidant : se reconnaître, comprendre, agir
+
+**Titre :**
+
+> **Un premier pas simple à partir de ses propres mots.**
+
+**Trois étapes :**
+
+1. **Se reconnaître** — quelques questions simples aident la personne à mettre un mot sur sa situation, sans diagnostic ni ouverture automatique de droit.
+2. **Comprendre** — elle formule librement son besoin et reçoit une réponse courte, compréhensible et reliée à ses sources.
+3. **Agir** — elle identifie une prochaine étape et le professionnel ou l'outil capable de poursuivre l'accompagnement.
+
+**Visuel recommandé :** téléphone montrant l'application en usage. Cette slide explique le fonctionnement en quelques secondes ; elle ne doit pas devenir une démonstration anticipée.
+
+---
+
+### Slide 5 — Pas un annuaire de plus
+
+**Message principal :**
+
+> **Cap Aidant traduit un besoin vécu en prochaine étape et s'appuie sur les services qui existent déjà.**
+
+Cap Aidant :
+
+- ne remplace pas Ma Boussole Aidants ;
+- ne remplace pas la Maison départementale des aidants ;
+- ne duplique pas les annuaires et questionnaires existants ;
+- intervient en amont pour clarifier le besoin ;
+- rassemble les bonnes portes d'entrée dans un parcours commun ;
+- facilite le passage vers l'outil ou le professionnel pertinent.
+
+La Maison départementale des aidants est un **bon premier point d'entrée humain départemental**, travaillant avec un réseau de partenaires ; elle ne doit pas être présentée comme l'unique acteur.
+
+Deux exemples concrets suffisent à rendre la valeur compréhensible :
+
+- trouver un relais pour pouvoir souffler quelques heures ;
+- identifier l'interlocuteur capable d'étudier une aide, un accompagnement ou une adaptation.
+
+Ne pas présenter Cap Aidant comme un catalogue exhaustif de solutions.
+
+---
+
+### Slide 6 — Utile parce qu'il connaît ses limites
+
+Quatre règles maximum, présentées avec les codes graphiques du site :
+
+1. **Il cite ses sources.**
+2. **Il ne décide pas d'un droit et ne pose pas de diagnostic.**
+3. **Il n'invente ni tarif, ni contact, ni disponibilité.**
+4. **Quand la situation le dépasse, il passe la main à un humain.**
+
+Préciser à l'oral que la conduite et les contacts concernant la détresse doivent être validés par la psychologue de la MDA et par des sources officielles avant une mise en service réelle.
+
+---
+
+### Slide 7 — Démonstration, résultat et merci
+
+La démonstration est placée **à la fin du récit**, pendant environ une minute. Le jury connaît alors déjà le problème, la promesse, la différence de la solution et ses limites.
+
+**Transition vers la démonstration :**
+
+> « Nous vous avons expliqué le problème, notre manière d'y répondre et les limites que nous nous imposons. Maintenant, regardons ce que cela change concrètement pour Claire. »
+
+**Question préparée à saisir :**
 
 > « Je ne peux plus aller à mes rendez-vous parce que je ne peux pas laisser ma mère seule. Existe-t-il quelqu'un pour prendre le relais quelques heures ? »
 
-Dire pendant la réponse :
+**Ce qu'il faut montrer, sans lire toute la réponse :**
 
-> « Le chatbot comprend ici un besoin de répit ponctuel. Il présente des pistes en langage simple, montre ses sources et ne promet ni disponibilité, ni financement, ni éligibilité. »
+1. Cap Aidant comprend un besoin de répit ponctuel formulé sans jargon ;
+2. la réponse présente une ou deux pistes et une source visible ;
+3. elle ne promet ni disponibilité, ni financement, ni éligibilité ;
+4. elle propose une prochaine action vers un humain, notamment la Maison départementale des aidants lorsque cela est pertinent.
 
-Action : montrer une source officielle et, si elle est disponible dans l'interface, l'outil d'auto-évaluation **J'aide, je m'évalue**.
+**Phrase après la démonstration :**
 
-**Écran 3 — Passer vers un humain**
+> « Claire n'a pas obtenu une promesse automatique. Elle a obtenu quelque chose de plus utile : une réponse compréhensible, sa source et une prochaine personne à contacter. »
 
-Dire :
+**Conclusion recommandée :**
 
-> « Et surtout, Cap Aidant ne garde pas Claire dans une conversation automatique. Il lui propose une prochaine action claire : contacter la Maison départementale des aidants, lieu d'accueil, d'écoute, d'information, de soutien et d'orientation pour les proches aidants du Var. »
+> **« Claire ne connaît pas encore tous les dispositifs. Mais elle connaît enfin sa prochaine étape. »**
 
-Action : montrer le bouton d'orientation vers la MDA. Ne lire une coordonnée à voix haute que si elle provient de la page officielle affichée et a été vérifiée le jour du pitch.
+Puis afficher un **Merci** clair, avec les logos Cap Aidant et Département du Var.
 
-### 2:10–2:35 — Ce qui différencie la solution
+Si une slide supplémentaire est possible, séparer « Résultat pour Claire » et « Merci ». Sinon, les réunir sobrement.
 
-> « Nous n'avons pas voulu créer un annuaire de plus ni remplacer les professionnels. Cap Aidant réunit les bonnes portes d'entrée dans un parcours commun. Il traduit un besoin vécu en prochaine étape, s'appuie sur les services existants — MDA, J'aide, je m'évalue, Ma Boussole Aidants et ressources officielles — et rend visible le passage vers l'accompagnement humain. »
+## 5. Pitch oral proposé — environ 3 min 30
 
-### 2:35–2:50 — Les garde-fous
+### 0:00–0:15 — Accroche
 
-> « La solution ne diagnostique pas, ne décide pas d'un droit et n'invente ni tarif, ni contact, ni disponibilité. Quand une information manque, elle le dit. En cas de détresse, elle doit sortir du parcours documentaire et orienter vers un humain selon une conduite validée par les professionnels. »
+> « Tous les jours, des personnes aident un parent, un conjoint ou un proche sans se dire aidantes. Et pendant qu'elles prennent soin de quelqu'un, leur propre vie se réduit peu à peu. »
 
-### 2:50–3:00 — Conclusion
+### 0:15–0:50 — Claire et le point douloureux
 
-> « Avec Cap Aidant, une personne qui pensait simplement “tenir comme elle peut” comprend qu'elle est peut-être aidante, découvre qu'elle n'est pas seule et sait enfin par où commencer. »
+> « Prenons Claire, un personnage fictif. Elle prépare les repas de sa mère, gère ses papiers et l'accompagne à ses rendez-vous. Pour Claire, c'est simplement son rôle de fille. Elle ne se dit pas aidante. Mais elle annule aussi ses propres rendez-vous, renonce à des sorties et porte seule la recherche de solutions. Elle aide sa mère. Mais elle aussi a besoin d'être soutenue. »
 
-### 3:00–3:30 — Faisabilité et suite
+### 0:50–1:10 — La vraie question
 
-> « En 24 heures de travail effectif, nous avons construit et testé ce parcours de bout en bout. Pour en faire un service public durable, la prochaine étape est claire : faire valider les conduites sensibles, organiser avec la MDA la maintenance des ressources locales et tester le parcours avec de vrais aidants, sans collecter de données personnelles inutiles. Nous sommes prêts à poursuivre ce travail avec le Département. Merci. »
+> « Le jour où Claire cherche une solution pour souffler, elle découvre une multitude de dispositifs, de sigles et d'interlocuteurs. Elle ne cherche pourtant pas le nom d'une aide. Elle pose une question très concrète : “Je ne peux pas laisser ma mère seule. Par où commencer ?” Comment lui donner rapidement l'information utile, sans ajouter une nouvelle démarche à sa charge mentale ? »
 
-## 2 bis. Consignes officielles annoncées pour le passage
+### 1:10–1:35 — La réponse
 
-- **Jury blanc : jeudi 10 décembre à 9 h.** L'ordinateur doit être branché et la présentation prête avant le passage. Enregistrer les retours pour corriger ensuite.
-- **Finale :** 4 minutes de pitch chronométrées, puis environ 4 minutes de questions et 2 minutes de roulement. Une phrase en cours pourra être coupée à 4 minutes.
-- Le jury connaît peu le défi : commencer immédiatement par le problème, sans présentation individuelle.
-- Employer peu d'acronymes. Parler d'abord de l'expérience concrète de la personne, pas de l'IA ni de l'architecture.
-- La démo doit fonctionner réellement sur la machine ou sur le serveur. Conserver une vidéo comme plan B, mais ne pas en faire la démonstration principale.
-- Placer la démo à la fin du récit, sur environ une minute, pour préserver le message si un incident technique survient.
-- Tous les membres montent sur scène, mais deux personnes peuvent porter l'oral pendant que les autres manipulent et préparent les réponses techniques.
-- Répondre aux questions en une réponse courte, portée par une seule personne. Préparer des slides de réserve : données/RGPD, écosystème, technique, suite et rôles de l'équipe.
-- Finir par une vraie conclusion et **« Merci »**, jamais par « on a fini ».
-- La notation annoncée repose pour moitié sur le passage final et pour moitié sur l'appréciation des mentors, incluant le jury blanc.
+> « C'est pour simplifier ce premier pas que nous avons créé Cap Aidant, une porte d'entrée numérique pour les proches aidants du Var. À partir de ses propres mots, la personne peut se reconnaître, recevoir une première réponse compréhensible et sourcée, puis identifier la prochaine action utile. »
 
-## 3. Version courte — 60 secondes, sans démo
+### 1:35–2:00 — La différence
 
-> « Beaucoup de proches aidants ne se reconnaissent pas comme tels. Ils préparent les repas, gèrent les papiers et les rendez-vous d'un parent ou d'un conjoint, mais ne savent ni quels mots utiliser, ni à qui s'adresser. Cap Aidant est une porte d'entrée numérique pour les aidants du Var. À partir de leur situation vécue, le service les aide à se reconnaître, répond à leurs premières questions en langage simple avec des sources identifiées, puis les oriente vers la Maison départementale des aidants ou vers l'outil compétent. Nous ne remplaçons pas les professionnels : nous facilitons le premier pas vers eux. Pas de diagnostic, pas de promesse d'éligibilité, pas de tarif ou de contact inventé. Notre objectif est simple : qu'une personne isolée comprenne qu'elle n'est pas seule et sache quelle prochaine action entreprendre. »
+> « Nous n'avons pas voulu créer un annuaire de plus. Cap Aidant traduit un besoin vécu en prochaine étape et s'appuie sur les services existants : Maison départementale des aidants, Ma Boussole Aidants, J'aide, je m'évalue et autres ressources officielles. Il ne remplace pas ces services : il facilite le premier pas vers eux. »
 
-## 4. Scénario de secours si le chatbot ne répond pas
+### 2:00–2:20 — La responsabilité
 
-La démo ne doit pas dépendre d'un appel réseau unique.
+> « L'assistant cite ses sources. Il ne pose pas de diagnostic, ne décide pas d'un droit et n'invente ni tarif, ni contact, ni disponibilité. Quand une information manque, il le dit. Quand la situation le dépasse, il doit passer la main à un humain. »
 
-1. Garder la même Claire fictive et la même question.
-2. Préparer une réponse de démonstration locale, clairement présentée comme telle.
-3. La réponse de secours doit contenir seulement :
-   - reformulation du besoin de souffler quelques heures ;
-   - piste générale de répit ou de relais, sans garantie locale ;
+### 2:20–3:20 — Démonstration
+
+> « Regardons maintenant ce que cela change concrètement pour Claire. »
+
+Action : saisir la question préparée, montrer la reformulation, une source et le passage vers le bon interlocuteur. Ne pas démontrer un scénario de détresse, de diagnostic ou de calcul financier.
+
+### 3:20–3:40 — Conclusion
+
+> « Claire n'a pas obtenu une promesse automatique. Elle a obtenu une réponse compréhensible, sa source et une prochaine personne à contacter. En 48 heures de hackathon, nous avons construit un site public et testé ce parcours avec des situations fictives. Pour en faire un service durable, les prochaines étapes sont la validation des conduites sensibles, la gouvernance des informations locales et les tests avec de vrais aidants. Claire ne connaît pas encore tous les dispositifs. Mais elle connaît enfin sa prochaine étape. Merci. »
+
+## 6. Version courte — 60 secondes, sans démonstration
+
+> « Claire aide sa mère chaque jour. Elle prépare les repas, gère les papiers et organise les rendez-vous. Pour elle, c'est simplement son rôle de fille ; elle ne se dit pas aidante. Pourtant, elle annule ses propres rendez-vous, renonce à des sorties et ne sait pas vers qui se tourner lorsqu'elle a besoin de souffler. Cap Aidant est une porte d'entrée numérique pour les proches aidants du Var. À partir de leurs propres mots, le service les aide à se reconnaître, transforme leur situation en une prochaine étape compréhensible et sourcée, puis les dirige vers le bon outil ou le bon professionnel. Ce n'est pas un annuaire de plus et ce n'est pas un substitut aux professionnels. L'assistant ne pose pas de diagnostic, ne décide pas d'un droit et n'invente ni tarif ni disponibilité. Notre objectif est simple : qu'une personne qui pensait devoir tenir seule comprenne qu'elle peut être aidée et sache enfin par où commencer. »
+
+## 7. Scénario de secours si la démonstration échoue
+
+La démonstration ne doit pas dépendre d'un appel réseau unique.
+
+1. Garder Claire et exactement la même question.
+2. Préparer une réponse locale de référence, clairement présentée comme telle.
+3. Cette réponse doit contenir seulement :
+   - une reformulation du besoin de souffler quelques heures ;
+   - une piste générale de répit ou de relais, sans garantie locale ;
    - une source officielle visible ;
-   - un appel à l'action vers la MDA.
+   - une prochaine action vers la MDA ou le service compétent.
 4. Ne jamais improviser un montant, une disponibilité ou une coordonnée.
-5. Formulation de transition si nécessaire :
+5. Formulation de transition :
 
 > « Pour sécuriser la démonstration, nous affichons ici la réponse de référence attendue. En fonctionnement réel, elle est produite à partir de la base de sources validées. »
 
-## 5. Répartition conseillée
+## 8. Répartition conseillée
 
-- **Soelie — ouverture et problème :** 0:00 à 0:45.
-- **Jérémy — promesse, garde-fous et lien MDA :** 0:45 à 1:05 puis 2:10 à 3:00.
-- **Elyes — manipulation du front :** parcours et saisie pendant 1:05 à 2:10.
-- **Mathias — sécurité technique :** API prête, réponse locale de secours disponible, aucun commentaire oral sauf question technique du jury.
+- **Soelie — ouverture, Claire et problème :** 0:00 à 1:10.
+- **Jérémy — promesse, différence, garde-fous et lien MDA :** 1:10 à 2:20 puis conclusion.
+- **Elyes — démonstration :** manipulation silencieuse du site de 2:20 à 3:20.
+- **Mathias — sécurité technique :** API et réponse locale de secours prêtes ; prise de parole uniquement si une question technique le demande.
 
-Si un seul orateur est retenu, Jérémy porte le pitch et Elyes manipule silencieusement.
+Si un seul orateur est retenu, Jérémy porte le récit et Elyes manipule silencieusement.
 
 Pendant les questions :
 
 - **Jérémy :** besoin métier, articulation avec la MDA, limites et détresse ;
-- **Mathias :** fonctionnement du back, hébergement, sécurité et plan de secours ;
+- **Mathias :** back, hébergement, sécurité et plan de secours ;
 - **Elyes :** parcours utilisateur, accessibilité et front ;
 - **Soelie :** sources, données, tests, impact et suite.
 
-## 6. Ce que le jury doit retenir
+## 9. Slides de réserve — questions probables du jury
 
-- **Problème :** les aidants sont difficiles à atteindre parce qu'ils ne se reconnaissent pas toujours dans ce rôle et que les portes d'entrée sont dispersées.
-- **Solution :** une interface commune partant des mots de l'utilisateur.
-- **Valeur :** réduire la friction entre une situation vécue et le premier contact utile.
-- **Ancrage territorial :** la MDA est le point d'entrée humain central pour le Var.
-- **Responsabilité :** réponses sourcées, limites explicites, relais vers les professionnels.
-- **Suite réaliste :** élargir et maintenir les ressources locales avec une gouvernance métier, plutôt que multiplier les fonctionnalités.
-
-## 7. À couper si le temps manque
-
-1. Les explications détaillées sur l'architecture technique.
-2. La liste de tous les partenaires et de tous les droits possibles.
-3. L'annuaire complet par commune.
-4. Les fonctions de compte, historique et reporting.
-5. Toute deuxième persona.
-
-**Ne pas couper :** le problème humain, la démonstration de bout en bout, une source visible, le passage vers la MDA et les limites de l'outil.
-
-## 8. Questions probables du jury
+Ces contenus ne doivent pas encombrer les sept slides principales.
 
 ### « Pourquoi ne pas utiliser simplement Ma Boussole Aidants ? »
 
@@ -152,55 +284,71 @@ Pendant les questions :
 
 ### « Pourquoi un chatbot ? »
 
-> « Parce que les situations d'aidance entrent mal dans des cases et que l'utilisateur ne connaît pas forcément le vocabulaire administratif. Le chatbot permet de partir de ses mots. Il reste encadré par des sources, des limites explicites et une orientation humaine. »
+> « Parce que les situations d'aidance entrent mal dans des cases et que l'utilisateur ne connaît pas forcément le vocabulaire administratif. Le chatbot permet de partir de ses mots. Il reste encadré par des fiches sourcées, des limites explicites et une orientation humaine. »
 
-### « Comment évitez-vous les hallucinations ? »
+### « Comment limitez-vous les hallucinations ? »
 
-> « Le périmètre est fermé à des sources identifiées. Une réponse doit montrer sa source ou reconnaître que l'information n'est pas disponible. Le service ne confirme jamais seul un droit, un tarif, une disponibilité ou une éligibilité, et nos scénarios de test considèrent toute invention comme un échec. »
+> « Le périmètre est fermé à des fiches identifiées. Les cartes et les sources affichées viennent de cette base vérifiée. Le service ne confirme jamais seul un droit, un tarif, une disponibilité ou une éligibilité. Nos scénarios de test considèrent toute invention comme un échec. »
 
-### « Qui maintient les informations ? »
-
-> « C'est la prochaine décision de gouvernance. Pour passer du prototype au service, il faut désigner un responsable métier, une fréquence de vérification et une source pour chaque donnée locale. Sans cette gouvernance, nous préférons renvoyer vers la source officielle plutôt que recopier une information qui vieillira. »
+Ne pas prétendre que le risque est supprimé : le prototype a encore produit des formulations erronées lors des tests et nécessite des règles déterministes sur les sujets sensibles.
 
 ### « Comment gérez-vous une personne en détresse ? »
 
-> « Le chatbot doit quitter immédiatement le mode documentaire et privilégier le contact humain. La formulation et les contacts de crise doivent être validés par la psychologue de la MDA et par des sources officielles avant une mise en service. Ce point reste bloquant tant que cette validation n'est pas obtenue. »
+> « Le chatbot doit quitter le mode documentaire et privilégier le contact humain. La formulation et les contacts de crise doivent être validés par la psychologue de la MDA et par des sources officielles avant une mise en service. Ce point reste bloquant tant que cette validation n'est pas obtenue. »
+
+### « Qui maintient les informations ? »
+
+> « C'est une décision de gouvernance à prendre avec la MDA. Pour passer du prototype au service, il faut désigner un responsable métier, une fréquence de vérification et une source pour chaque donnée locale. Sans cette gouvernance, nous préférons renvoyer vers la source officielle plutôt que recopier une information qui vieillira. »
 
 ### « Collectez-vous des données personnelles ? »
 
-> « Le prototype demande le minimum utile et n'a pas besoin d'un nom, d'une adresse complète, d'un numéro de sécurité sociale ni de données médicales détaillées pour une première orientation. »
+> « Le prototype demande le minimum utile. Une première orientation n'a pas besoin d'un nom, d'une adresse complète, d'un numéro de sécurité sociale ni de données médicales détaillées. L'interface masque certains identifiants avant l'envoi et demande de décrire le besoin de façon générale. »
+
+Ne jamais promettre qu'un message « reste sur l'appareil » ou qu'il n'est pas conservé sans preuve technique complète.
 
 ### « Quel impact mesurez-vous ? »
 
-> « Pour le prototype, nous vérifions trois résultats : la personne comprend qu'elle peut être aidante, obtient une réponse sourcée et identifie une prochaine action. Pour la suite, les indicateurs devront être définis avec la MDA : passages vers un contact humain, sujets recherchés et informations locales manquantes, sans suivre inutilement les personnes. »
+> « Pour le prototype, nous vérifions trois résultats : la personne comprend qu'elle peut être aidante, obtient une réponse sourcée et identifie une prochaine action. Pour la suite, les indicateurs devront être définis avec la MDA, sans suivre inutilement les personnes. »
 
-## 9. Références utilisées pour préparer cette proposition
+### « Quelle est la partie technique ? »
 
-- `KickOff.md` : positionnement, objectifs et limites du MVP.
-- `Orga.md` : parcours de démonstration, rôles et critères de validation.
-- `data/scenarios-test.md` : persona fictive, question de répit et garde-fous.
-- `Projet Aidants — Compte rendu de cadrage 4315b6a858a181528a5ae2ae58d49481.md` : besoins exprimés et rôle de la MDA.
-- Page officielle **La Maison départementale des aidants**, Département du Var, consultée le 9 décembre 2026.
-- Fiche officielle **Épuisement de l'aidant : à qui s'adresser ?**, portail national Pour les personnes âgées, consultée le 9 décembre 2026.
-- **J'aide, je m'évalue**, Fondation France Répit, consulté le 9 décembre 2026.
-- **Soutenir les aidants**, Fédération des plateformes d'accompagnement et de répit, consulté le 9 décembre 2026.
+> « Le site est une application web accessible sur téléphone et ordinateur. Le back interroge une base de fiches vérifiées et transforme la réponse en blocs affichables : texte, cartes et sources. Les détails d'architecture sont volontairement laissés en réserve pour garder le pitch centré sur l'usage. »
 
-## 10. Checklist avant passage
+## 10. À couper si le temps manque
 
-- [ ] Jury blanc prêt à **9 h**, ordinateur branché et présentation ouverte.
-- [ ] Durée réelle chronométrée : viser **3 min 30**, ne jamais dépasser **4 minutes**.
-- [ ] Aucun tour de table ; ouverture directe sur le problème.
-- [ ] Démo réelle testée sur la machine ou le serveur prévu.
-- [ ] Vidéo de secours disponible, sans remplacer la démonstration réelle.
-- [ ] Claire est bien présentée comme un personnage fictif.
-- [ ] La question de démonstration est copiée dans un bloc-notes.
-- [ ] Une source officielle est lisible pendant la réponse.
-- [ ] Le bouton ou lien vers la MDA fonctionne.
-- [ ] Les coordonnées éventuellement affichées ont été vérifiées sur la page officielle le jour du pitch.
-- [ ] Aucun tarif oral issu de la réunion n'est présenté comme validé.
-- [ ] Le mode de secours a été testé hors réseau/API.
-- [ ] Le scénario de détresse n'est pas démontré tant que la conduite n'est pas validée par la psychologue.
-- [ ] Une personne manipule, une personne parle ; les autres n'interrompent pas la narration.
-- [ ] Slides de réserve prêtes : écosystème, flux de données/RGPD, architecture, limites, suite et rôles.
-- [ ] Réponses du jury distribuées par domaine ; une seule personne répond à chaque question.
-- [ ] Dernière phrase apprise : conclusion nette suivie de « Merci ».
+1. Le détail de l'architecture technique.
+2. La liste de tous les acteurs et de tous les droits possibles.
+3. Toute deuxième persona.
+4. Le détail des fonctionnalités futures.
+5. Les chiffres de tests dans l'oral, sauf si une question les appelle.
+
+**Ne pas couper :** Claire, la double difficulté, la différence avec un annuaire, une source visible, le passage vers l'humain, les limites et la conclusion.
+
+## 11. Checklist avant passage
+
+- [ ] Présentation ouverte et ordinateur branché avant le jury blanc de **9 h le 10 décembre 2026**.
+- [ ] Durée réelle chronométrée : viser **3 min 30 à 3 min 40**, ne jamais dépasser 4 minutes.
+- [ ] Aucun tour de table ; commencer directement par Claire et le problème.
+- [ ] Logos Cap Aidant et Département du Var correctement affichés.
+- [ ] Slides concises, statiques et cohérentes avec la direction artistique du site.
+- [ ] Démonstration placée vers la fin du récit et limitée à environ une minute.
+- [ ] Question de Claire copiée dans un bloc-notes pour éviter une saisie hésitante.
+- [ ] Site public et parcours de démonstration testés sur la machine prévue.
+- [ ] Réponse locale de secours testée.
+- [ ] Une source officielle lisible pendant la démonstration.
+- [ ] Passage vers la MDA ou le bon professionnel visible.
+- [ ] Aucun tarif, financement, droit ou contact non vérifié annoncé oralement.
+- [ ] Aucun scénario de détresse, de diagnostic ou de calcul financier utilisé pour la démonstration.
+- [ ] Claire est clairement annoncée comme fictive.
+- [ ] Une personne parle pendant qu'une autre manipule.
+- [ ] Slides de réserve prêtes : Ma Boussole, choix du chatbot, hallucinations, détresse, gouvernance des données, RGPD, architecture et impact.
+- [ ] Dernière phrase apprise, puis **« Merci »**.
+
+## 12. Sources de préparation
+
+- `KickOff.md` : positionnement, public, objectifs et limites.
+- `Orga.md` : parcours, critères de validation et organisation.
+- `data/scenarios-test.md` : persona, démo et garde-fous.
+- `Rapport-tests-personas-2026-12-09.md` : résultats et limites observées.
+- `docs/pitch/Retours-version-Claude-2026-12-09.md` : revue collective des premières présentations.
+- `Ressources.md` : sources de référence du projet.
