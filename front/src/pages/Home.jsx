@@ -5,6 +5,7 @@ import { Underline, Circle } from '../components/Doodle.jsx'
 import Footer from '../components/Footer.jsx'
 import { SOURCE_LIST, SOURCES } from '../data/sources.js'
 import { LIVE } from '../lib/chat.js'
+import logoVar from '../assets/logo-departement-var.png'
 
 // Exemples de questions, écrites comme un aidant les poserait.
 const NOTES = [
@@ -236,6 +237,23 @@ export default function Home() {
               </li>
             ))}
           </ul>
+        </section>
+
+        {/* SCHÉMA DÉPARTEMENTAL DE L'AUTONOMIE */}
+        <section aria-labelledby="schema-titre" className="mx-auto max-w-6xl px-4 pb-14">
+          <div className="flex flex-col gap-4 rounded-2xl bg-magenta-50 p-5 sm:flex-row sm:items-center sm:gap-6 sm:p-6">
+            <span className="flex shrink-0 self-start rounded-xl bg-white px-3 py-2 sm:self-center">
+              <img src={logoVar} alt="" className="h-10 w-auto" />
+            </span>
+            <div className="min-w-0">
+              <p className="text-muted">
+                Cap Aidant s’inscrit dans le schéma départemental de l’autonomie 2027-2031 du Département du Var.
+              </p>
+              <h2 id="schema-titre" className="mt-1 font-display text-2xl font-bold text-magenta-700">
+                Cap’Autonomie V.A.R · Vivre autonomes et reliés
+              </h2>
+            </div>
+          </div>
         </section>
 
         {/* CTA FINAL */}

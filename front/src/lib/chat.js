@@ -73,7 +73,7 @@ const INTENTS = [
   },
   {
     id: 'epuisement',
-    match: /épuis|epuis|fatigu|à bout|a bout|craque|plus la force|n.?en peux plus|déprim|\bseule?\b/i,
+    match: /épuis|epuis|fatigu|à bout|a bout|craque|plus la force|n.?en peux plus|déprim|(?:me sens|suis|sentir|tellement|très|si) seule?\b/i,
     reply: () => [
       {
         type: 'callout',
