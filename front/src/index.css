@@ -58,6 +58,8 @@ body {
   --text-2xl: 24px;
   --radius-md: 6px;
   --radius-lg: 8px;
+  /* Largeur max. du contenu de la barre (max-w-6xl), sinon elle s'élargit et les logos bougent */
+  --container-6xl: 1152px;
 }
 
 /* Focus bien visible au clavier (RGAA) */

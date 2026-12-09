@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import CafeScene from '../components/CafeScene.jsx'
 import Wave from '../components/Wave.jsx'
-import { Underline, Circle, Arrow } from '../components/Doodle.jsx'
+import { Underline, Circle } from '../components/Doodle.jsx'
 import Footer from '../components/Footer.jsx'
 import { SOURCE_LIST, SOURCES } from '../data/sources.js'
 
@@ -102,10 +102,6 @@ export default function Home() {
                   </Link>
                   <Circle className="pointer-events-none absolute -inset-x-4 -inset-y-3 h-[calc(100%+1.5rem)] w-[calc(100%+2rem)] text-magenta-600" />
                 </span>
-                <p className="flex items-end gap-1 font-hand text-xl leading-tight text-magenta-700">
-                  <Arrow className="h-10 w-14 shrink-0 text-magenta-600" />
-                  gratuit, sans inscription
-                </p>
               </div>
               <a href="#comment" className="mt-6 inline-block font-bold text-magenta-700 underline underline-offset-4">
                 Comment ça marche&nbsp;?
