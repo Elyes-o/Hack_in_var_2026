@@ -14,7 +14,7 @@ export function modeleNinfer(o: { url: string; cle: string; modele: string }): M
       model: o.modele,
       messages,
       ...(tools.length && { tools }),
-      temperature: 0.5,
+      temperature: 0.3, // basse : réponses plus stables d’un essai à l’autre
       max_tokens: 1500,
       reasoning_effort: 'low',
       response_format: { type: 'json_schema', json_schema: { name: 'reponse', strict: true, schema } },

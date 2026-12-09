@@ -19,7 +19,7 @@ GET  /sante      { ok: true }
 | [`memoire.ts`](../back/src/memoire.ts) | Les 6 derniers échanges de chaque conversation, en mémoire vive, effacés après 30 min |
 | [`assistant.ts`](../back/src/assistant.ts) | Assemble mémoire, agent et mise en forme |
 | [`serveur.ts`](../back/src/serveur.ts) | HTTP : origines autorisées (CORS et refus des autres), JSON seulement, taille des messages, nombre de requêtes par adresse |
-| [`ninfer.ts`](../back/src/ninfer.ts) | Appel au modèle `qwen4-35b-a3b` servi par ninfer (API compatible OpenAI) ; température 0,5 ; 1500 tokens au plus |
+| [`ninfer.ts`](../back/src/ninfer.ts) | Appel au modèle `qwen4-35b-a3b` servi par ninfer (API compatible OpenAI) ; température 0,3 ; 1500 tokens au plus |
 | [`config.ts`](../back/src/config.ts), [`main.ts`](../back/src/main.ts) | Réglages par variables d'environnement, démarrage |
 
 Chaque liste n'est écrite qu'à un endroit. Les besoins de `BESOINS` (`fiches.ts`) donnent à la fois les valeurs acceptées par l'outil et sa description. Les types de bloc de `BLOCS_MODELE` (`contrat.ts`) donnent à la fois le schéma de réponse et les consignes du prompt.
