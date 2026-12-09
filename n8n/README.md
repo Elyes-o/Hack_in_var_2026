@@ -13,12 +13,26 @@ mémoire par `sessionId`, outil `chercher_fiches`) → Mettre en forme pour le f
 
 | Fichier | Contenu |
 |---|---|
-| `preparer.js` | Code du nœud « Préparer la question » : les fiches, le prompt système, le schéma JSON de la réponse |
-| `outil.js` | Code de l'outil `chercher_fiches` |
-| `forme.js` | Code du nœud « Mettre en forme pour le front » : cartes construites depuis les fiches, message d'urgence fixe |
+| `preparer.js` | Code du nœud « Préparer la question » : les fiches (générées), le prompt système, l'empreinte `fichesEmpreinte` |
+| `outil.js` | Code de l'outil `chercher_fiches` : besoins → catégories, filtre par commune, 5 fiches au plus |
+| `forme.js` | Code du nœud « Mettre en forme pour le front » : cartes et sources construites depuis les fiches, message d'urgence fixe |
+| `maj-fiches.py` | Injecte `data/base-connaissances/fiches.json` dans `preparer.js` et recopie les trois codes dans `cap-aidant.workflow.ts` |
 | `cap-aidant.workflow.ts` | Le workflow complet (Workflow SDK de n8n) |
 
 La version qui fait foi est celle de n8n. Après une modification dans n8n, recopier le code ici.
 
-Pour ajouter une fiche : l'ajouter dans `FICHES` (nœud « Préparer la question »). Son `id` entre
-automatiquement dans le schéma, donc le modèle ne peut citer que des fiches de cette liste.
+## Les fiches
+
+Les fiches viennent de [data/base-connaissances/fiches.json](../data/base-connaissances/fiches.json)
+(une fiche = une page source vérifiée). Le modèle ne voit que les fiches renvoyées par `chercher_fiches`,
+et le front n'affiche que des cartes et des sources construites depuis ces fiches.
+
+Pour changer les fiches :
+
+1. modifier `data/base-connaissances/generer_fiches.py`, puis lancer `python3 generer_fiches.py fiches.json` dans ce dossier ;
+2. lancer `python3 n8n/maj-fiches.py` depuis la racine du dépôt : il met à jour `preparer.js` et
+   `cap-aidant.workflow.ts`, et affiche l'empreinte attendue ;
+3. coller `preparer.js` dans le nœud « Préparer la question » de n8n ;
+4. lancer une exécution de test et vérifier que `fichesEmpreinte` (sortie de « Préparer la question ») est égale à l'empreinte affichée.
+
+Une nouvelle source doit aussi avoir sa clé dans `CLES` (`maj-fiches.py`) et dans `front/src/data/sources.js`.
