@@ -76,6 +76,7 @@
       "Page non datée. Aucune adresse e-mail n'est indiquée sur la page."
     ],
     "source": {
+      "cle": "mda",
       "nom": "Département du Var — Maison départementale des aidants",
       "url": "https://var.fr/la-maison-des-aidants",
       "titre_page": "La maison départementale des aidants - Département du Var",
@@ -186,6 +187,7 @@
       "Gratuité non écrite sur la page."
     ],
     "source": {
+      "cle": "mda",
       "nom": "Département du Var — Maison départementale des aidants",
       "url": "https://var.fr/la-maison-des-aidants",
       "titre_page": "La maison départementale des aidants - Département du Var",
@@ -263,6 +265,7 @@
       "L'éligibilité à une aide n'est jamais décidée par l'assistant : elle relève de l'évaluation du service compétent."
     ],
     "source": {
+      "cle": "mda",
       "nom": "Département du Var — Maison départementale des aidants",
       "url": "https://var.fr/la-maison-des-aidants",
       "titre_page": "La maison départementale des aidants - Département du Var",
@@ -343,6 +346,7 @@
       "Coût non indiqué sur la page."
     ],
     "source": {
+      "cle": "mda",
       "nom": "Département du Var — Maison départementale des aidants",
       "url": "https://var.fr/la-maison-des-aidants",
       "titre_page": "La maison départementale des aidants - Département du Var",
@@ -421,6 +425,7 @@
       "Ces activités ne remplacent pas une solution de garde ou de relayage du proche."
     ],
     "source": {
+      "cle": "mda",
       "nom": "Département du Var — Maison départementale des aidants",
       "url": "https://var.fr/la-maison-des-aidants",
       "titre_page": "La maison départementale des aidants - Département du Var",
@@ -488,6 +493,7 @@
       "La page nationale sur les formations gratuites (monparcourshandicap.gouv.fr) n'a pas pu être lue."
     ],
     "source": {
+      "cle": "mda",
       "nom": "Département du Var — Maison départementale des aidants",
       "url": "https://var.fr/la-maison-des-aidants",
       "titre_page": "La maison départementale des aidants - Département du Var",
@@ -565,6 +571,7 @@
       "Le 06 26 65 03 47 est aussi le numéro de « Coordination » de la MDA (concordance entre deux sources)."
     ],
     "source": {
+      "cle": "cafe",
       "nom": "Association Française des aidants — Café des aidants",
       "url": "https://www.aidants.fr/action/cafe-aidants-du-coeur-du-var/",
       "titre_page": "Café des Aidants du Coeur du Var | Association Française des aidants",
@@ -649,6 +656,7 @@
       "Page non datée."
     ],
     "source": {
+      "cle": "clic",
       "nom": "Département du Var — CLIC",
       "url": "https://var.fr/fr/web/departement-du-var/social/autonomie-personnes-agees/les-clic-du-var",
       "titre_page": "Centres Locaux d'Information et de Coordination (CLIC) - Département du Var",
@@ -720,6 +728,7 @@
       "Conditions d'accès et coût non indiqués sur la page."
     ],
     "source": {
+      "cle": "clic",
       "nom": "Département du Var — CLIC",
       "url": "https://var.fr/fr/web/departement-du-var/social/autonomie-personnes-agees/les-clic-du-var",
       "titre_page": "Centres Locaux d'Information et de Coordination (CLIC) - Département du Var",
@@ -791,6 +800,7 @@
       "Conditions d'accès et coût non indiqués sur la page."
     ],
     "source": {
+      "cle": "clic",
       "nom": "Département du Var — CLIC",
       "url": "https://var.fr/fr/web/departement-du-var/social/autonomie-personnes-agees/les-clic-du-var",
       "titre_page": "Centres Locaux d'Information et de Coordination (CLIC) - Département du Var",
@@ -867,6 +877,7 @@
       "Conditions d'accès et coût non indiqués sur la page."
     ],
     "source": {
+      "cle": "clic",
       "nom": "Département du Var — CLIC",
       "url": "https://var.fr/fr/web/departement-du-var/social/autonomie-personnes-agees/les-clic-du-var",
       "titre_page": "Centres Locaux d'Information et de Coordination (CLIC) - Département du Var",
@@ -968,6 +979,7 @@
       "Conditions d'accès et coût non indiqués sur la page."
     ],
     "source": {
+      "cle": "clic",
       "nom": "Département du Var — CLIC",
       "url": "https://var.fr/fr/web/departement-du-var/social/autonomie-personnes-agees/les-clic-du-var",
       "titre_page": "Centres Locaux d'Information et de Coordination (CLIC) - Département du Var",
@@ -1053,6 +1065,7 @@
       "Conditions d'accès et coût non indiqués sur la page."
     ],
     "source": {
+      "cle": "clic",
       "nom": "Département du Var — CLIC",
       "url": "https://var.fr/fr/web/departement-du-var/social/autonomie-personnes-agees/les-clic-du-var",
       "titre_page": "Centres Locaux d'Information et de Coordination (CLIC) - Département du Var",
@@ -1134,6 +1147,7 @@
       "Conditions d'accès et coût non indiqués sur la page."
     ],
     "source": {
+      "cle": "clic",
       "nom": "Département du Var — CLIC",
       "url": "https://var.fr/fr/web/departement-du-var/social/autonomie-personnes-agees/les-clic-du-var",
       "titre_page": "Centres Locaux d'Information et de Coordination (CLIC) - Département du Var",
@@ -1231,6 +1245,7 @@
       "Conditions d'accès et coût non indiqués sur la page."
     ],
     "source": {
+      "cle": "clic",
       "nom": "Département du Var — CLIC",
       "url": "https://var.fr/fr/web/departement-du-var/social/autonomie-personnes-agees/les-clic-du-var",
       "titre_page": "Centres Locaux d'Information et de Coordination (CLIC) - Département du Var",
@@ -1315,6 +1330,7 @@
       "Conditions d'accès et coût non indiqués sur la page."
     ],
     "source": {
+      "cle": "clic",
       "nom": "Département du Var — CLIC",
       "url": "https://var.fr/fr/web/departement-du-var/social/autonomie-personnes-agees/les-clic-du-var",
       "titre_page": "Centres Locaux d'Information et de Coordination (CLIC) - Département du Var",
@@ -1398,6 +1414,7 @@
       "Ancienneté requise : non indiquée sur la page."
     ],
     "source": {
+      "cle": "conge",
       "nom": "Service-Public.gouv.fr (DILA, Premier ministre)",
       "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F16920",
       "titre_page": "Congé de proche aidant",
@@ -1485,6 +1502,7 @@
       "Les pièces exactes dépendent de la situation de la personne aidée : vérification par l'employeur nécessaire."
     ],
     "source": {
+      "cle": "conge",
       "nom": "Service-Public.gouv.fr (DILA, Premier ministre)",
       "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F16920",
       "titre_page": "Congé de proche aidant",
@@ -1556,6 +1574,7 @@
       "Dépend de l'accord de l'employeur."
     ],
     "source": {
+      "cle": "conge",
       "nom": "Service-Public.gouv.fr (DILA, Premier ministre)",
       "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F16920",
       "titre_page": "Congé de proche aidant",
@@ -1638,6 +1657,7 @@
       "L'attribution relève de la Caf ou de la MSA : l'assistant ne confirme jamais un droit individuel."
     ],
     "source": {
+      "cle": "conge",
       "nom": "Service-Public.gouv.fr (DILA, Premier ministre)",
       "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F16920",
       "titre_page": "Congé de proche aidant",
@@ -1711,6 +1731,7 @@
       "Ne pas en déduire l'éligibilité à un droit."
     ],
     "source": {
+      "cle": "conge",
       "nom": "Service-Public.gouv.fr (DILA, Premier ministre)",
       "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F16920",
       "titre_page": "Congé de proche aidant",
@@ -1781,6 +1802,7 @@
       "Définition générale : ne dit rien de l'offre disponible dans le Var ni de son coût."
     ],
     "source": {
+      "cle": "soutenir",
       "nom": "Soutenir les aidants (Fédération des plateformes d'accompagnement et de répit)",
       "url": "https://www.soutenirlesaidants.fr/",
       "titre_page": "Bienvenue sur le site dédié aux aidants familiaux",
@@ -1852,6 +1874,7 @@
       "Le site cible aussi les aidants d'enfants handicapés (hors périmètre prioritaire)."
     ],
     "source": {
+      "cle": "soutenir",
       "nom": "Soutenir les aidants (Fédération des plateformes d'accompagnement et de répit)",
       "url": "https://www.soutenirlesaidants.fr/",
       "titre_page": "Bienvenue sur le site dédié aux aidants familiaux",
@@ -1917,6 +1940,7 @@
       "Message de reconnaissance : ne remplace pas une orientation concrète."
     ],
     "source": {
+      "cle": "soutenir",
       "nom": "Soutenir les aidants (Fédération des plateformes d'accompagnement et de répit)",
       "url": "https://www.soutenirlesaidants.fr/",
       "titre_page": "Bienvenue sur le site dédié aux aidants familiaux",
@@ -1994,6 +2018,7 @@
       "Ne pas le proposer seul en cas de détresse ou de danger : appliquer les règles des situations sensibles."
     ],
     "source": {
+      "cle": "evaluation",
       "nom": "J'aide, je m'évalue (Fondation France Répit)",
       "url": "https://jaidejemevalue.fr/",
       "titre_page": "J'AIDE, JE M'ÉVALUE ® — Outil d'évaluation et de prévention du risque d'épuisement",
@@ -2072,6 +2097,7 @@
       "Aucun contact téléphonique sur la page d'accueil."
     ],
     "source": {
+      "cle": "boussole",
       "nom": "Ma Boussole Aidants",
       "url": "https://maboussoleaidants.fr/",
       "titre_page": "Ma Boussole Aidants — Vous aidez un proche ? On vous guide.",
@@ -2146,6 +2172,7 @@
       "Page d'accueil rendue en JavaScript : vérification par lecture outillée seulement."
     ],
     "source": {
+      "cle": "caf",
       "nom": "Caf — Caisse d'allocations familiales",
       "url": "https://www.caf.fr/",
       "titre_page": "Page d'accueil Allocataires | CAF – Caisse d'Allocations Familiales",
@@ -2226,6 +2253,7 @@
       "Les CCAS de Toulon et de Draguignan sont confirmés par une source officielle (page CLIC du Département)."
     ],
     "source": {
+      "cle": "ccas",
       "nom": "Capgeris — annuaire des CCAS et CIAS du Var",
       "url": "https://www.capgeris.com/ccas-cias/provence-alpes-cote-d-azur/var/",
       "titre_page": "CCAS & CIAS dans le département du Var",
@@ -2311,6 +2339,7 @@
       "Le numéro de garde 24h/24 sert aux bénéficiaires du service, pas aux urgences médicales."
     ],
     "source": {
+      "cle": "aid83",
       "nom": "AID83 (association d'aide à domicile)",
       "url": "https://www.aid83.org/",
       "titre_page": "AID83 | Accueil",
@@ -2385,6 +2414,7 @@
       "Prestataire parmi d'autres."
     ],
     "source": {
+      "cle": "aid83",
       "nom": "AID83 (association d'aide à domicile)",
       "url": "https://www.aid83.org/",
       "titre_page": "AID83 | Accueil",

@@ -45,12 +45,13 @@ Projet mené avec la **Maison départementale des aidants du Var** (coordinatric
 ## Architecture
 
 ```
-Navigateur ──► Front React (Vite)  ──POST { message, history }──►  Webhook n8n  ──►  Chatbot (LLM + sources)
-               front/                                              docker-compose.yml
+Navigateur ──► Front React (Vite) ──POST { message, sessionId }──► Back Node (TypeScript) ──► Qwen (ninfer)
+               front/                                              back/          ▲
+                                                                   fiches.json ───┘ outil chercher_fiches
 ```
 
 - **Front** ([front/](front/)) : React 19, Vite, Tailwind CSS 4. Page d'accueil et assistant avec réponses visuelles (cartes, comparatifs, étapes, encadrés, sources, quiz).
-- **Back** : workflow [n8n](https://n8n.io) lancé avec Docker, exposé en webhook.
+- **Back** ([back/](back/)) : serveur Node en TypeScript. Un agent qui interroge les fiches vérifiées avec un outil, puis met la réponse en forme pour le front.
 - **Données** : uniquement des sources officielles listées dans [Ressources.md](Ressources.md) ; chaque réponse cite la sienne.
 
 Sans back branché, le front utilise des réponses simulées (`front/src/lib/chat.js`), ce qui suffit pour une démo.
@@ -67,26 +68,27 @@ npm run dev
 
 Le site est alors sur http://localhost:5173.
 
-### Back (n8n)
+### Back
 
-Le volume de données n8n est déclaré `external`, il faut le créer une première fois :
+Il faut la clé de ninfer ; le détail est dans [docs/installation.md](docs/installation.md#2-le-back-en-local).
+
+### Tout en conteneurs
+
+`docker compose build && docker compose up -d`, après avoir rempli `.env` : voir [docs/deploiement.md](docs/deploiement.md).
 
 ```bash
-docker volume create n8n_data
+cd back
+npm install
+cp .env.example .env   # puis renseigner NINFER_API_KEY
+npm run dev
 ```
-
-```bash
-docker compose up -d
-```
-
-L'interface n8n est alors sur http://localhost:5678.
 
 ### Relier le front au chatbot
 
-Créer `front/.env.local` avec l'URL du webhook :
+Créer `front/.env.local` avec l'URL du back :
 
 ```
-VITE_CHAT_API_URL=http://localhost:5678/webhook/cap-aidant
+VITE_CHAT_API_URL=http://localhost:8080/api/chat
 ```
 
 Le format des requêtes et des réponses est décrit dans [front/README.md](front/README.md#brancher-le-vrai-chatbot). Si l'API ne répond pas, le front repasse sur les réponses simulées.
@@ -115,12 +117,12 @@ La charte graphique est décrite dans [front/docs/CHARTE.md](front/docs/CHARTE.m
 │   ├── public/            Icônes d'application, manifeste, enregistrements audio
 │   ├── scripts/           Génération des enregistrements audio
 │   └── docs/              Charte graphique et captures d'écran
-├── n8n/                   Workflow du chatbot (copie de la version dans n8n)
+├── back/                  Back du chatbot (Node, TypeScript)
 ├── data/
 │   ├── base-connaissances/  Les 30 fiches vérifiées, leur générateur, le prompt système
 │   └── scenarios-test.md    Scénarios de test du chatbot
 ├── logos-propositions/    Pistes de logo générées pendant le hackathon
-├── docker-compose.yml     n8n en local
+├── docker-compose.yml     Back en conteneur
 ├── KickOff.md             Cadrage : objectifs, parties prenantes, questions ouvertes
 ├── Orga.md                Organisation de l'équipe et planning
 ├── Pitch.md               Pitch et scénario de démonstration

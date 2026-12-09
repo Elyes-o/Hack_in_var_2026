@@ -1,5 +1,5 @@
 // Moteur du chat.
-// - Si VITE_CHAT_API_URL est défini (par ex. un webhook n8n), on lui envoie
+// - Si VITE_CHAT_API_URL est défini (le back, voir back/), on lui envoie
 //   { message, sessionId }. Réponse attendue : { blocks: [...], followups: [...] }
 //   (même format que ci-dessous) ou { text: "..." }.
 // - Sinon, on utilise des réponses simulées pour la démo. Elles ne donnent aucun chiffre
@@ -13,7 +13,7 @@ export const LIVE = Boolean(API_URL)
 const TIMEOUT_MS = 45000
 export const MAX_QUESTION = 1000
 
-// Identifiant de la conversation : n8n s'en sert pour retrouver les échanges précédents.
+// Identifiant de la conversation : le back s'en sert pour retrouver les échanges précédents.
 // Nouveau à chaque chargement de la page. Il doit être imprévisible (sinon quelqu'un pourrait
 // écrire dans la conversation d'un autre) : 128 bits tirés par crypto.getRandomValues, qui
 // marche aussi en HTTP (contrairement à crypto.randomUUID).

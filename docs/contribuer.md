@@ -4,8 +4,8 @@
 
 | Membre | Rôle | Dossiers |
 |---|---|---|
-| Jérémy Vian | Coordination, lien avec la MDA, chatbot | `n8n/`, prompt système |
-| Mathias Rodrigues | Back | `docker-compose.yml`, branchement front ↔ chatbot |
+| Jérémy Vian | Coordination, lien avec la MDA, chatbot | `back/`, prompt système |
+| Mathias Rodrigues | Back | `back/`, `docker-compose.yml`, branchement front ↔ chatbot |
 | Elyes Ouahrani | Front | `front/` |
 | Soelie Lerch | Données, questions de test, pitch | `data/`, `Pitch.md` |
 
@@ -35,9 +35,9 @@ npm run build
 
 Le build doit passer. Pour un changement visible, vérifier l'accueil et l'assistant sur téléphone (375 px), tablette (768 px) et ordinateur, avec le texte à 100 % et à 160 %.
 
-Pour le chatbot : reporter dans `n8n/` le code modifié dans n8n, et repasser les scénarios prioritaires de [data/scenarios-test.md](../data/scenarios-test.md).
+Pour le chatbot : `cd back && npm test && npm run typecheck`, puis repasser les scénarios prioritaires de [data/scenarios-test.md](../data/scenarios-test.md).
 
-Pour les données : relancer `generer_fiches.py`, dont les contrôles doivent passer, puis `n8n/maj-fiches.py`.
+Pour les données : relancer `generer_fiches.py`, dont les contrôles doivent passer, puis les tests du back.
 
 ## Règles de contenu
 

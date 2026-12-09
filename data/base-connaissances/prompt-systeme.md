@@ -57,5 +57,5 @@ Questions sans rapport avec l'aide à un proche, conseils médicaux ou juridique
 ## Notes pour l'équipe
 
 - La seule source qui donne un contact humain joignable dans tout le Var est la MDA (S01). Elle ne répond qu'aux heures d'ouverture et n'est pas un service d'urgence.
-- **Aucune des 15 sources ne donne de numéro d'urgence ou d'écoute.** Le message fixe de `n8n/forme.js` (15, 112, 3114) doit donc être validé par la psychologue de la MDA, et appuyé sur une source officielle ajoutée à la liste avec l'accord des intervenants.
-- Ces règles sont reprises, sous une forme adaptée au format JSON du front, dans le prompt de `n8n/preparer.js`. Ses fiches viennent de `fiches.json` (voir [n8n/README.md](../../n8n/README.md)).
+- **Aucune des 15 sources ne donne de numéro d'urgence ou d'écoute.** Le message fixe de `back/src/forme.ts` (15, 112, 3114) doit donc être validé par la psychologue de la MDA, et appuyé sur une source officielle ajoutée à la liste avec l'accord des intervenants.
+- Ces règles sont reprises, sous une forme adaptée au format JSON du front, dans le prompt du back (`back/src/prompt.ts`). Les fiches lui sont données par l'outil `chercher_fiches` (voir [docs/chatbot.md](../../docs/chatbot.md)).

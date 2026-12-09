@@ -6,13 +6,14 @@ import tailwindcss from '@tailwindcss/vite'
 // (en développement, Vite a besoin de scripts que la CSP bloquerait).
 // - Aucun script, police ou image venant d'un autre site.
 // - La page ne peut contacter que son propre serveur et l'API du chat.
+//   Une adresse relative (/api/chat, le back derrière le même nginx) est couverte par 'self'.
 // 'unsafe-inline' pour les styles : React pose quelques attributs style (délai d'animation).
 function securite(env) {
   let api = ''
   try {
     if (env.VITE_CHAT_API_URL) api = ` ${new URL(env.VITE_CHAT_API_URL).origin}`
   } catch {
-    // URL invalide : le chat restera sur les réponses simulées.
+    // Adresse relative : même origine que la page, déjà couverte par 'self'.
   }
   const csp = [
     "default-src 'self'",

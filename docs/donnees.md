@@ -41,7 +41,7 @@ Le fichier [fiches.json](../data/base-connaissances/fiches.json) contient 30 fic
 1. Vérifier l'information sur la page source, et noter un court extrait qui la justifie.
 2. Modifier [generer_fiches.py](../data/base-connaissances/generer_fiches.py) : les fiches y sont écrites en Python, et le script contrôle les champs, les types, la traçabilité et la longueur des extraits.
 3. Régénérer : `cd data/base-connaissances && python3 generer_fiches.py fiches.json`.
-4. Reporter dans n8n (voir [Chatbot](chatbot.md#mettre-à-jour-les-fiches)).
+4. Redémarrer le back (voir [Chatbot](chatbot.md#mettre-à-jour-les-fiches)).
 5. Mettre à jour le tableau de vérification du [rapport](../data/base-connaissances/README.md).
 
 Règles à respecter :
