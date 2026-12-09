@@ -1,10 +1,13 @@
 services:
   n8n:
-    image: docker.n8n.io/n8nio/n8n:latest
+    # Version fixée : « latest » changerait de version à chaque téléchargement, sans contrôle.
+    image: docker.n8n.io/n8nio/n8n:2.45.5
     container_name: n8n
     restart: unless-stopped
     ports:
-      - "5678:5678"
+      # Accessible seulement depuis cette machine. Pour l'exposer, passer par un reverse proxy
+      # en HTTPS qui limite aussi le nombre de requêtes (le webhook du chat est public).
+      - "127.0.0.1:5678:5678"
     environment:
       - TZ=Europe/Paris
       - GENERIC_TIMEZONE=Europe/Paris
@@ -12,7 +15,16 @@ services:
       - N8N_ENFORCE_SETTINGS_FILE_PERMISSIONS=true
       - N8N_RUNNERS_ENABLED=true
       - NODE_ENV=production
-      - N8N_CORS_ORIGIN=*
+      # Seul le front peut appeler n8n depuis un navigateur (et plus n'importe quel site).
+      # En production, mettre l'adresse du site publié.
+      - N8N_CORS_ORIGIN=${N8N_CORS_ORIGIN:-http://localhost:5173}
+      # Les questions des aidants peuvent parler de santé : on ne garde pas les exécutions
+      # réussies, et le reste est effacé au bout de 72 h (RGPD).
+      - EXECUTIONS_DATA_SAVE_ON_SUCCESS=none
+      - EXECUTIONS_DATA_PRUNE=true
+      - EXECUTIONS_DATA_MAX_AGE=72
+      # Pas de statistiques d'usage envoyées à n8n.
+      - N8N_DIAGNOSTICS_ENABLED=false
     extra_hosts:
       - "host.docker.internal:host-gateway"
     volumes:

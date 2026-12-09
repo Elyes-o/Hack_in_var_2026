@@ -4,9 +4,12 @@ Le workflow « Cap Aidant – chat du front » tourne sur le n8n de Nova (`p3Tkb
 Le chat du front (page Assistant) l'appelle via `VITE_CHAT_API_URL` :
 
 ```
-POST https://n8n.nova.adicens.com/webhook/cap-aidant   { message, sessionId }
+POST https://<instance-n8n>/webhook/cap-aidant   { message, sessionId }
 → { blocks, followups }
 ```
+
+L'adresse réelle de l'instance n'est pas écrite ici : elle se règle dans `front/.env.local`
+(non versionné) et se demande à l'équipe.
 
 Chaîne : Webhook → Préparer la question → Assistant Cap Aidant (Qwen4 servi par ninfer,
 mémoire par `sessionId`, outil `chercher_fiches`) → Mettre en forme pour le front → Répondre au front.

@@ -97,7 +97,7 @@ Le MVP est validé si les scénarios prioritaires de [`data/scenarios-test.md`](
 ## Canaux
 
 - Dépôt Git : https://github.com/Elyes-o/Hack_in_var_2026
-- Discussion d'équipe : Discord, https://discord.gg/uDESYCUF3
+- Discussion d'équipe : Discord (lien d'invitation partagé dans l'équipe, pas dans le dépôt)
 
 ## Notes de départ
 

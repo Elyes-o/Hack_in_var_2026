@@ -67,5 +67,6 @@ Côté front :
 À faire côté serveur (le front ne peut pas le garantir) :
 
 - L'adresse du webhook (`VITE_CHAT_API_URL`) est visible dans le code publié : limiter le nombre de requêtes par adresse IP et la taille des messages dans n8n.
-- Restreindre `N8N_CORS_ORIGIN` (aujourd'hui `*` dans `docker-compose.yml`) à l'adresse du site.
+- Restreindre les origines autorisées à l'adresse du site : `N8N_CORS_ORIGIN` (déjà limité au front local dans `docker-compose.yml`) et l'option « Allowed Origins » du nœud Webhook (encore `*` dans le workflow).
+- Ne pas garder les questions des aidants dans l'historique de n8n (`EXECUTIONS_DATA_SAVE_ON_SUCCESS=none`, déjà réglé dans `docker-compose.yml` pour l'instance locale, à faire aussi sur l'instance de production).
 - Servir le site en HTTPS, avec les en-têtes `X-Frame-Options: DENY` (ou `frame-ancestors 'none'`) et `X-Content-Type-Options: nosniff`, qui ne peuvent pas être posés depuis la page.
