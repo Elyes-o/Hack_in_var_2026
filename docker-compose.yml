@@ -8,10 +8,13 @@ services:
     environment:
       - TZ=Europe/Paris
       - GENERIC_TIMEZONE=Europe/Paris
-      - WEBHOOK_URL=${webhook_url}
+      - WEBHOOK_URL=http://localhost:5678/
       - N8N_ENFORCE_SETTINGS_FILE_PERMISSIONS=true
       - N8N_RUNNERS_ENABLED=true
       - NODE_ENV=production
+      - N8N_CORS_ORIGIN=*
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
     volumes:
       - n8n_data:/home/node/.n8n
       - ./local-files:/files
