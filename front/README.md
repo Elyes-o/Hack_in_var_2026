@@ -25,7 +25,7 @@ Pour utiliser le back (par ex. un webhook n8n), créer `front/.env.local` :
 VITE_CHAT_API_URL=https://…/webhook/cap-aidant
 ```
 
-Le front envoie `POST { message, history }`. Il accepte en retour :
+Le front envoie `POST { message, sessionId }` (`sessionId` change à chaque chargement de la page ; n8n s’en sert pour la mémoire de la conversation). Il abandonne au bout de 45 s. Il accepte en retour :
 
 - `{ "text": "…" }` (ou `answer` / `output`) : une réponse en texte simple ;
 - `{ "blocks": [...], "followups": ["…"] }` : une réponse visuelle, avec les mêmes blocs que le mock

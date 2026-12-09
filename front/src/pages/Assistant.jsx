@@ -3,7 +3,7 @@ import Wave from '../components/Wave.jsx'
 import Landscape from '../components/Landscape.jsx'
 import Blocks from '../components/chat/Blocks.jsx'
 import avatarChat from '../assets/avatar-chat.png'
-import { ask, SUGGESTIONS, WELCOME } from '../lib/chat.js'
+import { ask, LIVE, SUGGESTIONS, WELCOME } from '../lib/chat.js'
 
 let nextId = 1
 
@@ -70,10 +70,9 @@ export default function Assistant() {
     const question = text.trim()
     if (!question || busy) return
     setInput('')
-    const history = messages
     setMessages((m) => [...m, { id: nextId++, from: 'user', text: question }])
     setBusy(true)
-    const { blocks, followups } = await ask(question, history)
+    const { blocks, followups } = await ask(question)
     setMessages((m) => [...m, { id: nextId++, from: 'agent', blocks }])
     if (followups?.length) setSuggestions(followups)
     setBusy(false)
@@ -105,7 +104,9 @@ export default function Assistant() {
       {/* Fil de discussion */}
       <div className="mx-auto w-full max-w-3xl flex-1 px-4 pt-2">
         <p className="mb-4 text-sm text-muted">
-          Version de démonstration : les réponses sont préparées à l’avance.
+          {LIVE
+            ? 'Les réponses sont rédigées par une IA à partir de sources officielles. Vérifiez-les auprès de la Maison des aidants avant toute démarche.'
+            : 'Version de démonstration : les réponses sont préparées à l’avance.'}
         </p>
         <ol className="space-y-5 pb-6" aria-live="polite" aria-relevant="additions" aria-label="Conversation">
           {messages.map((m) =>
