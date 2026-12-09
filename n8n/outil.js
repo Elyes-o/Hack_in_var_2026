@@ -27,7 +27,7 @@ const besoins = (Array.isArray(q.besoins) ? q.besoins : []).filter((b) => CATEGO
 const voulues = new Set(besoins.flatMap((b) => CATEGORIES[b]));
 
 // Commune : comparaison sans accents ni tirets ; « La Seyne » trouve « La Seyne-sur-Mer ».
-const norm = (s) => String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase()
+const norm = (s) => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
   .replace(/[-'’]/g, " ").replace(/\bst\b/g, "saint").replace(/\bste\b/g, "sainte").replace(/\s+/g, " ").trim();
 const commune = norm(q.commune);
 const SUITE = /^(?:(?:sur|la|le|les|lès|de|du|des|en|et)\b|\()/;
@@ -51,7 +51,9 @@ for (const f of fiches) {
   }
   candidates.push({ f, score });
 }
-candidates.sort((a, b) => b.score - a.score
+// Une fiche de confiance faible (annuaire commercial) passe toujours après les autres.
+candidates.sort((a, b) => (a.f.confiance === "faible") - (b.f.confiance === "faible")
+  || b.score - a.score
   || RANG_ZONE[a.f.zone.niveau] - RANG_ZONE[b.f.zone.niveau]
   || RANG_CONF[a.f.confiance] - RANG_CONF[b.f.confiance]);
 

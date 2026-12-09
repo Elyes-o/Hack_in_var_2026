@@ -1,6 +1,6 @@
 """Injecte data/base-connaissances/fiches.json dans le code du workflow n8n.
 
-- réécrit la ligne `const FICHES = ...;` de preparer.js (forme allégée des fiches) ;
+- réécrit le bloc `const FICHES = [...];` de preparer.js (forme allégée des fiches) ;
 - recopie preparer.js, outil.js, forme.js et le schéma de l'outil dans cap-aidant.workflow.ts ;
 - affiche l'empreinte attendue, à comparer avec `fichesEmpreinte` en sortie du nœud
   « Préparer la question » après la mise à jour dans n8n.
@@ -88,8 +88,10 @@ def main():
 
     prep_path = ICI / "preparer.js"
     prep = prep_path.read_text(encoding="utf-8")
-    prep, n = re.subn(r"^const FICHES = .*;$", lambda _: f"const FICHES = {texte};", prep, flags=re.M)
-    assert n == 1, "ligne « const FICHES = ...; » introuvable dans preparer.js"
+    # Une fiche par ligne, pour relire et recopier le code sans ligne géante ; l'empreinte ne dépend pas de la mise en page.
+    lignes = ",\n".join("  " + json.dumps(f, ensure_ascii=False, separators=(",", ":")) for f in fiches)
+    prep, n = re.subn(r"^const FICHES = (?:\[\];|\[\n.*?^\];)$", lambda _: f"const FICHES = [\n{lignes}\n];", prep, flags=re.M | re.S)
+    assert n == 1, "bloc « const FICHES = [...]; » introuvable dans preparer.js"
     prep_path.write_text(prep, encoding="utf-8")
 
     ts_path = ICI / "cap-aidant.workflow.ts"
