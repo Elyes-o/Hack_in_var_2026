@@ -2,18 +2,19 @@ import { useEffect, useRef, useState } from 'react'
 import Wave from '../components/Wave.jsx'
 import Landscape from '../components/Landscape.jsx'
 import Blocks from '../components/chat/Blocks.jsx'
+import avatarChat from '../assets/avatar-chat.png'
 import { ask, SUGGESTIONS, WELCOME } from '../lib/chat.js'
 
 let nextId = 1
 
 function Avatar() {
   return (
-    <span
-      className="hidden h-11 w-11 shrink-0 items-center justify-center rounded-full bg-magenta-600 font-display text-lg font-extrabold text-white sm:flex"
+    <img
+      src={avatarChat}
+      alt=""
       aria-hidden="true"
-    >
-      CA
-    </span>
+      className="hidden h-11 w-11 shrink-0 rounded-full bg-white shadow-sm ring-1 ring-magenta-100 sm:block"
+    />
   )
 }
 
