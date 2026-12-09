@@ -2,7 +2,8 @@
 
 @theme {
   --font-sans: "Atkinson Hyperlegible", system-ui, sans-serif;
-  --font-display: "Outfit Variable", "Atkinson Hyperlegible", system-ui, sans-serif;
+  --font-display: "Barlow Semi Condensed", "Atkinson Hyperlegible", system-ui, sans-serif;
+  --font-hand: "Kalam", "Comic Sans MS", cursive;
 
   /* Couleur principale : magenta (rubrique Social) */
   --color-magenta-50: #fdf0f7;
@@ -52,7 +53,8 @@ body {
 }
 
 .title-caps {
-  @apply font-display font-extrabold uppercase tracking-wide;
+  @apply font-display font-extrabold uppercase;
+  letter-spacing: 0.01em;
 }
 
 @media (prefers-reduced-motion: reduce) {

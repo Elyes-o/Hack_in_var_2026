@@ -1,49 +1,33 @@
 import { Link } from 'react-router-dom'
 import Landscape from '../components/Landscape.jsx'
 import Wave from '../components/Wave.jsx'
-import Icon from '../components/Icon.jsx'
+import { Underline, Circle, Arrow } from '../components/Doodle.jsx'
 import Footer from '../components/Footer.jsx'
 import { SOURCE_LIST, SOURCES } from '../data/sources.js'
 
-const FEATURES = [
-  {
-    icon: 'chat',
-    title: 'Des mots simples',
-    text: 'Posez votre question comme vous la diriez à un proche. L’assistant répond sans jargon ni sigles.',
-    tone: 'bg-magenta-50 text-magenta-700',
-    bar: 'bg-magenta-600',
-  },
-  {
-    icon: 'book',
-    title: 'Des sources fiables',
-    text: 'Chaque réponse indique d’où vient l’information : le Département du Var et des sites publics.',
-    tone: 'bg-bleu-soft text-bleu',
-    bar: 'bg-bleu',
-  },
-  {
-    icon: 'pin',
-    title: 'Les bonnes personnes',
-    text: 'L’assistant vous oriente vers la Maison départementale des aidants et les services près de chez vous.',
-    tone: 'bg-vert-soft text-vert',
-    bar: 'bg-vert',
-  },
+// Exemples de questions, écrites comme un aidant les poserait.
+const NOTES = [
+  { text: 'Ma mère ne peut plus faire ses courses seule. Est-ce que je suis « aidant » ?', bg: 'bg-jaune-soft', rot: '-rotate-2' },
+  { text: 'Qui peut rester avec mon mari un après-midi, le temps de mon rendez-vous ?', bg: 'bg-bleu-soft', rot: 'rotate-1' },
+  { text: 'Je suis fatiguée tout le temps. À qui je peux en parler ?', bg: 'bg-magenta-50', rot: '-rotate-1' },
+  { text: 'Est-ce qu’il existe des aides pour moi, pas seulement pour mon père ?', bg: 'bg-vert-soft', rot: 'rotate-2' },
 ]
 
 const STEPS = [
   {
     title: 'Posez votre question',
     text: 'Écrivez avec vos mots, ou touchez une question déjà prête.',
-    color: 'bg-orange',
+    color: 'text-orange',
   },
   {
     title: 'Lisez une réponse claire',
     text: 'Des cartes courtes, faciles à lire, avec la source de chaque information.',
-    color: 'bg-violet',
+    color: 'text-violet',
   },
   {
     title: 'Faites-vous accompagner',
     text: 'Vous savez à qui vous adresser, près de chez vous, quand vous en avez besoin.',
-    color: 'bg-magenta-600',
+    color: 'text-magenta-600',
   },
 ]
 
@@ -95,32 +79,37 @@ export default function Home() {
           <Landscape className="absolute inset-0 -z-10 h-full w-full" />
           <div className="absolute inset-0 -z-10 bg-gradient-to-b from-white/0 via-white/0 to-white/10" />
           <div className="mx-auto max-w-6xl px-4 pb-28 pt-10 sm:pb-40 sm:pt-20">
-            <div className="max-w-xl rounded-3xl bg-white/95 p-6 shadow-[0_20px_60px_-20px_rgba(77,2,48,0.45)] sm:p-10">
-              <p className="mb-3 inline-flex items-center gap-2 rounded-full bg-magenta-50 px-3 py-1 text-sm font-bold text-magenta-700">
-                <Icon name="heart" className="h-4 w-4" />
-                Proches aidants du Var
-              </p>
-              <h1 id="hero-titre" className="title-caps text-3xl leading-tight text-magenta-600 sm:text-5xl">
-                Vous aidez un proche&nbsp;?
-                <span className="block text-ink">On vous guide.</span>
+            <div className="max-w-xl rounded-2xl bg-white p-6 sm:p-10">
+              <h1 id="hero-titre" className="title-caps text-4xl leading-[1.05] text-magenta-600 sm:text-6xl">
+                Vous aidez un proche&nbsp;?{' '}
+                <span className="relative inline-block text-ink">
+                  On vous guide.
+                  <Underline className="absolute -bottom-3 left-0 h-4 w-full text-jaune" />
+                </span>
               </h1>
-              <p className="mt-4 text-lg text-muted sm:text-xl">
+              <p className="mt-7 text-lg text-muted sm:text-xl">
                 Vos droits, les aides, les personnes à contacter près de chez vous : posez vos questions,
                 on vous répond simplement.
               </p>
-              <div className="mt-7 flex flex-wrap items-center gap-4">
-                <Link
-                  to="/assistant"
-                  className="group inline-flex min-h-14 items-center gap-3 rounded-full bg-magenta-600 px-8 text-xl font-bold text-white shadow-lg shadow-magenta-600/30 transition hover:bg-magenta-700"
-                >
-                  Go&nbsp;!
-                  <Icon name="arrow" className="h-6 w-6 transition group-hover:translate-x-1" />
-                  <span className="sr-only">Poser ma question à l’assistant</span>
-                </Link>
-                <a href="#comment" className="font-bold text-magenta-700 underline-offset-4 hover:underline">
-                  Comment ça marche&nbsp;?
-                </a>
+              <div className="mt-8 flex flex-wrap items-end gap-x-6 gap-y-4">
+                <span className="relative inline-block">
+                  <Link
+                    to="/assistant"
+                    className="relative z-10 inline-flex min-h-14 items-center rounded-full bg-magenta-600 px-10 text-2xl font-bold text-white transition hover:bg-magenta-700"
+                  >
+                    Go&nbsp;!
+                    <span className="sr-only"> Poser ma question à l’assistant</span>
+                  </Link>
+                  <Circle className="pointer-events-none absolute -inset-x-4 -inset-y-3 h-[calc(100%+1.5rem)] w-[calc(100%+2rem)] text-magenta-600" />
+                </span>
+                <p className="flex items-end gap-1 font-hand text-xl leading-tight text-magenta-700">
+                  <Arrow className="h-10 w-14 shrink-0 text-magenta-600" />
+                  gratuit, sans inscription
+                </p>
               </div>
+              <a href="#comment" className="mt-6 inline-block font-bold text-magenta-700 underline underline-offset-4">
+                Comment ça marche&nbsp;?
+              </a>
             </div>
           </div>
           <Wave className="absolute inset-x-0 bottom-0 h-16 w-full sm:h-24" />
@@ -129,30 +118,36 @@ export default function Home() {
         {/* L'ASSISTANT */}
         <section aria-labelledby="assistant-titre" className="mx-auto max-w-6xl px-4 py-14 sm:py-20">
           <h2 id="assistant-titre" className="title-caps text-2xl text-magenta-600 sm:text-3xl">
-            Un assistant pour les aidants
+            Posez vos questions comme elles viennent
           </h2>
           <p className="mt-3 max-w-2xl text-lg text-muted">
             Aider un proche prend du temps et de l’énergie. Trouver la bonne information ne devrait pas en
-            prendre en plus.
+            prendre en plus. Voici le genre de questions que vous pouvez poser :
           </p>
-          <ul className="mt-10 grid gap-5 sm:grid-cols-3">
-            {FEATURES.map((f) => (
-              <li key={f.title} className="relative overflow-hidden rounded-3xl border border-black/5 bg-white p-6 shadow-sm">
-                <span className={`absolute inset-x-0 top-0 h-1.5 ${f.bar}`} aria-hidden="true" />
-                <span className={`inline-flex h-12 w-12 items-center justify-center rounded-2xl ${f.tone}`}>
-                  <Icon name={f.icon} className="h-6 w-6" />
-                </span>
-                <h3 className="mt-4 font-display text-xl font-bold">{f.title}</h3>
-                <p className="mt-2 text-muted">{f.text}</p>
+          <ul className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4" aria-label="Exemples de questions">
+            {NOTES.map((n) => (
+              <li key={n.text} className={`${n.bg} ${n.rot} rounded-sm p-5 shadow-[2px_3px_0_rgba(31,26,36,0.08)]`}>
+                <p className="font-hand text-xl leading-snug text-ink">{n.text}</p>
               </li>
             ))}
           </ul>
-          <p className="mt-6 flex items-start gap-3 rounded-2xl bg-jaune-soft p-4 text-jaune-ink">
-            <Icon name="info" className="mt-0.5 h-5 w-5 shrink-0" />
-            <span>
-              <strong>L’assistant ne remplace pas un professionnel.</strong> Il vous informe et vous oriente vers
-              les bonnes personnes.
-            </span>
+          <div className="mt-12 grid gap-8 sm:grid-cols-3">
+            <div>
+              <h3 className="font-display text-2xl font-bold text-magenta-700">Il parle simplement</h3>
+              <p className="mt-1 text-muted">Pas de jargon, pas de sigles. Écrivez comme vous parlez.</p>
+            </div>
+            <div>
+              <h3 className="font-display text-2xl font-bold text-bleu">Il cite ses sources</h3>
+              <p className="mt-1 text-muted">Chaque réponse dit d’où vient l’information : le Département du Var ou un site public.</p>
+            </div>
+            <div>
+              <h3 className="font-display text-2xl font-bold text-vert">Il vous oriente</h3>
+              <p className="mt-1 text-muted">Vers la Maison départementale des aidants et les services près de chez vous.</p>
+            </div>
+          </div>
+          <p className="mt-10 max-w-2xl border-l-4 border-jaune pl-4 text-lg">
+            <strong>L’assistant ne remplace pas un professionnel.</strong> Quand votre situation le demande, il vous dit
+            à qui vous adresser.
           </p>
         </section>
 
@@ -166,10 +161,11 @@ export default function Home() {
               {STEPS.map((s, i) => (
                 <li key={s.title} className="flex gap-4 sm:flex-col">
                   <span
-                    className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl font-display text-2xl font-extrabold text-white ${s.color}`}
+                    className={`relative flex h-16 w-16 shrink-0 items-center justify-center font-hand text-4xl font-bold ${s.color}`}
                     aria-hidden="true"
                   >
                     {i + 1}
+                    <Circle className="absolute inset-0 h-full w-full" />
                   </span>
                   <div>
                     <h3 className="font-display text-xl font-bold">
@@ -189,18 +185,15 @@ export default function Home() {
           <h2 id="faq-titre" className="title-caps text-2xl text-magenta-600 sm:text-3xl">
             Questions fréquentes
           </h2>
-          <div className="mt-8 space-y-3">
+          <div className="mt-6">
             {FAQ.map((item) => (
               <details
                 key={item.q}
-                className="group rounded-2xl border border-magenta-100 bg-white p-5 open:bg-magenta-50/60"
+                className="group border-b-2 border-magenta-100 py-4"
               >
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-lg font-bold [&::-webkit-details-marker]:hidden">
                   {item.q}
-                  <span
-                    className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-magenta-600 text-xl leading-none text-white transition group-open:rotate-45"
-                    aria-hidden="true"
-                  >
+                  <span className="shrink-0 font-hand text-3xl leading-none text-magenta-600 transition group-open:rotate-45" aria-hidden="true">
                     +
                   </span>
                 </summary>
@@ -216,20 +209,19 @@ export default function Home() {
             Nos sources
           </h2>
           <p className="mt-2 text-muted">L’assistant s’appuie sur ces sites et les cite dans ses réponses.</p>
-          <ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="mt-5 grid gap-x-8 gap-y-5 sm:grid-cols-2 lg:grid-cols-3">
             {SOURCE_LIST.map((s) => (
               <li key={s.url}>
                 <a
                   href={s.url}
                   target="_blank"
                   rel="noreferrer"
-                  className="flex h-full items-start justify-between gap-3 rounded-2xl border border-black/10 p-4 transition hover:border-magenta-200 hover:bg-magenta-50/50"
+                  className="block h-full border-t-2 border-black/10 pt-3 hover:border-magenta-600"
                 >
-                  <span>
-                    <span className="block font-bold">{s.name}</span>
-                    <span className="block text-sm text-muted">{s.what}</span>
+                  <span className="block font-bold text-magenta-700 underline underline-offset-4">{s.name}</span>
+                  <span className="block text-sm text-muted">
+                    {s.what} <span className="whitespace-nowrap">({new URL(s.url).hostname.replace('www.', '')})</span>
                   </span>
-                  <Icon name="external" className="mt-1 h-4 w-4 shrink-0 text-magenta-600" />
                   <span className="sr-only">(nouvelle fenêtre)</span>
                 </a>
               </li>
@@ -243,16 +235,15 @@ export default function Home() {
           <div className="mx-auto flex max-w-6xl flex-col items-start gap-6 px-4 pb-16 pt-20 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <h2 id="lancer-titre" className="title-caps text-2xl sm:text-3xl">
-                Une question&nbsp;? Lancez-vous.
+                Une question&nbsp;? Posez-la maintenant.
               </h2>
               <p className="mt-2 text-lg text-magenta-100">C’est gratuit, sans inscription, et ça prend une minute.</p>
             </div>
             <Link
               to="/assistant"
-              className="inline-flex min-h-14 items-center gap-3 rounded-full bg-white px-8 text-xl font-bold text-magenta-700 shadow-lg transition hover:bg-magenta-50"
+              className="inline-flex min-h-14 items-center rounded-full bg-white px-10 text-2xl font-bold text-magenta-700 transition hover:bg-magenta-50"
             >
               Me lancer
-              <Icon name="arrow" className="h-6 w-6" />
             </Link>
           </div>
         </section>

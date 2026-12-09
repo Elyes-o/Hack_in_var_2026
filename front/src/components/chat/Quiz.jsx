@@ -1,5 +1,4 @@
 import { useState } from 'react'
-import Icon from '../Icon.jsx'
 import { SOURCES } from '../../data/sources.js'
 
 // Questions reprises du brouillon de Orga.md (à faire relire par la psychologue de la MDA).
@@ -25,9 +24,9 @@ export default function Quiz({ onDone }) {
   if (done) {
     const aidant = yes >= 2
     return (
-      <div className="animate-rise overflow-hidden rounded-2xl bg-white ring-1 ring-black/5">
+      <div className="animate-rise overflow-hidden rounded-xl bg-white">
         <div className={`px-5 py-4 text-white ${aidant ? 'bg-magenta-600' : 'bg-bleu'}`}>
-          <p className="title-caps text-lg">{aidant ? 'Vous êtes un proche aidant' : 'Votre résultat'}</p>
+          <p className="font-display text-2xl font-bold">{aidant ? 'Vous êtes un proche aidant.' : 'Votre résultat'}</p>
         </div>
         <div className="space-y-3 p-5">
           {aidant ? (
@@ -48,7 +47,7 @@ export default function Quiz({ onDone }) {
             className="flex min-h-12 items-center justify-between gap-3 rounded-xl bg-violet-soft px-4 py-3 font-bold text-violet"
           >
             Faire le point en détail avec « J’aide, je m’évalue »
-            <Icon name="external" className="h-5 w-5 shrink-0" />
+            <span className="text-sm font-normal">(jaidejemevalue.fr)</span>
             <span className="sr-only">(nouvelle fenêtre)</span>
           </a>
           <button
@@ -64,7 +63,7 @@ export default function Quiz({ onDone }) {
   }
 
   return (
-    <fieldset className="rounded-2xl bg-white p-5 ring-1 ring-black/5">
+    <fieldset className="rounded-xl bg-white p-5">
       <legend className="sr-only">Suis-je un proche aidant ? Question {step + 1} sur {QUESTIONS.length}</legend>
       <div className="flex items-center gap-2" aria-hidden="true">
         {QUESTIONS.map((_, i) => (

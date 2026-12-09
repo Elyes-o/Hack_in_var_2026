@@ -1,4 +1,4 @@
-import Icon from '../Icon.jsx'
+import { Tick, Underline } from '../Doodle.jsx'
 import Quiz from './Quiz.jsx'
 import { TONES } from './colors.js'
 import { SOURCES } from '../../data/sources.js'
@@ -12,10 +12,10 @@ function SourceLink({ link, className = '' }) {
       href={href}
       target="_blank"
       rel="noreferrer"
-      className={`inline-flex min-h-11 items-center gap-2 font-bold underline decoration-2 underline-offset-4 ${className}`}
+      className={`inline-block py-2.5 ${className}`}
     >
-      {link.label}
-      <Icon name="external" className="h-4 w-4" />
+      <span className="font-bold underline decoration-2 underline-offset-4">{link.label}</span>{' '}
+      <span className="text-sm">({new URL(href).hostname.replace('www.', '')})</span>
       <span className="sr-only">(nouvelle fenêtre)</span>
     </a>
   )
@@ -31,14 +31,12 @@ function Cards({ items }) {
       {items.map((c) => {
         const t = TONES[c.color] ?? TONES.magenta
         return (
-          <li key={c.title} className={`flex flex-col rounded-2xl border ${t.border} bg-white p-4`}>
-            <div className="flex items-center gap-3">
-              <span className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${t.soft} ${t.ink}`}>
-                <Icon name={c.icon} className="h-6 w-6" />
-              </span>
-              <h3 className="font-display text-lg font-bold leading-tight">{c.title}</h3>
-            </div>
-            <p className="mt-2 flex-1 text-muted">{c.text}</p>
+          <li key={c.title} className="flex flex-col rounded-xl bg-white p-4">
+            <h3 className={`relative self-start font-display text-xl font-bold leading-tight ${t.ink}`}>
+              {c.title}
+              <Underline className="absolute -bottom-1.5 left-0 h-2 w-full opacity-60" />
+            </h3>
+            <p className="mt-3 flex-1 text-muted">{c.text}</p>
             {c.link && <SourceLink link={c.link} className={`mt-1 ${t.ink}`} />}
           </li>
         )
@@ -53,18 +51,15 @@ function Compare({ items }) {
       {items.map((c) => {
         const t = TONES[c.color] ?? TONES.magenta
         return (
-          <div key={c.title} className={`overflow-hidden rounded-2xl border ${t.border} bg-white`}>
-            <div className={`flex flex-wrap items-center justify-between gap-x-3 gap-y-1 ${t.solid} px-4 py-3 text-white`}>
-              <h3 className="flex items-center gap-2 font-display text-lg font-bold">
-                <Icon name={c.icon} className="h-5 w-5" />
-                {c.title}
-              </h3>
-              <span className="rounded-full bg-white/20 px-3 py-0.5 text-sm font-bold whitespace-nowrap">{c.tag}</span>
+          <div key={c.title} className={`rounded-xl border-t-8 ${t.top} bg-white`}>
+            <div className="px-4 pt-3">
+              <h3 className={`font-display text-xl font-bold ${t.ink}`}>{c.title}</h3>
+              <p className="font-hand text-lg text-ink">{c.tag}</p>
             </div>
             <ul className="space-y-2 p-4">
               {c.points.map((p) => (
                 <li key={p} className="flex gap-2">
-                  <Icon name="check" className={`mt-1 h-5 w-5 shrink-0 ${t.ink}`} />
+                  <Tick className={`mt-1 h-5 w-5 shrink-0 ${t.ink}`} />
                   <span>{p}</span>
                 </li>
               ))}
@@ -80,9 +75,9 @@ function Steps({ items }) {
   return (
     <ol className="space-y-3">
       {items.map((s, i) => (
-        <li key={s.title} className="flex gap-3 rounded-2xl bg-white p-4 ring-1 ring-black/5">
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-magenta-600 font-display font-extrabold text-white">
-            {i + 1}
+        <li key={s.title} className="flex gap-3 rounded-xl bg-white p-4">
+          <span className="w-8 shrink-0 font-hand text-3xl font-bold leading-none text-magenta-600" aria-hidden="true">
+            {i + 1}.
           </span>
           <div>
             <h3 className="font-display text-lg font-bold leading-tight">{s.title}</h3>
@@ -98,11 +93,8 @@ function Steps({ items }) {
 function Callout({ tone = 'magenta', title, text, link }) {
   const t = TONES[tone] ?? TONES.magenta
   return (
-    <div className={`rounded-2xl border-l-8 border-current ${t.soft} ${t.ink} p-4`}>
-      <h3 className="flex items-center gap-2 font-display text-lg font-bold">
-        <Icon name={tone === 'rouge' ? 'heart' : 'info'} className="h-5 w-5" />
-        {title}
-      </h3>
+    <div className={`rounded-xl border-l-4 border-current ${t.soft} ${t.ink} p-4`}>
+      <h3 className="font-display text-xl font-bold">{title}</h3>
       <p className="mt-1 text-ink">{text}</p>
       {link && <SourceLink link={link} />}
     </div>
@@ -111,9 +103,8 @@ function Callout({ tone = 'magenta', title, text, link }) {
 
 function Urgent({ text }) {
   return (
-    <p role="note" className="flex items-start gap-3 rounded-2xl bg-ink p-4 text-white">
-      <Icon name="phone" className="mt-0.5 h-5 w-5 shrink-0 text-jaune" />
-      <span className="font-bold">{text}</span>
+    <p role="note" className="rounded-xl border-2 border-rouge bg-white p-4 font-bold text-ink">
+      {text}
     </p>
   )
 }
@@ -123,17 +114,16 @@ function Sources({ keys }) {
   if (!list.length) return null
   return (
     <div className="border-t border-black/10 pt-3">
-      <p className="text-sm font-bold uppercase tracking-wide text-muted">Sources</p>
-      <ul className="mt-1 flex flex-wrap gap-2">
+      <p className="text-sm font-bold text-muted">D’où vient cette réponse :</p>
+      <ul className="mt-1 flex flex-wrap gap-x-4">
         {list.map((s) => (
           <li key={s.url}>
             <a
               href={s.url}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex min-h-9 items-center gap-1.5 rounded-full bg-sable px-3 text-sm font-bold text-ink ring-1 ring-black/10 hover:ring-magenta-200"
+              className="inline-flex min-h-9 items-center text-sm font-bold text-magenta-700 underline underline-offset-4"
             >
-              <Icon name="book" className="h-4 w-4 text-magenta-600" />
               {s.name}
               <span className="sr-only">(nouvelle fenêtre)</span>
             </a>

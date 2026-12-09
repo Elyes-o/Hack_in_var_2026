@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from 'react'
-import Icon from '../components/Icon.jsx'
 import Wave from '../components/Wave.jsx'
 import Landscape from '../components/Landscape.jsx'
 import Blocks from '../components/chat/Blocks.jsx'
@@ -10,10 +9,10 @@ let nextId = 1
 function Avatar() {
   return (
     <span
-      className="hidden h-10 w-10 shrink-0 items-center justify-center rounded-full bg-magenta-600 sm:flex text-white shadow-md shadow-magenta-600/30"
+      className="hidden h-11 w-11 shrink-0 items-center justify-center rounded-full bg-magenta-600 font-display text-lg font-extrabold text-white sm:flex"
       aria-hidden="true"
     >
-      <Icon name="heart" className="h-5 w-5" />
+      CA
     </span>
   )
 }
@@ -23,10 +22,7 @@ function AgentMessage({ blocks, onQuizDone }) {
     <li className="animate-rise flex gap-3">
       <Avatar />
       <div className="min-w-0 flex-1 rounded-3xl rounded-tl-md bg-sable p-4 sm:p-5">
-        <p className="mb-2 flex items-center gap-1.5 text-sm font-bold text-magenta-700 sm:sr-only">
-          <Icon name="heart" className="h-4 w-4" />
-          Cap Aidant
-        </p>
+        <p className="mb-2 text-sm font-bold text-magenta-700 sm:sr-only">Cap Aidant</p>
         <Blocks blocks={blocks} onQuizDone={onQuizDone} />
       </div>
     </li>
@@ -100,16 +96,15 @@ export default function Assistant() {
           <h1 id="assistant-titre" className="title-caps text-2xl text-white sm:text-4xl">
             L’assistant Cap Aidant
           </h1>
-          <p className="mt-1 text-white/90 sm:text-lg">Des réponses simples, avec leurs sources.</p>
+          <p className="mt-1 font-hand text-xl text-white">Des réponses simples, et d’où elles viennent.</p>
         </div>
         <Wave className="absolute inset-x-0 bottom-0 h-8 w-full sm:h-12" />
       </section>
 
       {/* Fil de discussion */}
       <div className="mx-auto w-full max-w-3xl flex-1 px-4 pt-2">
-        <p className="mb-4 flex items-center gap-2 rounded-xl bg-jaune-soft px-3 py-2 text-sm text-jaune-ink">
-          <Icon name="info" className="h-4 w-4 shrink-0" />
-          Version de démonstration : les réponses sont simulées.
+        <p className="mb-4 text-sm text-muted">
+          Version de démonstration : les réponses sont préparées à l’avance.
         </p>
         <ol className="space-y-5 pb-6" aria-live="polite" aria-relevant="additions" aria-label="Conversation">
           {messages.map((m) =>
@@ -140,9 +135,8 @@ export default function Assistant() {
                   type="button"
                   disabled={busy}
                   onClick={() => send(s)}
-                  className="flex min-h-11 items-center gap-1.5 rounded-full border-2 border-magenta-200 bg-magenta-50 px-4 font-bold text-magenta-700 transition hover:border-magenta-600 disabled:opacity-50"
+                  className="min-h-11 rounded-full border-2 border-magenta-600 bg-white px-4 font-bold text-magenta-700 transition hover:bg-magenta-50 disabled:opacity-50"
                 >
-                  <Icon name="sparkle" className="h-4 w-4" />
                   {s}
                 </button>
               </li>
@@ -177,10 +171,9 @@ export default function Assistant() {
             <button
               type="submit"
               disabled={busy || !input.trim()}
-              className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-magenta-600 text-white shadow-md shadow-magenta-600/30 transition hover:bg-magenta-700 disabled:bg-magenta-200 disabled:shadow-none"
+              className="h-14 shrink-0 rounded-2xl bg-magenta-600 px-5 text-lg font-bold text-white transition hover:bg-magenta-700 disabled:bg-magenta-200"
             >
-              <Icon name="send" className="h-6 w-6" />
-              <span className="sr-only">Envoyer</span>
+              Envoyer
             </button>
           </form>
         </div>
