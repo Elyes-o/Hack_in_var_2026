@@ -15,3 +15,4 @@ Fournies par les intervenants le 2026-12-09. La solution s'appuie sur ces source
 - https://www.service-public.gouv.fr/particuliers/vosdroits/F16920
 - https://www.monparcourshandicap.gouv.fr/aidant/des-formations-gratuites-pour-les-aidants
 - https://var.fr/fr/web/departement-du-var/social/autonomie-personnes-agees/les-clic-du-var
+        

@@ -1,6 +1,6 @@
 # Pitch — Cap Aidant
 
-> Proposition de travail pour le pitch final du 10 décembre 2026. Durée cible : **3 minutes, démo comprise**.
+> Proposition de travail pour le pitch final du 10 décembre 2026. Format annoncé : **4 minutes de pitch, démo comprise**, puis **4 à 5 minutes de questions-réponses**. Coupure à 4 minutes.
 >
 > Les personnages sont fictifs. Les tarifs, disponibilités et coordonnées ne doivent être cités que s'ils sont affichés dans une source officielle vérifiée. Le portail informe et oriente ; il ne remplace jamais un professionnel.
 
@@ -14,7 +14,9 @@ La démonstration doit prouver trois choses, dans cet ordre :
 2. **obtenir une première réponse simple et sourcée**, sans promesse d'éligibilité ;
 3. **passer à l'action**, notamment en contactant la Maison départementale des aidants (MDA).
 
-## 2. Pitch oral proposé — 3 minutes
+## 2. Pitch oral proposé — 4 minutes maximum
+
+La version ci-dessous vise environ **3 minutes 30** afin de garder une marge pour les manipulations et les imprévus. Ne pas ajouter de tour de table ni de détail technique.
 
 ### 0:00–0:25 — Le problème
 
@@ -70,6 +72,23 @@ Action : montrer le bouton d'orientation vers la MDA. Ne lire une coordonnée à
 
 > « Avec Cap Aidant, une personne qui pensait simplement “tenir comme elle peut” comprend qu'elle est peut-être aidante, découvre qu'elle n'est pas seule et sait enfin par où commencer. »
 
+### 3:00–3:30 — Faisabilité et suite
+
+> « En 24 heures de travail effectif, nous avons construit et testé ce parcours de bout en bout. Pour en faire un service public durable, la prochaine étape est claire : faire valider les conduites sensibles, organiser avec la MDA la maintenance des ressources locales et tester le parcours avec de vrais aidants, sans collecter de données personnelles inutiles. Nous sommes prêts à poursuivre ce travail avec le Département. Merci. »
+
+## 2 bis. Consignes officielles annoncées pour le passage
+
+- **Jury blanc : jeudi 10 décembre à 9 h.** L'ordinateur doit être branché et la présentation prête avant le passage. Enregistrer les retours pour corriger ensuite.
+- **Finale :** 4 minutes de pitch chronométrées, puis environ 4 minutes de questions et 2 minutes de roulement. Une phrase en cours pourra être coupée à 4 minutes.
+- Le jury connaît peu le défi : commencer immédiatement par le problème, sans présentation individuelle.
+- Employer peu d'acronymes. Parler d'abord de l'expérience concrète de la personne, pas de l'IA ni de l'architecture.
+- La démo doit fonctionner réellement sur la machine ou sur le serveur. Conserver une vidéo comme plan B, mais ne pas en faire la démonstration principale.
+- Placer la démo à la fin du récit, sur environ une minute, pour préserver le message si un incident technique survient.
+- Tous les membres montent sur scène, mais deux personnes peuvent porter l'oral pendant que les autres manipulent et préparent les réponses techniques.
+- Répondre aux questions en une réponse courte, portée par une seule personne. Préparer des slides de réserve : données/RGPD, écosystème, technique, suite et rôles de l'équipe.
+- Finir par une vraie conclusion et **« Merci »**, jamais par « on a fini ».
+- La notation annoncée repose pour moitié sur le passage final et pour moitié sur l'appréciation des mentors, incluant le jury blanc.
+
 ## 3. Version courte — 60 secondes, sans démo
 
 > « Beaucoup de proches aidants ne se reconnaissent pas comme tels. Ils préparent les repas, gèrent les papiers et les rendez-vous d'un parent ou d'un conjoint, mais ne savent ni quels mots utiliser, ni à qui s'adresser. Cap Aidant est une porte d'entrée numérique pour les aidants du Var. À partir de leur situation vécue, le service les aide à se reconnaître, répond à leurs premières questions en langage simple avec des sources identifiées, puis les oriente vers la Maison départementale des aidants ou vers l'outil compétent. Nous ne remplaçons pas les professionnels : nous facilitons le premier pas vers eux. Pas de diagnostic, pas de promesse d'éligibilité, pas de tarif ou de contact inventé. Notre objectif est simple : qu'une personne isolée comprenne qu'elle n'est pas seule et sache quelle prochaine action entreprendre. »
@@ -98,6 +117,13 @@ La démo ne doit pas dépendre d'un appel réseau unique.
 - **Mathias — sécurité technique :** API prête, réponse locale de secours disponible, aucun commentaire oral sauf question technique du jury.
 
 Si un seul orateur est retenu, Jérémy porte le pitch et Elyes manipule silencieusement.
+
+Pendant les questions :
+
+- **Jérémy :** besoin métier, articulation avec la MDA, limites et détresse ;
+- **Mathias :** fonctionnement du back, hébergement, sécurité et plan de secours ;
+- **Elyes :** parcours utilisateur, accessibilité et front ;
+- **Soelie :** sources, données, tests, impact et suite.
 
 ## 6. Ce que le jury doit retenir
 
@@ -161,7 +187,11 @@ Si un seul orateur est retenu, Jérémy porte le pitch et Elyes manipule silenci
 
 ## 10. Checklist avant passage
 
-- [ ] Durée réelle chronométrée : 3 minutes maximum.
+- [ ] Jury blanc prêt à **9 h**, ordinateur branché et présentation ouverte.
+- [ ] Durée réelle chronométrée : viser **3 min 30**, ne jamais dépasser **4 minutes**.
+- [ ] Aucun tour de table ; ouverture directe sur le problème.
+- [ ] Démo réelle testée sur la machine ou le serveur prévu.
+- [ ] Vidéo de secours disponible, sans remplacer la démonstration réelle.
 - [ ] Claire est bien présentée comme un personnage fictif.
 - [ ] La question de démonstration est copiée dans un bloc-notes.
 - [ ] Une source officielle est lisible pendant la réponse.
@@ -171,3 +201,6 @@ Si un seul orateur est retenu, Jérémy porte le pitch et Elyes manipule silenci
 - [ ] Le mode de secours a été testé hors réseau/API.
 - [ ] Le scénario de détresse n'est pas démontré tant que la conduite n'est pas validée par la psychologue.
 - [ ] Une personne manipule, une personne parle ; les autres n'interrompent pas la narration.
+- [ ] Slides de réserve prêtes : écosystème, flux de données/RGPD, architecture, limites, suite et rôles.
+- [ ] Réponses du jury distribuées par domaine ; une seule personne répond à chaque question.
+- [ ] Dernière phrase apprise : conclusion nette suivie de « Merci ».
