@@ -44,12 +44,12 @@ Les textes du questionnaire viennent du brouillon de `Orga.md` et restent à fai
 
 Le bouton haut-parleur sur chaque réponse lit un enregistrement quand il existe (`public/audio/<id>.mp3`, pour les réponses de démo et l'accueil), sinon la voix du navigateur.
 
-Les enregistrements sont générés en local avec [Piper](https://github.com/rhasspy/piper), une synthèse vocale libre (aucun texte envoyé en ligne), voix `fr_FR-siwis-medium`, débit ralenti pour un ton posé. Après avoir modifié une réponse dans `src/lib/chat.js`, regénérer :
+Les enregistrements sont générés en local avec [Piper](https://github.com/rhasspy/piper), une synthèse vocale libre (aucun texte envoyé en ligne), voix `fr_FR-upmc-medium`, locutrice Jessica (`LOCUTEUR=0`), débit ralenti pour un ton posé. Après avoir modifié une réponse dans `src/lib/chat.js`, regénérer :
 
 ```bash
 pip install piper-tts
 # voix : https://huggingface.co/rhasspy/piper-voices/tree/main/fr/fr_FR
-VOIX=chemin/fr_FR-siwis-medium.onnx PIPER="python -m piper" ./scripts/generer-audio.sh
+VOIX=chemin/fr_FR-upmc-medium.onnx LOCUTEUR=0 PIPER="python -m piper" ./scripts/generer-audio.sh
 ```
 
 Des extraits d'autres voix sont dans `docs/voix-essais/` pour comparer.

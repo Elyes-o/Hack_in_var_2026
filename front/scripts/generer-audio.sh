@@ -6,7 +6,7 @@
 #   https://huggingface.co/rhasspy/piper-voices/tree/main/fr/fr_FR
 #
 # Usage (depuis front/) :
-#   PIPER="python -m piper" VOIX=chemin/fr_FR-siwis-medium.onnx ./scripts/generer-audio.sh
+#   PIPER="python -m piper" VOIX=chemin/fr_FR-upmc-medium.onnx LOCUTEUR=0 ./scripts/generer-audio.sh   (voix actuelle : Jessica)
 #   LOCUTEUR=0 pour choisir un locuteur dans une voix qui en a plusieurs (upmc : 0 = Jessica, 1 = Pierre).
 #
 # À relancer après chaque modification des réponses de démo dans src/lib/chat.js.

@@ -95,13 +95,13 @@ Sur un écran de moins de 500 px de haut (téléphone à l'horizontale), la barr
 
 Le bouton haut-parleur joue l'enregistrement de la réponse s'il existe (`public/audio/<id>.mp3`, réponses de démonstration et accueil). Sinon, il utilise la voix du navigateur, en choisissant la plus douce disponible (Denise sur Edge, Amélie ou Audrey sur Apple, Google sur Chrome), ralentie à 88 %.
 
-Les enregistrements sont générés en local avec [Piper](https://github.com/rhasspy/piper), voix `fr_FR-siwis-medium`. Après une modification d'une réponse de démonstration dans `src/lib/chat.js` :
+Les enregistrements sont générés en local avec [Piper](https://github.com/rhasspy/piper), voix `fr_FR-upmc-medium`, locutrice Jessica (`LOCUTEUR=0`). Après une modification d'une réponse de démonstration dans `src/lib/chat.js` :
 
 ```bash
 pip install piper-tts
 # voix : https://huggingface.co/rhasspy/piper-voices/tree/main/fr/fr_FR
 cd front
-VOIX=chemin/fr_FR-siwis-medium.onnx PIPER="python -m piper" ./scripts/generer-audio.sh
+VOIX=chemin/fr_FR-upmc-medium.onnx LOCUTEUR=0 PIPER="python -m piper" ./scripts/generer-audio.sh
 ```
 
 Piper ne produit pas deux fois exactement le même fichier : ne versionner que les enregistrements dont le texte a changé.
