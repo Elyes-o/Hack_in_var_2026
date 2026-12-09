@@ -4,7 +4,7 @@
 // - Sinon, on utilise des réponses simulées pour la démo. Elles ne donnent aucun chiffre
 //   ni contact inventé : elles renvoient vers les 5 sources de Ressources.md.
 
-const API_URL = import.meta.env.VITE_CHAT_API_URL
+const API_URL = import.meta.env?.VITE_CHAT_API_URL
 
 export const SUGGESTIONS = [
   'Suis-je considéré comme proche aidant ?',
@@ -189,6 +189,7 @@ const INTENTS = [
 ]
 
 const FALLBACK = {
+  id: 'autre',
   reply: () => [
     {
       type: 'text',
@@ -220,8 +221,16 @@ const FALLBACK = {
 
 function mockAnswer(question) {
   const intent = INTENTS.find((i) => i.match.test(question)) ?? FALLBACK
-  return { blocks: intent.reply(), followups: intent.followups }
+  return { blocks: intent.reply(), followups: intent.followups, audio: intent.id }
 }
+
+// Réponses de démo qui ont un enregistrement audio (public/audio/<id>.mp3).
+// Générés par scripts/generer-audio.mjs.
+export const DEMO_ANSWERS = [
+  { id: 'bienvenue', blocks: WELCOME },
+  ...INTENTS.map((i) => ({ id: i.id, blocks: i.reply() })),
+  { id: FALLBACK.id, blocks: FALLBACK.reply() },
+]
 
 const wait = (ms) => new Promise((r) => setTimeout(r, ms))
 
