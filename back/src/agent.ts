@@ -1,5 +1,6 @@
 // Boucle d'agent : le modèle répond, ou demande des outils. On exécute ses appels et on lui rend
-// les résultats, jusqu'à sa réponse finale ou jusqu'au plafond de tours.
+// les résultats, jusqu'à sa réponse finale. Au dernier tour, il n'a plus d'outils : il doit répondre
+// avec les résultats qu'il a déjà.
 import { z } from 'zod'
 import type {
   ChatCompletionFunctionTool,
@@ -8,7 +9,7 @@ import type {
   ChatCompletionMessageToolCall,
 } from 'openai/resources/chat/completions'
 
-/** Un appel au modèle : il rend soit une réponse, soit des appels d'outils. */
+/** Un appel au modèle : il rend soit une réponse, soit des appels d'outils (jamais si `outils` est vide). */
 export type Modele = (
   messages: ChatCompletionMessageParam[],
   outils: ChatCompletionFunctionTool[],
@@ -45,9 +46,12 @@ export async function lancerAgent(o: {
   const parNom = new Map(o.outils.map((x) => [x.definition.function.name, x]))
   const definitions = o.outils.map((x) => x.definition)
   const fil = [...o.messages]
-  for (let tour = 0; tour < (o.maxTours ?? 4); tour++) {
-    const reponse = await o.modele(fil, definitions, o.signal)
+  const maxTours = o.maxTours ?? 4
+  for (let tour = 1; tour <= maxTours; tour++) {
+    const dernier = tour === maxTours
+    const reponse = await o.modele(fil, dernier ? [] : definitions, o.signal)
     if (!reponse.tool_calls?.length) return reponse.content
+    if (dernier) break
     fil.push(reponse)
     for (const appel of reponse.tool_calls) {
       fil.push({ role: 'tool', tool_call_id: appel.id, content: await executer(parNom, appel) })

@@ -24,13 +24,15 @@ services:
       - TZ=Europe/Paris
       - NINFER_URL=${NINFER_URL:-http://host.docker.internal:18080/v1}
       - NINFER_API_KEY=${NINFER_API_KEY:-}
-      - ORIGINES=${SITE_URL:-http://localhost:8090}
+      # Adresses autorisées à appeler l'API depuis un navigateur : le site public et le test local.
+      - ORIGINES=${SITE_URL:-http://localhost:8090},http://localhost:${PORT_WEB:-8090}
       - CONFIANCE_PROXY=true
     extra_hosts:
       - "host.docker.internal:host-gateway"
 
   tunnel:
-    image: cloudflare/cloudflared:latest
+    # Version fixée : « latest » changerait de version à chaque téléchargement, sans contrôle.
+    image: cloudflare/cloudflared:2026.12.0
     profiles: [tunnel]
     restart: unless-stopped
     user: "1000:1000"

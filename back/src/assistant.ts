@@ -2,7 +2,7 @@
 import { lancerAgent, type Modele } from './agent.ts'
 import type { ReponseFront, RequeteChat } from './contrat.ts'
 import { outilChercherFiches } from './fiches.ts'
-import { versFront } from './forme.ts'
+import { lireReponse, versFront } from './forme.ts'
 import { Memoire } from './memoire.ts'
 import { PROMPT_SYSTEME } from './prompt.ts'
 
@@ -20,7 +20,9 @@ export function creerAssistant({ modele, memoire = new Memoire() }: { modele: Mo
       console.error(`[assistant] le modèle n'a pas répondu : ${e.message}`)
       return null
     })
-    if (contenu) memoire.ajouter(sessionId, message, contenu)
-    return versFront(contenu, message)
+    const reponse = lireReponse(contenu)
+    // Seule une réponse lisible, donc affichée, entre dans la mémoire : sous sa forme relue, pas brute.
+    if (reponse) memoire.ajouter(sessionId, message, JSON.stringify(reponse))
+    return versFront(reponse, message)
   }
 }

@@ -36,6 +36,12 @@ export function creerServeur(o: OptionsServeur): Server {
       if (req.method === 'GET' && chemin === '/sante') return envoyer(res, 200, { ok: true })
       if (chemin !== '/api/chat') throw new ErreurHttp(404, 'introuvable')
       if (req.method !== 'POST') throw new ErreurHttp(405, 'méthode non autorisée')
+      // Un autre site peut faire envoyer un POST par le navigateur de ses visiteurs : CORS cache la réponse
+      // mais n'empêche pas le traitement. On refuse donc les origines inconnues, et tout ce qui n'est pas
+      // du JSON (un POST JSON venant d'un autre site exige l'accord préalable du navigateur, refusé par CORS).
+      const origine = req.headers.origin
+      if (origine && !o.origines.includes('*') && !o.origines.includes(origine)) throw new ErreurHttp(403, 'origine non autorisée')
+      if (!/^application\/json\b/i.test(req.headers['content-type'] ?? '')) throw new ErreurHttp(415, 'JSON attendu')
       if (!autoriser(adresse(req, o.confianceProxy))) throw new ErreurHttp(429, 'trop de requêtes, réessayez dans une minute')
 
       const requete = RequeteChat.safeParse(await lireJson(req))

@@ -1,6 +1,6 @@
 // Réponse du modèle → blocs du front. Les cartes et les sources sont construites depuis les fiches,
 // jamais depuis le texte du modèle. Le message d'urgence est un texte fixe.
-import { ReponseModele, type BlocFront, type Carte, type Couleur, type ReponseFront } from './contrat.ts'
+import { BlocModele, type BlocFront, type Carte, type Couleur, type ReponseFront, type ReponseModele } from './contrat.ts'
 import { ficheExistante, trouverFiche, type Fiche } from './fiches.ts'
 
 // À faire valider par la psychologue : ces numéros ne figurent dans aucune fiche.
@@ -10,6 +10,9 @@ const ECHEC = 'Je n’ai pas réussi à préparer une réponse. Le mieux est d�
 const SECOURS = ['mda_var_presentation', 'ma_boussole_aidants'].map(ficheExistante)
 const MAX_CARTES = 4
 const MAX_SUITES = 3
+// Le front n'affiche que 12 blocs (MAX_BLOCS de front/src/lib/sanitize.js) : on en garde 10 pour la réponse,
+// et la place du message d'urgence et des sources, sinon ce sont eux qui seraient coupés.
+const MAX_BLOCS_REPONSE = 10
 
 // Couleur de la carte selon la première catégorie de la fiche.
 const COULEUR: Record<string, Couleur> = {
@@ -30,17 +33,35 @@ const carte = (f: Fiche): Carte => ({
   link: { label: 'Voir la source', url: f.source.url },
 })
 
-function lire(contenu: string | null): ReponseModele | null {
+const chaines = (v: unknown) => (Array.isArray(v) ? v.filter((x): x is string => typeof x === 'string') : [])
+
+/**
+ * Lit la réponse finale du modèle (texte JSON). Tolérante comme l'était n8n : retire un éventuel bloc de code
+ * Markdown, complète les champs manquants et n'écarte que les blocs invalides, pas toute la réponse.
+ * Rend null si rien n'est utilisable. Le contenu n'est jamais journalisé.
+ */
+export function lireReponse(contenu: string | null): ReponseModele | null {
+  if (!contenu) return null
+  let brut: unknown
   try {
-    return contenu ? ReponseModele.parse(JSON.parse(contenu)) : null
+    brut = JSON.parse(contenu.replace(/^\s*```(?:json)?\s*|\s*```\s*$/g, ''))
   } catch {
+    console.warn('[forme] réponse du modèle illisible (JSON invalide)')
     return null
   }
+  const o = brut && typeof brut === 'object' ? (brut as Record<string, unknown>) : {}
+  const bruts = Array.isArray(o.blocks) ? o.blocks : []
+  const blocks = bruts.flatMap((b) => {
+    const r = BlocModele.safeParse(b && typeof b === 'object' ? { title: '', text: '', ids: [], ...b } : b)
+    return r.success ? [r.data] : []
+  })
+  if (blocks.length < bruts.length) console.warn(`[forme] ${bruts.length - blocks.length} bloc(s) invalide(s) écarté(s)`)
+  if (!blocks.length) return null
+  return { blocks, sources: chaines(o.sources), followups: chaines(o.followups) }
 }
 
-/** `contenu` : la réponse finale du modèle (texte JSON), ou null s'il n'a pas répondu. */
-export function versFront(contenu: string | null, question: string): ReponseFront {
-  const reponse = lire(contenu)
+/** `reponse` : la réponse lue par lireReponse, ou null si le modèle n'a rien donné d'utilisable. */
+export function versFront(reponse: ReponseModele | null, question: string): ReponseFront {
   const blocks: BlocFront[] = []
   const sources = new Set<string>()
   const citer = (f: Fiche) => sources.add(f.source.cle)
@@ -72,6 +93,7 @@ export function versFront(contenu: string | null, question: string): ReponseFron
     }
   }
 
+  blocks.splice(MAX_BLOCS_REPONSE)
   if (!blocks.length) {
     blocks.push({ type: 'text', text: ECHEC }, { type: 'cards', items: SECOURS.map(carte) })
     SECOURS.forEach(citer)

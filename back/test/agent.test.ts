@@ -14,13 +14,15 @@ const appel = (name: string, args: string, id = 'c1'): ChatCompletionMessage => 
 /** Un faux modèle qui joue une suite de réponses et garde les messages reçus. */
 function scenario(...reponses: ChatCompletionMessage[]) {
   const recus: ChatCompletionMessageParam[][] = []
-  const modele: Modele = async (messages) => {
+  const outilsRecus: number[] = []
+  const modele: Modele = async (messages, outils) => {
     recus.push([...messages])
+    outilsRecus.push(outils.length)
     const r = reponses.shift()
     if (!r) throw new Error('scénario épuisé')
     return r
   }
-  return { modele, recus }
+  return { modele, recus, outilsRecus }
 }
 
 const double = outil({
@@ -58,4 +60,11 @@ test('au-delà du plafond de tours, pas de réponse', async () => {
   const { modele, recus } = scenario(...Array.from({ length: 5 }, (_, i) => appel('double', '{"n":1}', `c${i}`)))
   assert.equal(await lancerAgent({ modele, outils: [double], messages, signal, maxTours: 4 }), null)
   assert.equal(recus.length, 4)
+})
+
+test('au dernier tour, le modèle n’a plus d’outils et répond avec les résultats déjà obtenus', async () => {
+  const { modele, recus, outilsRecus } = scenario(appel('double', '{"n":1}', 'c1'), appel('double', '{"n":2}', 'c2'), final('4'))
+  assert.equal(await lancerAgent({ modele, outils: [double], messages, signal, maxTours: 3 }), '4')
+  assert.deepEqual(outilsRecus, [1, 1, 0])
+  assert.deepEqual(recus[2].at(-1), { role: 'tool', tool_call_id: 'c2', content: '{"resultat":4}' })
 })

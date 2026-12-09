@@ -64,6 +64,12 @@ test('une autre origine ne reçoit pas l’autorisation CORS', async () => {
   assert.equal(r.headers.get('access-control-allow-origin'), null)
 })
 
+test('un autre site ne peut pas faire poser de question par le navigateur de ses visiteurs', async () => {
+  assert.equal((await poster(corps, 'https://pirate.example')).status, 403)
+  const texte = await fetch(`${base}/api/chat`, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(corps) })
+  assert.equal(texte.status, 415)
+})
+
 test('trop de requêtes depuis la même adresse : 429', async () => {
   // Les tests précédents ont fait 4 POST sur les 5 permis dans la minute.
   assert.equal((await poster(corps)).status, 200)

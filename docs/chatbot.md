@@ -12,13 +12,13 @@ GET  /sante      { ok: true }
 | Fichier | Rôle |
 |---|---|
 | [`contrat.ts`](../back/src/contrat.ts) | Les formats : requête du front, réponse du modèle (schéma zod, aussi imposé au modèle), blocs du front |
-| [`agent.ts`](../back/src/agent.ts) | La boucle d'agent : le modèle appelle des outils jusqu'à sa réponse finale, 4 tours au plus |
+| [`agent.ts`](../back/src/agent.ts) | La boucle d'agent : le modèle appelle des outils jusqu'à sa réponse finale, 4 tours au plus ; au dernier, il n'a plus d'outils et doit répondre |
 | [`fiches.ts`](../back/src/fiches.ts) | Les fiches de `fiches.json` et l'outil `chercher_fiches` |
 | [`prompt.ts`](../back/src/prompt.ts) | Le prompt système |
 | [`forme.ts`](../back/src/forme.ts) | Réponse du modèle → blocs du front |
 | [`memoire.ts`](../back/src/memoire.ts) | Les 6 derniers échanges de chaque conversation, en mémoire vive, effacés après 30 min |
 | [`assistant.ts`](../back/src/assistant.ts) | Assemble mémoire, agent et mise en forme |
-| [`serveur.ts`](../back/src/serveur.ts) | HTTP : origines autorisées (CORS), taille des messages, nombre de requêtes par adresse |
+| [`serveur.ts`](../back/src/serveur.ts) | HTTP : origines autorisées (CORS et refus des autres), JSON seulement, taille des messages, nombre de requêtes par adresse |
 | [`ninfer.ts`](../back/src/ninfer.ts) | Appel au modèle `qwen4-35b-a3b` servi par ninfer (API compatible OpenAI) ; température 0,5 ; 1500 tokens au plus |
 | [`config.ts`](../back/src/config.ts), [`main.ts`](../back/src/main.ts) | Réglages par variables d'environnement, démarrage |
 
@@ -61,10 +61,10 @@ Les fiches locales ne sont gardées que si elles couvrent la commune donnée («
 | Risque | Protection |
 |---|---|
 | Contact ou lien inventé | Les cartes et liens sont reconstruits à partir des fiches dans `forme.ts` ; les identifiants inconnus sont ignorés |
-| Réponse illisible ou piégée | Le modèle doit suivre le schéma de `contrat.ts`, revérifié à la réception ; `forme.ts` retire le Markdown ; le front filtre encore (`sanitize.js`) ; une réponse vide est remplacée par une orientation vers la MDA |
+| Réponse illisible ou piégée | Le modèle doit suivre le schéma de `contrat.ts`, revérifié bloc par bloc à la réception : un bloc invalide est écarté, pas toute la réponse ; `forme.ts` retire le Markdown et garde au plus 10 blocs, pour que l'urgence et les sources tiennent dans les 12 du front ; le front filtre encore (`sanitize.js`) ; une réponse vide, illisible ou coupée est remplacée par une orientation vers la MDA, et signalée dans le journal (sans son contenu). Seules les réponses lisibles entrent dans la mémoire de la conversation |
 | Personne en détresse | Bloc d'urgence au texte fixe (15, 112, 3114 ; SMS 114 ajouté par le front), placé en tête si le modèle le demande **ou** si le message contient des mots de détresse |
 | Question trop longue, boucle | 2000 caractères, 4 tours d'agent, 1500 tokens par appel, 40 s par question (le front abandonne à 45 s) |
-| Abus | Origines autorisées (`ORIGINES`), 20 requêtes par minute et par adresse, 16 Ko par requête |
+| Abus | Origines autorisées (`ORIGINES`) : les autres sont refusées (403), pas seulement privées de réponse ; JSON seulement (415), ce qui interdit les envois discrets depuis un autre site ; 20 requêtes par minute et par adresse, 16 Ko par requête |
 | Données personnelles | Masquées par le front avant l'envoi ; le prompt interdit d'en demander ; le back ne journalise jamais les messages |
 
 Les améliorations encore à faire sont listées dans [Sécurité et RGPD](securite-rgpd.md#ce-qui-reste-à-faire).

@@ -25,13 +25,15 @@ export const BLOCS_MODELE = {
   urgent: 'le message d’urgence, title et text vides (il est rempli automatiquement).',
 }
 
+export const BlocModele = z.object({
+  type: enumDesCles(BLOCS_MODELE),
+  title: z.string(),
+  text: z.string(),
+  ids: z.array(z.string()),
+})
+
 export const ReponseModele = z.object({
-  blocks: z.array(z.object({
-    type: enumDesCles(BLOCS_MODELE),
-    title: z.string(),
-    text: z.string(),
-    ids: z.array(z.string()),
-  })),
+  blocks: z.array(BlocModele),
   sources: z.array(z.string()),
   followups: z.array(z.string()),
 })

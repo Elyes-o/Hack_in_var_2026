@@ -32,7 +32,7 @@ La FAQ de l'accueil dit honnêtement ce qui se passe, selon que le chatbot est b
 - Le modèle ne peut répondre qu'à partir des fiches, et **les cartes et liens sont reconstruits depuis les fiches**, pas depuis son texte.
 - **Bloc d'urgence au texte fixe**, ajouté aussi quand le message contient des mots de détresse.
 - **Limites** : 2000 caractères, 4 tours d'agent, 1500 tokens par appel, 40 s par question.
-- **Accès** : seules les adresses du site (`ORIGINES`) peuvent appeler le back depuis un navigateur ; 20 requêtes par minute et par adresse ; 16 Ko par requête.
+- **Accès** : seules les adresses du site (`ORIGINES`) peuvent appeler le back depuis un navigateur (les autres reçoivent un refus, et tout envoi qui n'est pas du JSON aussi) ; 20 requêtes par minute et par adresse ; 16 Ko par requête.
 - **Aucun message journalisé** ; la mémoire des conversations reste en mémoire vive.
 - La clé du modèle est lue dans l'environnement (`back/.env`, venant d'Infisical), pas dans le code.
 

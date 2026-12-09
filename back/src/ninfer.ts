@@ -13,7 +13,7 @@ export function modeleNinfer(o: { url: string; cle: string; modele: string }): M
     const r = await client.chat.completions.create({
       model: o.modele,
       messages,
-      tools,
+      ...(tools.length && { tools }),
       temperature: 0.5,
       max_tokens: 1500,
       reasoning_effort: 'low',
@@ -21,6 +21,8 @@ export function modeleNinfer(o: { url: string; cle: string; modele: string }): M
     }, { signal })
     const choix = r.choices[0]
     if (!choix) throw new Error('ninfer : réponse sans choix')
+    // Une réponse coupée n'est pas un JSON complet : on le dit dans le journal au lieu de la laisser échouer en silence.
+    if (choix.finish_reason === 'length') throw new Error('ninfer : réponse coupée par la limite de tokens')
     return choix.message
   }
 }

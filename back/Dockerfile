@@ -1,5 +1,5 @@
 # À construire depuis la racine du dépôt : le back lit data/base-connaissances/fiches.json.
-FROM node:24-alpine
+FROM node:24.23-alpine
 WORKDIR /app/back
 COPY back/package.json back/package-lock.json ./
 RUN npm ci --omit=dev
