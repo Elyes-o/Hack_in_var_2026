@@ -1,37 +1,132 @@
-Assistance Sociale
-Psychologue
+# Kick-off — Projet Aidants (Hack'in Var 2026)
 
-Groupe de paroles
-Café de aidants
-Les proches aident sont la pour évioquer leur ifficulté u quotidient
+> Brouillon affiné le 2026-12-09 à partir des notes brutes du kick-off et du compte rendu de cadrage.
+> Les points marqués **[à valider]** attendent une réponse des parties prenantes (voir § 7).
 
-Volet formation
-Exemple pathologie enzeimer
+## 1. En une phrase
 
-Volet activité de répi
+Créer une porte d'entrée numérique simple pour les proches aidants du Var, y compris ceux qui ne se savent pas encore aidants : se reconnaître, comprendre ses droits, trouver les ressources près de chez soi et être orienté vers la Maison départementale des aidants (MDA).
 
-Adapté physique Adapté
+## 2. Parties prenantes
 
-Le Projet en Lu meme
-=> Création d'un outil pour les proches aidants
-Accès a l'information avec les ressources du territoires
+| Qui | Rôle dans le projet | Ce qu'on attend d'eux |
+|---|---|---|
+| Personne aidée (usager) | Bénéficiaire final : le projet est pour elle en premier lieu | Représentée par l'aidant et les professionnels |
+| Proches aidants | Utilisateurs du portail | Parcours réels, vocabulaire, test du prototype |
+| MDA : coordinatrice | Porteuse du besoin, validation métier | Priorités, critère de réussite, accès aux données |
+| MDA : assistante sociale | Droits, aides, orientation | Situations types, questions les plus fréquentes |
+| MDA : psychologue | Soutien, prévention de l'épuisement | Signaux d'alerte, ton à adopter, limites de l'outil |
+| CCAS, mairies, partenaires locaux | Premières portes d'entrée locales | Ressources locales, relais de diffusion |
 
-Outil ma boussole aidant
-DAC : Dispositif a accompagnement C ?
-Outil Cassis : Guide de resosurces mais accéssible que par les professionels
+## 3. Objectifs
 
-Ma boussole aidanhnt : Aide pour les aidants
-Se reperer en tant qu'aidant
-Reorienter vers la maison des aidants
+1. **Se reconnaître** comme aidant, sans connaître le vocabulaire médico-social.
+2. **Accéder à l'information** sur ses droits et ses aides, en langage simple.
+3. **Trouver les ressources du territoire** près de chez soi.
+4. **Être orienté** vers la MDA et ses partenaires : le portail oriente, il ne remplace pas les professionnels.
 
-Quels sont leur drois et à quoi on t'il accès ?
+Constat de fond : la charge mentale des aidants est forte. Il faut prendre soin de l'aidant autant que de l'aidé.
 
-CPTS
+## 4. Ce qui existe déjà
 
+### Offre de la MDA
 
-Temps libéré, vs le relayage
-mets en place un professionell
-Financement ARS
-Cout du relayage de 20€
+- Accompagnement social et psychologique individuel.
+- Cafés des aidants : groupes de parole où les aidants évoquent leurs difficultés du quotidien.
+- Formation, par exemple sur la maladie d'Alzheimer (avec France Alzheimer Var).
+- Activités de répit : activité physique adaptée, relaxation, sorties.
 
-Charge mentale forte
+### Répit : deux dispositifs à ne pas confondre
+
+| | Temps libéré | Relayage |
+|---|---|---|
+| Pour quoi | Quelques heures (rendez-vous, activité, démarche) | Une absence d'un à plusieurs jours |
+| Comment | Un professionnel prend le relais au domicile | Un relais au domicile, l'aidé garde ses repères |
+| Coût cité | Gratuit pour l'aidant, financement ARS **[à valider]** | 20 €/jour, prise en charge APA possible **[à valider]** |
+
+### Outils existants
+
+| Outil | Ce qu'il fait | Limite perçue |
+|---|---|---|
+| Ma Boussole Aidants | Se repérer comme aidant, aides disponibles | Formulaires, acronymes **[à vérifier sur l'outil réel]** |
+| Cassis (DAC) **[orthographe à vérifier]** | Guide des ressources du territoire | Réservé aux professionnels |
+| DAC Var Est / Var Ouest | Dispositifs d'appui à la coordination | — |
+| CPTS | Accès aux soins, médecin traitant, prévention | — |
+
+Question centrale des aidants : **quels sont mes droits et à quoi ai-je accès ?**
+
+## 5. Le projet
+
+### Ce qu'on construit (pistes de l'équipe)
+
+- Un site web, avec éventuellement un compte pour les aidants **[à décider]**.
+- Un chatbot alimenté par des sources fiables et citées : l'effort porte sur la base de connaissances, pas sur l'interface.
+- Un annuaire des ressources du territoire, cherchable par besoin et par commune.
+- Le front peut être vibecodé.
+
+### Sources de référence des données
+
+Fournies par les intervenants le 2026-12-09 (liste tenue dans [Ressources.md](Ressources.md)). Le chatbot et l'annuaire s'appuient sur ces sources, et chaque réponse cite la sienne.
+
+| Source | Portée |
+|---|---|
+| [Maison des aidants — var.fr](https://var.fr/la-maison-des-aidants) | Var : offre de la MDA, contacts |
+| [Ma Boussole Aidants](https://maboussoleaidants.fr/) | National, localisé : aides et interlocuteurs |
+| [Pour les personnes âgées — épuisement de l'aidant](https://www.pour-les-personnes-agees.gouv.fr/annuaires-et-services/fiches-pratiques/fiche-pratique-epuisement-de-l-aidant-a-qui-s-adresser) | National : à qui s'adresser |
+| [J'aide, je m'évalue](https://jaidejemevalue.fr/) | National : auto-évaluation de l'aidant |
+| [Soutenir les aidants](https://www.soutenirlesaidants.fr/) | National : information sur les droits et aides |
+
+Reste à préciser : conditions de réutilisation de chaque site, et données locales hors de ces sites (CCAS, Cassis).
+
+### Ce qu'on ne construit pas
+
+- Un doublon de Ma Boussole Aidants : on y renvoie.
+- Un substitut aux professionnels : on oriente vers un humain dès que la situation sort des cases.
+
+### Résultat attendu à la fin du hackathon **[à valider]**
+
+À définir avec la coordinatrice de la MDA (§ 7, Q1).
+
+## 6. Décisions
+
+| Date | Décision | Validée par |
+|---|---|---|
+| 2026-12-09 | Les données de référence sont les 5 sources de [Ressources.md](Ressources.md) | Intervenants |
+
+## 7. Questions pour les parties prenantes
+
+### Coordinatrice de la MDA (priorité)
+
+- [ ] **Q1.** Qu'est-ce qui ferait de ce hackathon un succès pour vous : quelle démo, montrée à qui ?
+  Réponse :
+- [ ] **Q2.** Quel aidant vise-t-on en premier : celui qui ne se sait pas aidant, ou celui déjà suivi par la MDA ?
+  Réponse :
+- [ ] **Q3.** Quelles données peut-on utiliser dès maintenant (listes de ressources, documents, annuaires) et avec quelle autorisation ?
+  Réponse (partielle, 2026-12-09) : 5 sites de référence fournis, voir § 5. Reste ouvert : peut-on réutiliser leur contenu (copie, extraction) ou seulement y renvoyer ? Existe-t-il une liste locale (CCAS, associations du Var) à ajouter ?
+- [ ] **Q4.** Après le hackathon, qui ferait vivre l'annuaire et validerait les informations ?
+  Réponse :
+- [ ] **Q5.** À quelle échelle chercher : commune, bassin de vie, tout le Var ?
+  Réponse :
+- [ ] **Q6.** Ma Boussole Aidants : simple lien, ou faut-il s'articuler plus finement ?
+  Réponse :
+
+### Assistante sociale
+
+- [ ] **Q7.** Quelles sont les 3 à 5 situations d'aidants que vous voyez le plus souvent ?
+  Réponse :
+- [ ] **Q8.** Quels droits ou aides les aidants ignorent-ils le plus souvent ?
+  Réponse :
+
+### Psychologue
+
+- [ ] **Q9.** Quels signaux d'épuisement le portail devrait-il repérer, et vers qui orienter en cas d'urgence ?
+  Réponse :
+- [ ] **Q10.** Quels mots ou quel ton faut-il éviter avec un aidant qui ne se reconnaît pas comme tel ?
+  Réponse :
+
+### Proches aidants
+
+- [ ] **Q11.** Quand vous avez commencé à aider, où avez-vous cherché de l'aide en premier (Google, mairie, médecin, entourage) ?
+  Réponse :
+- [ ] **Q12.** Sur quel appareil et à quel moment de la journée chercheriez-vous de l'information ?
+  Réponse :
