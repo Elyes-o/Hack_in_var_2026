@@ -5,13 +5,22 @@ const KEY = 'cap-aidant-text-scale'
 
 export function useTextScale() {
   const [index, setIndex] = useState(() => {
-    const saved = Number(localStorage.getItem(KEY))
+    let saved = 0
+    try {
+      saved = Number(localStorage.getItem(KEY))
+    } catch {
+      // Stockage bloqué (navigation privée, réglages) : on garde la taille par défaut.
+    }
     return Number.isInteger(saved) && saved >= 0 && saved < STEPS.length ? saved : 0
   })
 
   useEffect(() => {
     document.documentElement.style.setProperty('--text-scale', STEPS[index])
-    localStorage.setItem(KEY, String(index))
+    try {
+      localStorage.setItem(KEY, String(index))
+    } catch {
+      // Pas grave : le réglage ne sera simplement pas retenu.
+    }
   }, [index])
 
   return {

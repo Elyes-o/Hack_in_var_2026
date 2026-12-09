@@ -4,7 +4,8 @@ import CafeScene from '../components/CafeScene.jsx'
 import Blocks from '../components/chat/Blocks.jsx'
 import Icon from '../components/Icon.jsx'
 import avatarChat from '../assets/avatar-chat.png'
-import { ask, LIVE, SUGGESTIONS, WELCOME } from '../lib/chat.js'
+import { ask, LIVE, MAX_QUESTION, SUGGESTIONS, WELCOME, masquerDonneesPerso } from '../lib/chat.js'
+import ErrorBoundary from '../components/ErrorBoundary.jsx'
 import { canSpeak, useSpeech } from '../lib/voice.js'
 import { blocksToSpeech } from '../lib/speechText.js'
 
@@ -45,19 +46,26 @@ function AgentMessage({ id, blocks, audio, onQuizDone, speech }) {
             </button>
           )}
         </div>
-        <Blocks blocks={blocks} onQuizDone={onQuizDone} />
+        <ErrorBoundary>
+          <Blocks blocks={blocks} onQuizDone={onQuizDone} />
+        </ErrorBoundary>
       </div>
     </li>
   )
 }
 
-function UserMessage({ text }) {
+function UserMessage({ text, masque }) {
   return (
-    <li className="animate-rise flex justify-end">
-      <p className="max-w-[85%] rounded-3xl rounded-tr-md bg-magenta-600 px-5 py-3 text-lg text-white">
+    <li className="animate-rise flex flex-col items-end gap-1">
+      <p className="max-w-[85%] whitespace-pre-wrap break-words rounded-3xl rounded-tr-md bg-magenta-600 px-5 py-3 text-lg text-white">
         <span className="sr-only">Vous : </span>
         {text}
       </p>
+      {masque && (
+        <p className="max-w-[85%] text-right text-sm text-muted">
+          Pour protéger votre vie privée, vos coordonnées ont été masquées : l’assistant n’en a pas besoin.
+        </p>
+      )}
     </li>
   )
 }
@@ -92,10 +100,11 @@ export default function Assistant() {
   }, [messages, busy])
 
   const send = async (text) => {
-    const question = text.trim()
-    if (!question || busy) return
+    const saisie = text.trim().slice(0, MAX_QUESTION)
+    if (!saisie || busy) return
+    const { texte: question, masque } = masquerDonneesPerso(saisie)
     setInput('')
-    setMessages((m) => [...m, { id: nextId++, from: 'user', text: question }])
+    setMessages((m) => [...m, { id: nextId++, from: 'user', text: question, masque }])
     setBusy(true)
     const { blocks, followups, audio } = await ask(question)
     setMessages((m) => [...m, { id: nextId++, from: 'agent', blocks, audio }])
@@ -138,7 +147,7 @@ export default function Assistant() {
             m.from === 'agent' ? (
               <AgentMessage key={m.id} id={m.id} blocks={m.blocks} audio={m.audio} onQuizDone={onQuizDone} speech={speech} />
             ) : (
-              <UserMessage key={m.id} text={m.text} />
+              <UserMessage key={m.id} text={m.text} masque={m.masque} />
             ),
           )}
           {busy && <Typing />}
@@ -191,6 +200,7 @@ export default function Assistant() {
               ref={inputRef}
               rows={1}
               aria-describedby="question-aide"
+              maxLength={MAX_QUESTION}
               value={input}
               onChange={(e) => setInput(e.target.value)}
               onKeyDown={(e) => {

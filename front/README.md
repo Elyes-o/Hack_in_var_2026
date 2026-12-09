@@ -53,3 +53,19 @@ VOIX=chemin/fr_FR-siwis-medium.onnx PIPER="python -m piper" ./scripts/generer-au
 ```
 
 Des extraits d'autres voix sont dans `docs/voix-essais/` pour comparer.
+
+## Sécurité
+
+Côté front :
+
+- **Réponses du chatbot filtrées** (`src/lib/sanitize.js`) : seuls les types de blocs connus sont affichés, les textes sont limités en longueur, et seuls les liens `http(s)` passent (pas de `javascript:` ni `data:`). Une réponse qui plante malgré tout est remplacée par un message simple (`ErrorBoundary`) au lieu de casser la page.
+- **Données personnelles masquées avant l'envoi** : e-mails, numéros de téléphone et de Sécurité sociale sont remplacés par `[… masqué]`, et la personne en est prévenue.
+- **Identifiant de conversation imprévisible** (128 bits, `crypto.getRandomValues`), questions limitées à 1000 caractères, requêtes sans cookies ni referrer.
+- **CSP** ajoutée à la version publiée (`vite.config.js`) : aucun script ou ressource venant d'un autre site, et la page ne peut contacter que son serveur et l'API du chat.
+- La FAQ dit honnêtement où partent les messages, selon que le vrai chatbot est branché ou non.
+
+À faire côté serveur (le front ne peut pas le garantir) :
+
+- L'adresse du webhook (`VITE_CHAT_API_URL`) est visible dans le code publié : limiter le nombre de requêtes par adresse IP et la taille des messages dans n8n.
+- Restreindre `N8N_CORS_ORIGIN` (aujourd'hui `*` dans `docker-compose.yml`) à l'adresse du site.
+- Servir le site en HTTPS, avec les en-têtes `X-Frame-Options: DENY` (ou `frame-ancestors 'none'`) et `X-Content-Type-Options: nosniff`, qui ne peuvent pas être posés depuis la page.

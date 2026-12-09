@@ -4,6 +4,7 @@ import Wave from '../components/Wave.jsx'
 import { Underline, Circle } from '../components/Doodle.jsx'
 import Footer from '../components/Footer.jsx'
 import { SOURCE_LIST, SOURCES } from '../data/sources.js'
+import { LIVE } from '../lib/chat.js'
 
 // Exemples de questions, écrites comme un aidant les poserait.
 const NOTES = [
@@ -66,7 +67,11 @@ const FAQ = [
   },
   {
     q: 'Que deviennent mes messages ?',
-    a: 'Dans cette version de démonstration, vos messages restent sur votre appareil. Ils ne sont pas enregistrés. Évitez quand même d’écrire des informations personnelles, comme un nom ou une adresse.',
+    // Le texte dépend du mode : en démo rien ne part de l'appareil ; avec le vrai chatbot,
+    // la question est envoyée au serveur pour obtenir une réponse.
+    a: LIVE
+      ? 'Votre question est envoyée à notre serveur pour que l’assistant puisse y répondre. Vous n’avez pas besoin de créer de compte. Les e-mails, numéros de téléphone et numéros de Sécurité sociale sont masqués avant l’envoi. Évitez quand même d’écrire des informations personnelles, comme un nom, une adresse ou des détails sur la santé de votre proche.'
+      : 'Dans cette version de démonstration, vos messages restent sur votre appareil. Ils ne sont pas enregistrés. Évitez quand même d’écrire des informations personnelles, comme un nom ou une adresse.',
   },
 ]
 

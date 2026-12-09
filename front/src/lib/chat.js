@@ -4,13 +4,40 @@
 //   (même format que ci-dessous) ou { text: "..." }.
 // - Sinon, on utilise des réponses simulées pour la démo. Elles ne donnent aucun chiffre
 //   ni contact inventé : elles renvoient vers les 5 sources de Ressources.md.
+// - Les réponses de l'API passent par sanitize.js avant d'être affichées.
+
+import { sanitizeBlocks, sanitizeFollowups } from './sanitize.js'
 
 const API_URL = import.meta.env?.VITE_CHAT_API_URL
 export const LIVE = Boolean(API_URL)
 const TIMEOUT_MS = 45000
+export const MAX_QUESTION = 1000
+
 // Identifiant de la conversation : n8n s'en sert pour retrouver les échanges précédents.
-// Nouveau à chaque chargement de la page. Pas de crypto.randomUUID : il exige HTTPS hors localhost.
-const SESSION_ID = `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`
+// Nouveau à chaque chargement de la page. Il doit être imprévisible (sinon quelqu'un pourrait
+// écrire dans la conversation d'un autre) : 128 bits tirés par crypto.getRandomValues, qui
+// marche aussi en HTTP (contrairement à crypto.randomUUID).
+const SESSION_ID = Array.from(crypto.getRandomValues(new Uint8Array(16)), (b) => b.toString(16).padStart(2, '0')).join('')
+
+// Masque les données personnelles évidentes avant l'envoi : e-mail, téléphone,
+// numéro de Sécurité sociale. L'assistant n'en a pas besoin pour répondre.
+const MOTIFS_PERSO = [
+  [/[\w.+-]+@[\w-]+\.[\w.-]+/g, '[e-mail masqué]'],
+  [/\b[12]\s?\d{2}\s?\d{2}\s?(?:\d{2}|2A|2B)\s?\d{3}\s?\d{3}(?:\s?\d{2})?\b/gi, '[numéro masqué]'],
+  [/(?:\+33\s?|\b0)[1-9](?:[\s.-]?\d{2}){4}\b/g, '[téléphone masqué]'],
+]
+
+export function masquerDonneesPerso(texte) {
+  let masque = false
+  let t = texte
+  for (const [motif, remplacement] of MOTIFS_PERSO) {
+    t = t.replace(motif, () => {
+      masque = true
+      return remplacement
+    })
+  }
+  return { texte: t, masque }
+}
 
 export const SUGGESTIONS = [
   'Suis-je considéré comme proche aidant ?',
@@ -246,15 +273,21 @@ export async function ask(question) {
       const res = await fetch(API_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ message: question, sessionId: SESSION_ID }),
+        body: JSON.stringify({ message: question.slice(0, MAX_QUESTION), sessionId: SESSION_ID }),
+        credentials: 'omit',
+        referrerPolicy: 'no-referrer',
         signal: AbortSignal.timeout(TIMEOUT_MS),
       })
       if (!res.ok) throw new Error(`HTTP ${res.status}`)
       const data = await res.json()
-      if (Array.isArray(data.blocks)) return { blocks: data.blocks, followups: data.followups ?? SUGGESTIONS }
-      const text = data.text ?? data.answer ?? data.output
-      if (text) return { blocks: [{ type: 'text', text }], followups: data.followups ?? SUGGESTIONS }
-      throw new Error('Réponse vide')
+      const followups = sanitizeFollowups(data?.followups)
+      const suite = followups.length ? followups : SUGGESTIONS
+      const blocks = sanitizeBlocks(data?.blocks)
+      if (blocks.length) return { blocks, followups: suite }
+      const text = data?.text ?? data?.answer ?? data?.output
+      const propre = sanitizeBlocks([{ type: 'text', text }])
+      if (propre.length) return { blocks: propre, followups: suite }
+      throw new Error('Réponse vide ou illisible')
     } catch (e) {
       console.warn('[Cap Aidant] API indisponible, réponse simulée utilisée.', e)
     }

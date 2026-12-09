@@ -2,10 +2,11 @@ import { Tick, Underline } from '../Doodle.jsx'
 import Quiz from './Quiz.jsx'
 import { TONES } from './colors.js'
 import { SOURCES } from '../../data/sources.js'
+import { safeUrl } from '../../lib/sanitize.js'
 
 function SourceLink({ link, className = '' }) {
   const src = SOURCES[link.source]
-  const href = link.url ?? src?.url
+  const href = safeUrl(link.url) ?? src?.url
   if (!href) return null
   return (
     <a
