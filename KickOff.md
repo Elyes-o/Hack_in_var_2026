@@ -85,13 +85,14 @@ Reste à préciser : conditions de réutilisation de chaque site, et données lo
 
 ### Résultat attendu à la fin du hackathon **[à valider]**
 
-À définir avec la coordinatrice de la MDA (§ 7, Q1).
+Démo d'un prototype ce soir (9 décembre, 19 h), pitch demain (10 décembre). Périmètre et planning : voir [Orga.md](Orga.md). Le critère de réussite côté MDA reste à recueillir (§ 7, Q1).
 
 ## 6. Décisions
 
 | Date | Décision | Validée par |
 |---|---|---|
 | 2026-12-09 | Les données de référence sont les 5 sources de [Ressources.md](Ressources.md) | Intervenants |
+| 2026-12-09 | Démo ce soir à 19 h, pitch le 10 décembre ; périmètre de la démo dans [Orga.md](Orga.md) | Équipe |
 
 ## 7. Questions pour les parties prenantes
 
