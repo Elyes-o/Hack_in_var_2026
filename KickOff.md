@@ -18,6 +18,15 @@ Créer une porte d'entrée numérique simple pour les proches aidants du Var, y 
 | MDA : psychologue | Soutien, prévention de l'épuisement | Signaux d'alerte, ton à adopter, limites de l'outil |
 | CCAS, mairies, partenaires locaux | Premières portes d'entrée locales | Ressources locales, relais de diffusion |
 
+### Éléments recueillis auprès de la coordinatrice de la MDA — 9 décembre
+
+- La MDA relève du Département, au sein de la direction de l'autonomie.
+- Elle intervient sur l'ensemble du Var et est implantée dans le Centre Var.
+- Son équipe comprend une coordinatrice, une psychologue et une assistante sociale.
+- Ses axes d'intervention cités sont : accès aux droits, formation, groupes de parole et développement d'activités de répit.
+- Elle constitue une porte d'entrée importante, mais travaille avec un réseau de partenaires complémentaires, notamment associatifs.
+- Les CLIC sont des relais locaux de coordination pour les personnes de 60 ans et plus. Leur nombre et leur couverture territoriale restent **[à valider sur une source officielle]** ; la coordinatrice indique notamment une absence de CLIC dans le Centre Var.
+
 ## 3. Objectifs
 
 1. **Se reconnaître** comme aidant, sans connaître le vocabulaire médico-social.
@@ -26,6 +35,18 @@ Créer une porte d'entrée numérique simple pour les proches aidants du Var, y 
 4. **Être orienté** vers la MDA et ses partenaires : le portail oriente, il ne remplace pas les professionnels.
 
 Constat de fond : la charge mentale des aidants est forte. Il faut prendre soin de l'aidant autant que de l'aidé.
+
+### Public cible précisé par la MDA
+
+Le portail vise les proches aidants :
+
+- de personnes âgées en perte d'autonomie ;
+- d'adultes en situation de handicap ;
+- de personnes adultes malades.
+
+Les proches aidants d'enfants ne relèvent pas du périmètre actuel de la MDA. Le portail doit donc annoncer clairement ce périmètre et orienter sans abandonner les personnes hors cible, sans inventer de dispositif.
+
+La première difficulté est souvent de **se reconnaître comme aidant** : la solidarité familiale paraît naturelle et la personne ne se donne pas spontanément cette qualité.
 
 ### Recentrage du 9 décembre : un SAS numérique d'orientation
 
@@ -70,6 +91,8 @@ La valeur ajoutée est de **réunir les points d'entrée dans une interface comm
 
 Question centrale des aidants : **quels sont mes droits et à quoi ai-je accès ?**
 
+Retour de la coordinatrice : les informations nationales sont utiles mais souvent génériques ; la valeur attendue réside dans une entrée grand public simple et dans l'accès aux ressources locales. L'outil professionnel cité dans la transcription sous le nom « CASI/Cassis » doit être identifié et orthographié avant toute mention publique.
+
 ## 5. Le projet
 
 ### Ce qu'on construit (pistes de l'équipe)
@@ -78,6 +101,13 @@ Question centrale des aidants : **quels sont mes droits et à quoi ai-je accès 
 - Un chatbot alimenté par des sources fiables et citées : l'effort porte sur la base de connaissances, pas sur l'interface.
 - Un annuaire des ressources du territoire, cherchable par besoin et par commune.
 - Le front peut être vibecodé.
+
+### Besoin confirmé lors de la démonstration intermédiaire
+
+- Le grand public doit pouvoir écrire librement sa situation, avec des exemples de questions pour l'aider à démarrer.
+- Les exemples affichés doivent être clairement identifiés comme interactifs ou illustratifs.
+- La spécialisation métier du chatbot doit venir des sources validées et de leur extraction structurée.
+- Le produit sert de portail d'entrée et d'aiguillage : il simplifie un écosystème d'acteurs difficile à comprendre lorsque la charge mentale est forte.
 
 ### Sources de référence des données
 

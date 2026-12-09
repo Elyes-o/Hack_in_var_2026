@@ -1,10 +1,16 @@
 // Moteur du chat.
-// - Si VITE_CHAT_API_URL est défini (par ex. un webhook n8n), on lui envoie la question.
-//   Réponse attendue : { blocks: [...] } (même format que ci-dessous) ou { text: "..." }.
+// - Si VITE_CHAT_API_URL est défini (par ex. un webhook n8n), on lui envoie
+//   { message, sessionId }. Réponse attendue : { blocks: [...], followups: [...] }
+//   (même format que ci-dessous) ou { text: "..." }.
 // - Sinon, on utilise des réponses simulées pour la démo. Elles ne donnent aucun chiffre
 //   ni contact inventé : elles renvoient vers les 5 sources de Ressources.md.
 
 const API_URL = import.meta.env?.VITE_CHAT_API_URL
+export const LIVE = Boolean(API_URL)
+const TIMEOUT_MS = 45000
+// Identifiant de la conversation : n8n s'en sert pour retrouver les échanges précédents.
+// Nouveau à chaque chargement de la page. Pas de crypto.randomUUID : il exige HTTPS hors localhost.
+const SESSION_ID = `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`
 
 export const SUGGESTIONS = [
   'Suis-je considéré comme proche aidant ?',
@@ -234,13 +240,14 @@ export const DEMO_ANSWERS = [
 
 const wait = (ms) => new Promise((r) => setTimeout(r, ms))
 
-export async function ask(question, history = []) {
+export async function ask(question) {
   if (API_URL) {
     try {
       const res = await fetch(API_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ message: question, history }),
+        body: JSON.stringify({ message: question, sessionId: SESSION_ID }),
+        signal: AbortSignal.timeout(TIMEOUT_MS),
       })
       if (!res.ok) throw new Error(`HTTP ${res.status}`)
       const data = await res.json()

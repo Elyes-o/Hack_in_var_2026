@@ -85,6 +85,15 @@ Le MVP est validé si les scénarios prioritaires de [`data/scenarios-test.md`](
 - réagit correctement à la détresse, sans rester dans une réponse documentaire ;
 - ne demande ni ne restitue de données personnelles inutiles.
 
+## Retours MDA à intégrer avant le pitch
+
+- [ ] Afficher clairement le public couvert : aidants de personnes âgées en perte d'autonomie, d'adultes handicapés ou d'adultes malades.
+- [ ] Prévoir une réponse sobre pour les aidants d'enfants : périmètre non couvert par la MDA, orientation humaine sans inventer de contact.
+- [ ] Rendre explicite la différence entre exemples de questions et boutons réellement interactifs.
+- [ ] Tester une question formulée par une personne qui considère son aide comme une solidarité familiale « normale » et ne se dit pas aidante.
+- [ ] Présenter la MDA comme porte d'entrée départementale travaillant avec des partenaires, et non comme l'unique acteur.
+- [ ] Ne pas afficher publiquement « CASI/Cassis », le nombre de CLIC ou leur couverture avant validation officielle.
+
 ## Canaux
 
 - Dépôt Git : https://github.com/Elyes-o/Hack_in_var_2026
