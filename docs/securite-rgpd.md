@@ -44,7 +44,7 @@ La FAQ de l'accueil dit honnêtement ce qui se passe, selon que le chatbot est b
 
 ## Ce qui reste à faire
 
-Ces points concernent le back et sa mise en ligne. Ils ne peuvent pas être réglés depuis le front.
+Ces points concernent le back et sa mise en ligne. Ils ne peuvent pas être réglés depuis le front. La liste complète, avec les problèmes relevés par les tests, est dans la [feuille de route](feuille-de-route.md).
 
 | Priorité | Point | À faire |
 |---|---|---|

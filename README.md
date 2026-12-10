@@ -21,7 +21,8 @@ Toute la documentation est dans [`docs/`](docs/README.md) :
 [données](docs/donnees.md) ·
 [sécurité et RGPD](docs/securite-rgpd.md) ·
 [déploiement](docs/deploiement.md) ·
-[contribuer](docs/contribuer.md).
+[contribuer](docs/contribuer.md) ·
+[feuille de route](docs/feuille-de-route.md).
 
 ## Le projet
 
@@ -40,7 +41,11 @@ Projet mené avec la **Maison départementale des aidants du Var** (coordinatric
 
 | Accueil | Assistant |
 |---|---|
-| ![Page d'accueil](front/docs/captures/accueil-ordinateur.png) | ![Assistant](front/docs/captures/assistant-ordinateur.png) |
+| ![Page d'accueil : « Vous aidez un proche ? On vous guide. » et la scène du café des aidants](front/docs/captures/accueil-ordinateur.png) | ![Assistant : réponse sur le répit, temps libéré et relayage](front/docs/captures/assistant-ordinateur.png) |
+
+| Sur téléphone | | |
+|---|---|---|
+| ![Accueil sur téléphone](front/docs/captures/accueil-mobile.png) | ![Assistant sur téléphone](front/docs/captures/assistant-mobile-accueil.png) | ![Questionnaire « Suis-je proche aidant ? » sur téléphone](front/docs/captures/assistant-mobile-quiz.png) |
 
 ## Architecture
 
@@ -72,16 +77,23 @@ Le site est alors sur http://localhost:5173.
 
 Il faut la clé de ninfer ; le détail est dans [docs/installation.md](docs/installation.md#2-le-back-en-local).
 
-### Tout en conteneurs
-
-`docker compose build && docker compose up -d`, après avoir rempli `.env` : voir [docs/deploiement.md](docs/deploiement.md).
-
 ```bash
 cd back
 npm install
 cp .env.example .env   # puis renseigner NINFER_API_KEY
 npm run dev
 ```
+
+### Tout en conteneurs
+
+Après avoir rempli `.env` à la racine (modèle : `.env.example`) :
+
+```bash
+docker compose build
+docker compose up -d
+```
+
+Le site est alors sur http://localhost:8090, et sa version de secours (réponses simulées) sur http://localhost:8090/secours/. Détails : [docs/deploiement.md](docs/deploiement.md).
 
 ### Relier le front au chatbot
 
@@ -101,6 +113,9 @@ Le public est souvent âgé, fatigué ou peu à l'aise avec le numérique :
 - taille du texte réglable (A− / A+) ;
 - boutons d'au moins 44 px, focus visible, lien d'évitement ;
 - animations coupées si l'utilisateur le demande ;
+- lecture à voix haute de chaque réponse, avec une voix douce ;
+- SMS au 114 indiqué pour les personnes sourdes ou malentendantes ;
+- affichage soigné du petit téléphone (320 px) au grand écran, barre du haut fixe quand le texte grossit ;
 - installable sur téléphone (manifeste et icônes d'application).
 
 La charte graphique est décrite dans [front/docs/CHARTE.md](front/docs/CHARTE.md).
@@ -117,15 +132,19 @@ La charte graphique est décrite dans [front/docs/CHARTE.md](front/docs/CHARTE.m
 │   ├── public/            Icônes d'application, manifeste, enregistrements audio
 │   ├── scripts/           Génération des enregistrements audio
 │   └── docs/              Charte graphique et captures d'écran
+│   ├── Dockerfile, nginx.conf  Site servi par nginx (version branchée et version de secours)
 ├── back/                  Back du chatbot (Node, TypeScript)
 ├── data/
 │   ├── base-connaissances/  Les 30 fiches vérifiées, leur générateur, le prompt système
 │   └── scenarios-test.md    Scénarios de test du chatbot
 ├── logos-propositions/    Pistes de logo générées pendant le hackathon
-├── docker-compose.yml     Back en conteneur
+├── docker-compose.yml     Tout le site : web (nginx), back, et tunnel Cloudflare (profil « tunnel »)
+├── .env.example           Modèle des réglages de docker compose
 ├── KickOff.md             Cadrage : objectifs, parties prenantes, questions ouvertes
 ├── Orga.md                Organisation de l'équipe et planning
 ├── Pitch.md               Pitch et scénario de démonstration
+├── Rapport-tests-personas-2026-12-09.md  Tests de l'assistant par personas, problèmes à corriger
+├── Sketches.md            Croquis de travail du front
 └── Ressources.md          Sources de référence des données
 ```
 

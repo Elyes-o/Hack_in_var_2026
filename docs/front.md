@@ -8,6 +8,8 @@ Site React 19, construit avec Vite 8 et Tailwind CSS 4. Deux pages : l'accueil (
 front/
 ├── index.html               Page de base (icônes, manifeste ; CSP ajoutée au build)
 ├── vite.config.js           Build, et ajout de la CSP à la version publiée
+├── Dockerfile               Construit le site deux fois (branché et secours) et le sert avec nginx
+├── nginx.conf               En-têtes de sécurité, cache, relais de /api/ vers le back
 ├── public/                  Icônes d'application, favicon, manifeste, enregistrements audio
 ├── scripts/                 Génération des enregistrements audio (Piper)
 └── src/
@@ -15,7 +17,7 @@ front/
     ├── App.jsx              Lien d'évitement, en-tête, routes
     ├── index.css            Couleurs, polices, focus, barre fixe, animations
     ├── pages/
-    │   ├── Home.jsx         Accueil : scène du café, exemples, FAQ, sources
+    │   ├── Home.jsx         Accueil : scène du café, exemples, FAQ, sources, bandeau Cap'Autonomie V.A.R
     │   └── Assistant.jsx    Conversation, suggestions, saisie, lecture à voix haute
     ├── components/
     │   ├── Header.jsx       Barre : logos, lien assistant, A− / A+
@@ -34,6 +36,34 @@ front/
     │   └── textScale.js     Réglage A− / A+ (100 à 160 %)
     └── data/sources.js      Les sources de référence (nom, adresse, description)
 ```
+
+## Deux versions du site
+
+Le [`Dockerfile`](../front/Dockerfile) construit le site deux fois :
+
+| Adresse | Réglage | Réponses |
+|---|---|---|
+| `/` | `VITE_CHAT_API_URL=/api/chat` | Rédigées par le back ; nginx relaie `/api/` vers lui, à la même adresse que le site |
+| `/secours/` | `VITE_CHAT_API_URL` vide | Réponses de démonstration : marche même si le back ou le modèle est en panne |
+
+En développement (`npm run dev`), c'est `front/.env.local` qui décide : vide, réponses de démonstration ; rempli, le back indiqué.
+
+## Réponses de démonstration
+
+Elles sont dans [`src/lib/chat.js`](../front/src/lib/chat.js) : un message d'accueil, cinq thèmes et une réponse par défaut. Le thème est choisi par mots-clés, dans cet ordre :
+
+| Thème | Exemples de mots déclencheurs | Contenu |
+|---|---|---|
+| `aidant` | « suis-je aidant », « proche aidant » | Questionnaire « Suis-je proche aidant ? » |
+| `epuisement` | « épuisé », « fatigué », « à bout », « je me sens seule » | Encadré « Vous n'êtes pas seul(e) », soutien, bloc d'urgence |
+| `repit` | « souffler », « relais », « répit », « garde » | Temps libéré et relayage, conditions, contact de la MDA |
+| `mda` | « maison », « contact », « café », « formation » | Ce que propose la Maison des aidants |
+| `aides` | « aide », « droit », « argent », « APA » | Trois étapes pour trouver ses aides |
+| `autre` | tout le reste | Orientation vers la MDA et Ma Boussole Aidants |
+
+Le mot « seule » seul ne suffit pas à déclencher l'épuisement : il faut « je me sens seule », « je suis seule »… Ainsi, la question de démonstration du pitch (« je ne peux pas laisser ma mère seule… prendre le relais quelques heures ») donne bien la réponse sur le répit, et non le bloc d'urgence.
+
+Chaque réponse de démonstration a son enregistrement audio (voir [Voix](#voix)) : après en avoir modifié une, régénérer son audio.
 
 ## Format des réponses
 

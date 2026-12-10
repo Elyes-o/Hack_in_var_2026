@@ -21,6 +21,7 @@ Le projet a trois briques :
 | **Front** | [`front/`](../front/) | Site React : page d'accueil et assistant. Affiche les réponses sous forme de cartes, étapes, encadrés et sources. Fonctionne seul avec des réponses de démonstration. |
 | **Chatbot** | [`back/`](../back/) | Serveur Node en TypeScript. Un agent appelle le modèle de langage, qui ne peut répondre qu'à partir des fiches. |
 | **Données** | [`data/base-connaissances/`](../data/base-connaissances/) | 30 fiches tirées des sources officielles, chacune avec sa page source, un extrait justificatif et un niveau de confiance. |
+| **Mise en ligne** | [`docker-compose.yml`](../docker-compose.yml) | nginx sert le site et relaie `/api/` vers le back, à la même adresse ; une version de secours en réponses de démonstration est sur `/secours/` ; un tunnel Cloudflare publie le tout en HTTPS. Voir [Déploiement](deploiement.md). |
 
 ## Le trajet d'une question
 
@@ -31,7 +32,7 @@ Le projet a trois briques :
 5. **Mettre en forme** (`back/src/forme.ts`). Les cartes et les liens sont reconstruits **à partir des fiches**, jamais à partir du texte du modèle. Les identifiants inconnus sont ignorés. Si le message contient des mots de détresse, un bloc d'urgence au texte fixe est placé en tête.
 6. **Retour au front.** Le front filtre encore la réponse (`front/src/lib/sanitize.js`) avant de l'afficher, puis propose de l'écouter.
 
-Si le back ne répond pas (panne, délai de 45 s dépassé), le front affiche une réponse de démonstration préparée à l'avance.
+Si le back ne répond pas (panne, délai de 45 s dépassé), le front affiche une réponse de démonstration préparée à l'avance. En cas de panne prolongée, la version de secours (`/secours/`) fonctionne entièrement sans back.
 
 ## Deux modes de fonctionnement
 

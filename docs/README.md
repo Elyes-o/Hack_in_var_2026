@@ -16,6 +16,7 @@ Pour une présentation rapide et le démarrage en 3 commandes, voir le [README d
 | [Sécurité et RGPD](securite-rgpd.md) | Tout le monde | Ce qui est protégé, les données personnelles, ce qui reste à faire |
 | [Déploiement](deploiement.md) | Mise en ligne | Publier le site et mettre le back en ligne |
 | [Contribuer](contribuer.md) | Équipe | Qui fait quoi, branches, commits, relecture |
+| [Feuille de route](feuille-de-route.md) | Équipe, MDA, jury | Ce qui reste à corriger après les tests, et les fonctionnalités envisagées |
 
 ## Les autres documents du dépôt
 
@@ -24,6 +25,8 @@ Pour une présentation rapide et le démarrage en 3 commandes, voir le [README d
 | [KickOff.md](../KickOff.md) | Cadrage : objectifs, parties prenantes, décisions, questions ouvertes à la MDA |
 | [Orga.md](../Orga.md) | Organisation de l'équipe et planning du hackathon |
 | [Pitch.md](../Pitch.md) | Pitch de 3 minutes, scénario de démo, réponses aux questions du jury |
+| [Rapport-tests-personas-2026-12-09.md](../Rapport-tests-personas-2026-12-09.md) | Tests de l'assistant par personas : ce qui marche, ce qui bloque, ordre de correction |
+| [Sketches.md](../Sketches.md) | Croquis de travail du front |
 | [Ressources.md](../Ressources.md) | Les 15 sites de référence fournis par les intervenants |
 | [PromptDatabase.md](../PromptDatabase.md) | Cahier des charges de la base de connaissances |
 | [data/base-connaissances/README.md](../data/base-connaissances/README.md) | Rapport des sources, vérification fiche par fiche, taxonomie, lacunes |
