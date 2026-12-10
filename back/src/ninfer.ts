@@ -7,7 +7,7 @@ import { ReponseModele } from './contrat.ts'
 
 const { $schema, ...schema } = z.toJSONSchema(ReponseModele)
 
-export function modeleNinfer(o: { url: string; cle: string; modele: string }): Modele {
+export function modeleNinfer(o: { url: string; cle: string; modele: string; reflexion?: OpenAI.ReasoningEffort | '' }): Modele {
   const client = new OpenAI({ baseURL: o.url, apiKey: o.cle, maxRetries: 1 })
   return async (messages, tools, signal) => {
     const r = await client.chat.completions.create({
@@ -16,7 +16,7 @@ export function modeleNinfer(o: { url: string; cle: string; modele: string }): M
       ...(tools.length && { tools }),
       temperature: 0.3, // basse : réponses plus stables d’un essai à l’autre
       max_tokens: 1500,
-      reasoning_effort: 'low',
+      ...(o.reflexion && { reasoning_effort: o.reflexion }),
       response_format: { type: 'json_schema', json_schema: { name: 'reponse', strict: true, schema } },
     }, { signal })
     const choix = r.choices[0]
