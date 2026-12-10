@@ -55,7 +55,5 @@ services:
 
 configs:
   cloudflared:
-    content: |
-      # Tout ce qui arrive par le tunnel va au site.
-      ingress:
-        - service: http://web:80
+    # Fichier plutôt que « content: », reconnu seulement depuis Compose v2.23.1.
+    file: ./cloudflared/config.yml

@@ -1,0 +1,4 @@
+# Configuration du tunnel Cloudflare (service « tunnel » du docker-compose.yml).
+# Tout ce qui arrive par le tunnel va au site.
+ingress:
+  - service: http://web:80
