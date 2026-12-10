@@ -8,7 +8,12 @@ const config = lireConfig()
 
 const serveur = creerServeur({
   assistant: creerAssistant({
-    modele: modeleNinfer({ url: config.NINFER_URL, cle: config.NINFER_API_KEY, modele: config.NINFER_MODELE }),
+    modele: modeleNinfer({
+      url: config.NINFER_URL,
+      cle: config.NINFER_API_KEY,
+      modele: config.NINFER_MODELE,
+      reflexion: config.NINFER_REFLEXION,
+    }),
   }),
   origines: config.ORIGINES,
   requetesParMinute: config.REQUETES_PAR_MINUTE,

@@ -24,6 +24,8 @@ services:
       - TZ=Europe/Paris
       - NINFER_URL=${NINFER_URL:-http://host.docker.internal:18080/v1}
       - NINFER_API_KEY=${NINFER_API_KEY:-}
+      - NINFER_MODELE=${NINFER_MODELE:-qwen4-35b-a3b}
+      - NINFER_REFLEXION=${NINFER_REFLEXION-low}
       # Adresses autorisées à appeler l'API depuis un navigateur : le site public et le test local.
       - ORIGINES=${SITE_URL:-http://localhost:8090},http://localhost:${PORT_WEB:-8090}
       - CONFIANCE_PROXY=true
@@ -55,7 +57,5 @@ services:
 
 configs:
   cloudflared:
-    content: |
-      # Tout ce qui arrive par le tunnel va au site.
-      ingress:
-        - service: http://web:80
+    # Fichier plutôt que « content: », reconnu seulement depuis Compose v2.23.1.
+    file: ./cloudflared/config.yml
